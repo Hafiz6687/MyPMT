@@ -1491,6 +1491,123 @@ Persetujuan pekerja yang terlibat.</textarea>
 
     let rekodJawapanMaklumatPermohonan = {};
 
+    // =========================================================================
+    // PEMETAAN AUTOMATIK TAJUK SURAT LITUP & KOD BORANG MENGIKUT BAHAGIAN A
+    // =========================================================================
+    const PEMETAAN_TAJUK_SURAT_LITUP = {
+      borangA: {
+        kodBorang: "Borang A",
+        frasa: "PERLANJUTAN TEMPOH BAYARAN UPAH DI BAWAH SEKSYEN 19 AKTA KERJA 1955"
+      },
+      borangB: {
+        kodBorang: "Borang B",
+        frasa: "PENDAHULUAN UPAH DI BAWAH SEKSYEN 22 AKTA KERJA 1955"
+      },
+      borangC: {
+        kodBorang: "Borang C",
+        frasa: "POTONGAN UPAH DI BAWAH SEKSYEN 24 AKTA KERJA 1955"
+      },
+      borangM: {
+        kodBorang: "Borang M",
+        frasa: "BAYARAN UPAH SECARA WANG TUNAI/CEK TUNAI DI BAWAH SEKSYEN 25A(2A) AKTA KERJA 1955"
+      },
+      borangG: {
+        kodBorang: "Borang G",
+        frasa: "PENGUMPULAN HARI REHAT DI BAWAH SEKSYEN 59 AKTA KERJA 1955"
+      },
+      borangF: {
+        kodBorang: "Borang F",
+        frasa: "KELONGGARAN WAKTU KERJA DI BAWAH SEKSYEN 60A(1)(a)(b)(c)(d) AKTA KERJA 1955"
+      },
+      borangE: {
+        kodBorang: "Borang E",
+        frasa: "HAD KERJA LEBIH MASA DI BAWAH SEKSYEN 60A(4)(a) AKTA KERJA 1955"
+      },
+      borangN: {
+        kodBorang: "Borang N",
+        frasa: "KELONGGARAN WAKTU KERJA SYIF DI BAWAH SEKSYEN 60C(1) AKTA KERJA 1955"
+      },
+      borangH: {
+        kodBorang: "Borang H",
+        frasa: "SKIM BAYARAN INSENTIF YANG TELAH DILULUSKAN DI BAWAH SEKSYEN 60I(3) AKTA KERJA 1955"
+      },
+      borangL: {
+        kodBorang: "Borang L",
+        frasa: "SIMPAN DAFTAR PEKERJA DALAM CARA LAIN DI BAWAH SEKSYEN 61(3) AKTA KERJA 1955"
+      },
+      borangI: {
+        kodBorang: "Borang I",
+        frasa: "SIMPAN DAFTAR DI IBU PEJABAT / TEMPAT LAIN DI BAWAH PERATURAN 6, PERATURAN-PERATURAN KERJA 1957"
+      },
+      borangAKOM: {
+        kodBorang: "Borang AKOM",
+        frasa: "LESEN HIBURAN AWAM KANAK-KANAK DAN ORANG MUDA DI BAWAH SEKSYEN 7(1) AKTA KANAK-KANAK DAN ORANG MUDA (PEKERJAAN) 1966"
+      }
+    };
+
+    const LABEL_SUB_POTONGAN_C = {
+      c1: "SKIM INSURANS",
+      c2: "PEMBELIAN BARANG KELUARAN SYARIKAT",
+      c3: "PEMBAYARAN FOMEMA",
+      c4: "PEMBELIAN SAHAM SYARIKAT",
+      c5: "KEMUDAHAN TEMPAT TINGGAL / MAKANAN / ELEKTRIK / AIR",
+      c6: "BAYARAN PERUBATAN",
+      c7: "BAYARAN BALIK PINJAMAN PERUMAHAN / KENDERAAN / KOMPUTER / PELAJARAN / PERIBADI / KOPERASI",
+      c8: "SKIM KEBAJIKAN / SIMPANAN PEKERJA",
+      c9: "PEMBELIAN BARANG KELUARAN SYARIKAT",
+      c10: "LAIN-LAIN JENIS POTONGAN"
+    };
+
+    function kemaskiniTajukSuratLitupAutomatik() {
+      const inpTajuk = document.getElementById("pmtTajukSuratLitup");
+      const inpDokumen = document.getElementById("pmtSenaraiDokumenSurat");
+      if (!inpTajuk) return;
+
+      const jenisArr = Array.from(document.querySelectorAll(".pmt-chk-jenis:checked")).map((c) => c.value);
+      const cArr = Array.from(document.querySelectorAll(".pmt-chk-c:checked")).map((c) => c.value);
+
+      if (jenisArr.length === 0) {
+        inpTajuk.value = "PERMOHONAN KEBENARAN KETUA PENGARAH.";
+        return;
+      }
+
+      const senaraiFrasa = [];
+      const senaraiBorang = [];
+
+      jenisArr.forEach((kod) => {
+        const info = PEMETAAN_TAJUK_SURAT_LITUP[kod];
+        if (!info) return;
+        senaraiBorang.push(info.kodBorang);
+
+        if (kod === "borangC" && cArr.length > 0) {
+          const senaraiTujuanC = [...new Set(cArr.map((k) => LABEL_SUB_POTONGAN_C[k]).filter(Boolean))];
+          const gabunganTujuan =
+            senaraiTujuanC.length === 1
+              ? senaraiTujuanC[0]
+              : `${senaraiTujuanC.slice(0, -1).join(", ")} DAN ${senaraiTujuanC[senaraiTujuanC.length - 1]}`;
+          senaraiFrasa.push(`POTONGAN UPAH (${gabunganTujuan}) DI BAWAH SEKSYEN 24 AKTA KERJA 1955`);
+        } else {
+          senaraiFrasa.push(info.frasa);
+        }
+      });
+
+      const gabunganFrasa =
+        senaraiFrasa.length === 1
+          ? senaraiFrasa[0]
+          : `${senaraiFrasa.slice(0, -1).join(", ")} DAN ${senaraiFrasa[senaraiFrasa.length - 1]}`;
+
+      inpTajuk.value = `PERMOHONAN KEBENARAN KETUA PENGARAH BAGI ${gabunganFrasa}.`;
+
+      // Selaraskan baris kedua senarai dokumen (Borang X;) secara automatik
+      if (inpDokumen && senaraiBorang.length > 0) {
+        const barisDok = inpDokumen.value.split(/\r?\n/);
+        if (barisDok.length >= 2 && /^Borang\s+/i.test(barisDok[1].trim())) {
+          barisDok[1] = `${senaraiBorang.join(" & ")};`;
+          inpDokumen.value = barisDok.join("\n");
+        }
+      }
+    }
+
     function binaSenaraiSoalanAktif(jenisArr, cArr) {
       const hasil = [];
       const jenisDipilih = Array.isArray(jenisArr) ? jenisArr : [];
@@ -1548,7 +1665,10 @@ Persetujuan pekerja yang terlibat.</textarea>
       return hasil;
     }
 
-    function kemaskiniMedanMaklumatPermohonan(gunaDefaultAwal = false) {
+    function kemaskiniMedanMaklumatPermohonan(gunaDefaultAwal = false, segerakTajukSurat = true) {
+      if (segerakTajukSurat) {
+        kemaskiniTajukSuratLitupAutomatik();
+      }
       const container = document.getElementById("containerMedanMaklumatPermohonan");
       const badgeInfo = document.getElementById("badgeJenisAktifInfo");
       if (!container) return;
