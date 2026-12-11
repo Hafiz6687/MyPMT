@@ -1145,12 +1145,12 @@ Johor Darul Ta'zim</textarea>
             </div>
 
             <div>
-              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Senarai Dokumen yang Disertakan (Setiap baris = i., ii., iii....)</label>
-              <textarea id="pmtSenaraiDokumenSurat" rows="5" class="form-control" style="background: #fff;">Laporan siasatan;
-Borang M;
-Senarai nama pekerja terlibat;
-Salinan kontrak perkhidmatan dan penyata gaji pekerja terlibat; dan
-Persetujuan pekerja yang terlibat.</textarea>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Senarai Dokumen yang Disertakan (Setiap baris = i., ii., iii.... | <em>'; dan'</em> &amp; <em>'.'</em> automatik)</label>
+              <textarea id="pmtSenaraiDokumenSurat" rows="5" class="form-control" style="background: #fff;">Laporan siasatan
+Borang M
+Senarai nama pekerja terlibat
+Salinan kontrak perkhidmatan dan penyata gaji pekerja terlibat
+Persetujuan pekerja yang terlibat</textarea>
             </div>
           </div>
 
@@ -2672,10 +2672,20 @@ Persetujuan pekerja yang terlibat.</textarea>
         const tajukSurat = (d.tajukSuratLitup || "").toUpperCase();
         const namaKetuaPejabat = (d.namaKetuaPejabat || "MOHD FAIZAL BIN MOHAMMAD").toUpperCase();
 
-        const senaraiDok = (d.senaraiDokumenSurat || "").trim().split(/\r?\n/).filter(Boolean);
-        const romanNums = ["i.", "ii.", "iii.", "iv.", "v.", "vi.", "vii.", "viii."];
+        const senaraiDok = (d.senaraiDokumenSurat || "").trim().split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+        const romanNums = ["i.", "ii.", "iii.", "iv.", "v.", "vi.", "vii.", "viii.", "ix.", "x."];
         const dokRowsHTML = senaraiDok
-          .map((dTeks, idx) => `<tr><td style="width:28px; vertical-align:top; padding:2px 0;">${romanNums[idx] || idx + 1 + "."}</td><td style="vertical-align:top; padding:2px 0;">${dTeks}</td></tr>`)
+          .map((dTeks, idx) => {
+            // Bersihkan sebarang tanda baca (; / ; dan / .) di hujung baris supaya tidak bertindih
+            const teksBersih = dTeks.replace(/(;\s*dan|[;.])+$/i, "").trim();
+            let tandaAkhir = ";";
+            if (idx === senaraiDok.length - 1) {
+              tandaAkhir = ".";
+            } else if (idx === senaraiDok.length - 2) {
+              tandaAkhir = "; dan";
+            }
+            return `<tr><td style="width:28px; vertical-align:top; padding:2px 0;">${romanNums[idx] || idx + 1 + "."}</td><td style="vertical-align:top; padding:2px 0;">${teksBersih}${tandaAkhir}</td></tr>`;
+          })
           .join("");
 
         page5SuratHTML = `
