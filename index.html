@@ -298,6 +298,21 @@
       background-color: #047857;
     }
 
+    .btn-sm-update {
+      background-color: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm-update:hover {
+      background-color: #1d4ed8;
+    }
+
     .btn-sm-del {
       background-color: #ef4444;
       color: #fff;
@@ -322,6 +337,10 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+    }
+
+    .btn-cancel:hover {
+      background-color: #cbd5e1;
     }
 
     .aduan-table {
@@ -360,6 +379,21 @@
       background-color: #d1fae5;
       color: #065f46;
       margin-top: 4px;
+    }
+
+    .badge-edit-mode {
+      display: none;
+      background-color: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #93c5fd;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     /* Gaya Khusus Permohonan Kebenaran (PMT - Lampiran 6) */
@@ -407,7 +441,7 @@
       padding: 12px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px 24px;
     }
 
     /* =======================================================================
@@ -430,11 +464,14 @@
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid #1e332b;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .preview-toolbar-actions {
       display: flex;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .preview-scroll-area {
@@ -600,6 +637,10 @@ Portal rasmi : jtksm.mohr.gov.my
     <div class="status-card" id="preview-box">
       <h1 id="preview-title">PERMOHONAN KEBENARAN KETUA PENGARAH</h1>
       <p id="preview-detail">Remark: LAMPIRAN 6 / PMT | Action: permohonan-kebenaran-kp</p>
+      <div id="bannerModKemaskini" class="badge-edit-mode">
+        <span id="teksModKemaskini">✏️ Sedang mengemaskini rekod tugasan</span>
+        <button type="button" class="btn-cancel" style="padding: 4px 10px; font-size: 11.5px;" onclick="batalModKemaskini()">Batal Kemaskini</button>
+      </div>
     </div>
 
     <!-- =================================================================== -->
@@ -920,7 +961,7 @@ Portal rasmi : jtksm.mohr.gov.my
             <tbody id="tbodyTemubualPmt"></tbody>
           </table>
 
-          <!-- JADUAL 7: BILANGAN PEKERJA -->
+          <!-- JADUAL 7: BILANGAN PEKERJA (LEBAR PENUH SELARAS DENGAN JADUAL 6) -->
           <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap;">
             <strong style="font-size: 13.5px; color: #064e3b;">7. Bilangan pekerja yang sedang digajikan oleh syarikat sehingga bertarikh:</strong>
             <input type="date" id="pmtTarikhBilPekerja" class="form-control" style="max-width: 190px; padding: 5px 10px;" />
@@ -1140,7 +1181,7 @@ Persetujuan pekerja yang terlibat.</textarea>
           </div>
 
           <div style="display: flex; justify-content: flex-end; gap: 10px;">
-            <button type="button" class="btn-success" onclick="janaPreviewPermohonanKebenaran()">📄 Jana, Simpan Tugasan & Preview (Lampiran 6)</button>
+            <button type="button" id="btnJanaSimpanPmt" class="btn-success" onclick="janaPreviewPermohonanKebenaran()">📄 Jana, Simpan Tugasan & Preview (Lampiran 6)</button>
           </div>
         </div>
       </div>
@@ -1156,11 +1197,11 @@ Persetujuan pekerja yang terlibat.</textarea>
           <table class="aduan-table" style="margin-top: 0;">
             <thead>
               <tr>
-                <th style="width: 18%;">No. Fail PMT</th>
-                <th style="width: 30%;">Nama Syarikat / Pemohon</th>
-                <th style="width: 18%;">Syor Siasatan</th>
-                <th style="width: 14%;">Tarikh Siasatan</th>
-                <th style="width: 20%; text-align: center;">Tindakan</th>
+                <th style="width: 17%;">No. Fail PMT</th>
+                <th style="width: 28%;">Nama Syarikat / Pemohon</th>
+                <th style="width: 17%;">Syor Siasatan</th>
+                <th style="width: 13%;">Tarikh Siasatan</th>
+                <th style="width: 25%; text-align: center;">Tindakan</th>
               </tr>
             </thead>
             <tbody id="tbodySenaraiTugasan">
@@ -1177,6 +1218,7 @@ Persetujuan pekerja yang terlibat.</textarea>
     <div class="preview-toolbar">
       <div id="previewModalTajuk" style="font-weight: 700; font-size: 15px;">📄 Preview Dokumen</div>
       <div class="preview-toolbar-actions">
+        <button type="button" id="btnPreviewKemaskini" class="btn-primary" style="background-color: #2563eb;" onclick="kemaskiniDariPreview()">✏️ Kemaskini</button>
         <button type="button" class="btn-success" style="background-color: #0284c7;" onclick="muatTurunWordDokumenSemasa()">📥 Muat Turun Word</button>
         <button type="button" class="btn-primary" onclick="window.print()">🖨️ Cetak Dokumen</button>
         <button type="button" class="btn-cancel" onclick="document.getElementById('modalPreviewBorangAduan').style.display='none'">✖ Tutup</button>
@@ -1197,6 +1239,8 @@ Persetujuan pekerja yang terlibat.</textarea>
       { nama: "Masita binti Alias", jawatan: "Kerani", tel: "019-3808926", emel: "ldg.bk.paloh@sdguthrie.com" }
     ];
     let namaFailWordSemasa = "Laporan_Siasatan_PMT.doc";
+    let indexEditTugasan = -1;
+    let indexPaparanTugasan = -1;
 
     document.addEventListener("DOMContentLoaded", () => {
       const now = new Date();
@@ -1350,62 +1394,196 @@ Persetujuan pekerja yang terlibat.</textarea>
       `;
     }
 
+    function kumpulDataBorangPmt() {
+      return {
+        pejabatTk: document.getElementById("pmtPejabatTk").value.trim(),
+        tarikhTerimaIso: document.getElementById("pmtTarikhTerima").value,
+        tarikhLengkapIso: document.getElementById("pmtTarikhLengkap").value,
+        noFailPmt: document.getElementById("pmtNoFailPmt").value.trim(),
+        noFailLmd: document.getElementById("pmtNoFailLmd").value.trim(),
+        tarikhSiasatanIso: document.getElementById("pmtTarikhSiasatan").value,
+        masaSiasatan24: document.getElementById("pmtMasaSiasatan").value,
+        jenisArr: Array.from(document.querySelectorAll(".pmt-chk-jenis:checked")).map((c) => c.value),
+        cArr: Array.from(document.querySelectorAll(".pmt-chk-c:checked")).map((c) => c.value),
+        namaSyarikat: document.getElementById("pmtNamaSyarikat").value.trim(),
+        alamatSyarikat: document.getElementById("pmtAlamatSyarikat").value.trim(),
+        poskod: document.getElementById("pmtPoskod").value.trim(),
+        bandar: document.getElementById("pmtBandar").value.trim(),
+        negeri: document.getElementById("pmtNegeri").value.trim(),
+        noSsm: document.getElementById("pmtNoSsm").value.trim(),
+        telPejabat: document.getElementById("pmtTelPejabat").value.trim(),
+        telBimbit: document.getElementById("pmtTelBimbit").value.trim(),
+        emelSyarikat: document.getElementById("pmtEmelSyarikat").value.trim(),
+        sektor: document.getElementById("pmtSektor").value,
+        sektorLainTeks: document.getElementById("pmtSektorLainTeks").value.trim(),
+        aktiviti: document.getElementById("pmtAktiviti").value.trim(),
+        temubualList: JSON.parse(JSON.stringify(senaraiTemubualPmt)),
+        tarikhBilPekerjaIso: document.getElementById("pmtTarikhBilPekerja").value,
+        lt: parseInt(document.getElementById("pmtLelakiTempatan").value, 10) || 0,
+        la: parseInt(document.getElementById("pmtLelakiAsing").value, 10) || 0,
+        pt: parseInt(document.getElementById("pmtPerempuanTempatan").value, 10) || 0,
+        pa: parseInt(document.getElementById("pmtPerempuanAsing").value, 10) || 0,
+        noFailPmk: document.getElementById("pmtNoFailPmk").value.trim(),
+        statusPatuh: document.querySelector('input[name="pmtStatusPatuh"]:checked')?.value || "Patuh",
+        kesalahanTeks: document.getElementById("pmtKesalahanTeks").value.trim(),
+        latarBelakang: document.getElementById("pmtLatarBelakang").value.trim(),
+        info1: document.getElementById("pmtInfo1").value.trim(),
+        info2: document.getElementById("pmtInfo2").value.trim(),
+        info3: document.getElementById("pmtInfo3").value.trim(),
+        info4: document.getElementById("pmtInfo4").value.trim(),
+        info5: document.getElementById("pmtInfo5").value.trim(),
+        info6: document.getElementById("pmtInfo6").value.trim(),
+        info7: document.getElementById("pmtInfo7").value.trim(),
+        kebaikanPekerja: document.getElementById("pmtKebaikanPekerja").value.trim(),
+        cadanganTarikh: document.getElementById("pmtCadanganTarikh").value.trim(),
+        syorStatus: document.getElementById("pmtSyorStatus").value,
+        ulasanSyorRaw: document.getElementById("pmtUlasanSyor").value,
+        jawatanPenyiasat: document.getElementById("pmtJawatanPenyiasat").value.trim(),
+        tarikhLaporanIso: document.getElementById("pmtTarikhLaporan").value,
+        sertakanSuratLitup: document.getElementById("pmtSertakanSuratLitup").checked,
+        rujSurat: document.getElementById("pmtRujSurat").value.trim(),
+        namaKetuaPejabat: document.getElementById("pmtNamaKetuaPejabat").value.trim(),
+        alamatPengarahNegeri: document.getElementById("pmtAlamatPengarahNegeri").value,
+        tajukSuratLitup: document.getElementById("pmtTajukSuratLitup").value.trim(),
+        senaraiDokumenSurat: document.getElementById("pmtSenaraiDokumenSurat").value,
+        gunaTandatangan: document.getElementById("pmtGunaTandatangan").checked
+      };
+    }
+
+    function pulihkanDataKeBorangPmt(d) {
+      if (!d) return;
+      document.getElementById("pmtPejabatTk").value = d.pejabatTk || "Pejabat Tenaga Kerja Kluang";
+      document.getElementById("pmtTarikhTerima").value = d.tarikhTerimaIso || "";
+      document.getElementById("pmtTarikhLengkap").value = d.tarikhLengkapIso || "";
+      document.getElementById("pmtNoFailPmt").value = d.noFailPmt || "";
+      document.getElementById("pmtNoFailLmd").value = d.noFailLmd || "";
+      document.getElementById("pmtTarikhSiasatan").value = d.tarikhSiasatanIso || "";
+      document.getElementById("pmtMasaSiasatan").value = d.masaSiasatan24 || "15:00";
+
+      const jenisSet = new Set(d.jenisArr || []);
+      document.querySelectorAll(".pmt-chk-jenis").forEach((chk) => {
+        chk.checked = jenisSet.has(chk.value);
+      });
+      togolSubPotonganPmt();
+
+      const cSet = new Set(d.cArr || []);
+      document.querySelectorAll(".pmt-chk-c").forEach((chk) => {
+        chk.checked = cSet.has(chk.value);
+      });
+
+      document.getElementById("pmtNamaSyarikat").value = d.namaSyarikat || "";
+      document.getElementById("pmtAlamatSyarikat").value = d.alamatSyarikat || "";
+      document.getElementById("pmtPoskod").value = d.poskod || "";
+      document.getElementById("pmtBandar").value = d.bandar || "";
+      document.getElementById("pmtNegeri").value = d.negeri || "JOHOR";
+      document.getElementById("pmtNoSsm").value = d.noSsm || "";
+      document.getElementById("pmtTelPejabat").value = d.telPejabat || "";
+      document.getElementById("pmtTelBimbit").value = d.telBimbit || "";
+      document.getElementById("pmtEmelSyarikat").value = d.emelSyarikat || "";
+      document.getElementById("pmtSektor").value = d.sektor || "Perladangan";
+      togolSektorLainPmt();
+      document.getElementById("pmtSektorLainTeks").value = d.sektorLainTeks || "";
+      document.getElementById("pmtAktiviti").value = d.aktiviti || "";
+
+      senaraiTemubualPmt = Array.isArray(d.temubualList) ? JSON.parse(JSON.stringify(d.temubualList)) : [];
+      renderJadualTemubualPmt();
+
+      document.getElementById("pmtTarikhBilPekerja").value = d.tarikhBilPekerjaIso || "";
+      document.getElementById("pmtLelakiTempatan").value = d.lt ?? 0;
+      document.getElementById("pmtLelakiAsing").value = d.la ?? 0;
+      document.getElementById("pmtPerempuanTempatan").value = d.pt ?? 0;
+      document.getElementById("pmtPerempuanAsing").value = d.pa ?? 0;
+      kiraJumlahPekerjaPmt();
+
+      document.getElementById("pmtNoFailPmk").value = d.noFailPmk || "";
+      document.querySelectorAll('input[name="pmtStatusPatuh"]').forEach((rad) => {
+        rad.checked = rad.value === (d.statusPatuh || "Patuh");
+      });
+      togolKesalahanPmt();
+      document.getElementById("pmtKesalahanTeks").value = d.kesalahanTeks || "";
+      document.getElementById("pmtLatarBelakang").value = d.latarBelakang || "";
+      document.getElementById("pmtInfo1").value = d.info1 || "";
+      document.getElementById("pmtInfo2").value = d.info2 || "";
+      document.getElementById("pmtInfo3").value = d.info3 || "";
+      document.getElementById("pmtInfo4").value = d.info4 || "";
+      document.getElementById("pmtInfo5").value = d.info5 || "";
+      document.getElementById("pmtInfo6").value = d.info6 || "";
+      document.getElementById("pmtInfo7").value = d.info7 || "";
+      document.getElementById("pmtKebaikanPekerja").value = d.kebaikanPekerja || "";
+      document.getElementById("pmtCadanganTarikh").value = d.cadanganTarikh || "";
+
+      document.getElementById("pmtSyorStatus").value = d.syorStatus || "PERMOHONAN DISOKONG";
+      document.getElementById("pmtUlasanSyor").value = d.ulasanSyorRaw || "";
+      document.getElementById("pmtJawatanPenyiasat").value = d.jawatanPenyiasat || "PEN. PENGARAH TENAGA KERJA";
+      document.getElementById("pmtTarikhLaporan").value = d.tarikhLaporanIso || "";
+
+      document.getElementById("pmtSertakanSuratLitup").checked = d.sertakanSuratLitup !== false;
+      document.getElementById("pmtRujSurat").value = d.rujSurat || "";
+      document.getElementById("pmtNamaKetuaPejabat").value = d.namaKetuaPejabat || "";
+      document.getElementById("pmtAlamatPengarahNegeri").value = d.alamatPengarahNegeri || "";
+      document.getElementById("pmtTajukSuratLitup").value = d.tajukSuratLitup || "";
+      document.getElementById("pmtSenaraiDokumenSurat").value = d.senaraiDokumenSurat || "";
+      document.getElementById("pmtGunaTandatangan").checked = !!d.gunaTandatangan;
+    }
+
     function janaPreviewPermohonanKebenaran() {
-      const namaSyarikat = (document.getElementById("pmtNamaSyarikat").value.trim() || "SD GUTHRIE BERHAD (BUKIT PALOH ESTATE)").toUpperCase();
-      const alamatSyarikat = (document.getElementById("pmtAlamatSyarikat").value.trim() || "K/B NO.107").toUpperCase();
-      const poskod = document.getElementById("pmtPoskod").value.trim() || "86609";
-      const bandar = (document.getElementById("pmtBandar").value.trim() || "PALOH, KLUANG").toUpperCase();
-      const negeri = (document.getElementById("pmtNegeri").value.trim() || "JOHOR").toUpperCase();
-      const telPejabat = document.getElementById("pmtTelPejabat").value.trim() || "019-3808926";
-      const telBimbit = document.getElementById("pmtTelBimbit").value.trim() || "019-3808926";
-      const emelSyarikat = document.getElementById("pmtEmelSyarikat").value.trim() || "ldg.bk.paloh@sdguthrie.com";
-      const noSsm = document.getElementById("pmtNoSsm").value.trim() || "200401009263 (647766-V)";
-      const sektor = document.getElementById("pmtSektor").value;
-      const sektorLainTeks = document.getElementById("pmtSektorLainTeks").value.trim();
-      const aktiviti = document.getElementById("pmtAktiviti").value.trim() || "Ladang kelapa sawit";
+      const d = kumpulDataBorangPmt();
 
-      const pejabatTk = document.getElementById("pmtPejabatTk").value.trim() || "Pejabat Tenaga Kerja Kluang";
-      const noFailPmt = document.getElementById("pmtNoFailPmt").value.trim() || "PMT10103/2026/0135";
-      const noFailLmd = document.getElementById("pmtNoFailLmd").value.trim() || "1010306919";
-      const tarikhTerima = formatTarikhSlash(document.getElementById("pmtTarikhTerima").value);
-      const tarikhLengkap = formatTarikhSlash(document.getElementById("pmtTarikhLengkap").value);
-      const tarikhSiasatan = formatTarikhSlash(document.getElementById("pmtTarikhSiasatan").value);
-      const masaSiasatan = formatMasaMY(document.getElementById("pmtMasaSiasatan").value);
-      const tarikhBilPekerja = formatTarikhSlash(document.getElementById("pmtTarikhBilPekerja").value);
+      const namaSyarikat = (d.namaSyarikat || "SD GUTHRIE BERHAD (BUKIT PALOH ESTATE)").toUpperCase();
+      const alamatSyarikat = (d.alamatSyarikat || "K/B NO.107").toUpperCase();
+      const poskod = d.poskod || "86609";
+      const bandar = (d.bandar || "PALOH, KLUANG").toUpperCase();
+      const negeri = (d.negeri || "JOHOR").toUpperCase();
+      const telPejabat = d.telPejabat || "019-3808926";
+      const telBimbit = d.telBimbit || "019-3808926";
+      const emelSyarikat = d.emelSyarikat || "ldg.bk.paloh@sdguthrie.com";
+      const noSsm = d.noSsm || "200401009263 (647766-V)";
+      const sektor = d.sektor;
+      const sektorLainTeks = d.sektorLainTeks;
+      const aktiviti = d.aktiviti || "Ladang kelapa sawit";
 
-      const jenisSet = new Set(Array.from(document.querySelectorAll(".pmt-chk-jenis:checked")).map((c) => c.value));
-      const cSet = new Set(Array.from(document.querySelectorAll(".pmt-chk-c:checked")).map((c) => c.value));
+      const pejabatTk = d.pejabatTk || "Pejabat Tenaga Kerja Kluang";
+      const noFailPmt = d.noFailPmt || "PMT10103/2026/0135";
+      const noFailLmd = d.noFailLmd || "1010306919";
+      const tarikhTerima = formatTarikhSlash(d.tarikhTerimaIso);
+      const tarikhLengkap = formatTarikhSlash(d.tarikhLengkapIso);
+      const tarikhSiasatan = formatTarikhSlash(d.tarikhSiasatanIso);
+      const masaSiasatan = formatMasaMY(d.masaSiasatan24);
+      const tarikhBilPekerja = formatTarikhSlash(d.tarikhBilPekerjaIso);
 
-      const lt = parseInt(document.getElementById("pmtLelakiTempatan").value, 10) || 0;
-      const la = parseInt(document.getElementById("pmtLelakiAsing").value, 10) || 0;
-      const pt = parseInt(document.getElementById("pmtPerempuanTempatan").value, 10) || 0;
-      const pa = parseInt(document.getElementById("pmtPerempuanAsing").value, 10) || 0;
+      const jenisSet = new Set(d.jenisArr);
+      const cSet = new Set(d.cArr);
 
-      const noFailPmk = document.getElementById("pmtNoFailPmk").value.trim();
-      const statusPatuh = document.querySelector('input[name="pmtStatusPatuh"]:checked')?.value || "Patuh";
-      const kesalahanTeks = document.getElementById("pmtKesalahanTeks").value.trim();
-      const latarBelakang = document.getElementById("pmtLatarBelakang").value.trim();
-      const info1 = document.getElementById("pmtInfo1").value.trim();
-      const info2 = document.getElementById("pmtInfo2").value.trim();
-      const info3 = document.getElementById("pmtInfo3").value.trim();
-      const info4 = document.getElementById("pmtInfo4").value.trim();
-      const info5 = document.getElementById("pmtInfo5").value.trim();
-      const info6 = document.getElementById("pmtInfo6").value.trim();
-      const info7 = document.getElementById("pmtInfo7").value.trim();
-      const kebaikanPekerja = document.getElementById("pmtKebaikanPekerja").value.trim();
-      const cadanganTarikh = document.getElementById("pmtCadanganTarikh").value.trim();
+      const lt = d.lt;
+      const la = d.la;
+      const pt = d.pt;
+      const pa = d.pa;
 
-      const syorStatus = document.getElementById("pmtSyorStatus").value;
-      const ulasanSyorLines = document.getElementById("pmtUlasanSyor").value.trim().split(/\r?\n/).filter(Boolean);
-      const jawatanPenyiasat = document.getElementById("pmtJawatanPenyiasat").value.trim().toUpperCase();
-      const tarikhLaporanPenuh = formatTarikhPenuhMY(document.getElementById("pmtTarikhLaporan").value);
+      const noFailPmk = d.noFailPmk;
+      const statusPatuh = d.statusPatuh;
+      const kesalahanTeks = d.kesalahanTeks;
+      const latarBelakang = d.latarBelakang;
+      const info1 = d.info1;
+      const info2 = d.info2;
+      const info3 = d.info3;
+      const info4 = d.info4;
+      const info5 = d.info5;
+      const info6 = d.info6;
+      const info7 = d.info7;
+      const kebaikanPekerja = d.kebaikanPekerja;
+      const cadanganTarikh = d.cadanganTarikh;
+
+      const syorStatus = d.syorStatus;
+      const ulasanSyorLines = (d.ulasanSyorRaw || "").trim().split(/\r?\n/).filter(Boolean);
+      const jawatanPenyiasat = (d.jawatanPenyiasat || "PEN. PENGARAH TENAGA KERJA").toUpperCase();
+      const tarikhLaporanPenuh = formatTarikhPenuhMY(d.tarikhLaporanIso);
       const namaPegawai = (document.getElementById("namaPegawaiSidebar")?.textContent.trim() || "MOHAMAD HAFIZ BIN ABU BAKAR").toUpperCase();
-      const gunaTandatangan = document.getElementById("pmtGunaTandatangan").checked;
+      const gunaTandatangan = d.gunaTandatangan;
 
-      const bilBarisTemubual = Math.max(2, senaraiTemubualPmt.length);
+      const bilBarisTemubual = Math.max(2, d.temubualList.length);
       let temubualHTML = "";
       for (let i = 0; i < bilBarisTemubual; i++) {
-        const p = senaraiTemubualPmt[i];
+        const p = d.temubualList[i];
         if (p && (p.nama || p.jawatan || p.tel || p.emel)) {
           const kontak = [p.tel, p.emel].filter(Boolean).join("<br />");
           temubualHTML += `
@@ -1954,7 +2132,7 @@ Persetujuan pekerja yang terlibat.</textarea>
 
       // MUKA SURAT 5: SURAT LITUP KE PENGARAH TENAGA KERJA NEGERI
       let page5SuratHTML = "";
-      if (document.getElementById("pmtSertakanSuratLitup").checked) {
+      if (d.sertakanSuratLitup) {
         const elInfoPejabat = document.getElementById("infoPejabatSidebar");
         const barisPejabat = elInfoPejabat ? elInfoPejabat.innerText.split("\n").map((s) => s.trim()).filter(Boolean) : [];
         const namaPtkRaw = (barisPejabat[0] || "PEJABAT TENAGA KERJA KLUANG").toUpperCase();
@@ -1965,12 +2143,12 @@ Persetujuan pekerja yang terlibat.</textarea>
         const poskodBandarPtkRaw = (barisPejabat[5] || "86000 KLUANG").toUpperCase();
         const negeriPtkRaw = (barisPejabat[6] || "JOHOR DARUL TAKZIM").toUpperCase();
 
-        const rujSurat = document.getElementById("pmtRujSurat").value.trim();
-        const alamatPengarahHTML = document.getElementById("pmtAlamatPengarahNegeri").value.trim().split(/\r?\n/).join("<br />");
-        const tajukSurat = document.getElementById("pmtTajukSuratLitup").value.trim().toUpperCase();
-        const namaKetuaPejabat = (document.getElementById("pmtNamaKetuaPejabat").value.trim() || "MOHD FAIZAL BIN MOHAMMAD").toUpperCase();
+        const rujSurat = d.rujSurat;
+        const alamatPengarahHTML = (d.alamatPengarahNegeri || "").trim().split(/\r?\n/).join("<br />");
+        const tajukSurat = (d.tajukSuratLitup || "").toUpperCase();
+        const namaKetuaPejabat = (d.namaKetuaPejabat || "MOHD FAIZAL BIN MOHAMMAD").toUpperCase();
 
-        const senaraiDok = document.getElementById("pmtSenaraiDokumenSurat").value.trim().split(/\r?\n/).filter(Boolean);
+        const senaraiDok = (d.senaraiDokumenSurat || "").trim().split(/\r?\n/).filter(Boolean);
         const romanNums = ["i.", "ii.", "iii.", "iv.", "v.", "vi.", "vii.", "viii."];
         const dokRowsHTML = senaraiDok
           .map((dTeks, idx) => `<tr><td style="width:28px; vertical-align:top; padding:2px 0;">${romanNums[idx] || idx + 1 + "."}</td><td style="vertical-align:top; padding:2px 0;">${dTeks}</td></tr>`)
@@ -2070,14 +2248,25 @@ Persetujuan pekerja yang terlibat.</textarea>
         namaSyarikat,
         syorStatus,
         tarikhSiasatan,
-        htmlDokumen: gabunganHTML
+        htmlDokumen: gabunganHTML,
+        dataMentah: d
       };
-      const idxSediaAda = senaraiTugasanPmt.findIndex((item) => item.noFailPmt === noFailPmt);
-      if (idxSediaAda >= 0) {
-        senaraiTugasanPmt[idxSediaAda] = rekodTugasan;
+
+      if (indexEditTugasan >= 0 && senaraiTugasanPmt[indexEditTugasan]) {
+        senaraiTugasanPmt[indexEditTugasan] = rekodTugasan;
+        indexPaparanTugasan = indexEditTugasan;
       } else {
-        senaraiTugasanPmt.unshift(rekodTugasan);
+        const idxSediaAda = senaraiTugasanPmt.findIndex((item) => item.noFailPmt === noFailPmt);
+        if (idxSediaAda >= 0) {
+          senaraiTugasanPmt[idxSediaAda] = rekodTugasan;
+          indexPaparanTugasan = idxSediaAda;
+        } else {
+          senaraiTugasanPmt.unshift(rekodTugasan);
+          indexPaparanTugasan = 0;
+        }
       }
+
+      batalModKemaskini(false);
       localStorage.setItem("myPmt_senaraiTugasan", JSON.stringify(senaraiTugasanPmt));
       renderSenaraiTugasan();
 
@@ -2089,7 +2278,7 @@ Persetujuan pekerja yang terlibat.</textarea>
     }
 
     // =========================================================================
-    // PENGURUSAN JADUAL SENARAI TUGASAN
+    // PENGURUSAN JADUAL SENARAI TUGASAN (PAPAR, KEMASKINI & HAPUS)
     // =========================================================================
     function renderSenaraiTugasan() {
       const tbody = document.getElementById("tbodySenaraiTugasan");
@@ -2109,7 +2298,8 @@ Persetujuan pekerja yang terlibat.</textarea>
             <td><span class="badge-jenis">${item.syorStatus}</span></td>
             <td>${item.tarikhSiasatan}</td>
             <td style="text-align: center; white-space: nowrap;">
-              <button type="button" class="btn-sm-edit" onclick="paparTugasanPmt(${idx})" style="margin-right: 6px;">📄 Papar</button>
+              <button type="button" class="btn-sm-edit" onclick="paparTugasanPmt(${idx})" style="margin-right: 4px;">📄 Papar</button>
+              <button type="button" class="btn-sm-update" onclick="kemaskiniTugasanPmt(${idx})" style="margin-right: 4px;">✏️ Kemaskini</button>
               <button type="button" class="btn-sm-del" onclick="hapusTugasanPmt(${idx})">🗑️ Hapus</button>
             </td>
           </tr>
@@ -2121,6 +2311,7 @@ Persetujuan pekerja yang terlibat.</textarea>
     function paparTugasanPmt(index) {
       const item = senaraiTugasanPmt[index];
       if (!item) return;
+      indexPaparanTugasan = index;
       namaFailWordSemasa = `Laporan_Siasatan_${item.noFailPmt.replace(/\//g, "_")}.doc`;
       document.getElementById("previewModalTajuk").textContent = `📄 Preview Tugasan (${item.noFailPmt})`;
       document.getElementById("previewKandunganBorangAduan").innerHTML = item.htmlDokumen;
@@ -2128,8 +2319,69 @@ Persetujuan pekerja yang terlibat.</textarea>
       document.getElementById("modalPreviewBorangAduan").style.display = "flex";
     }
 
+    function kemaskiniTugasanPmt(index) {
+      const item = senaraiTugasanPmt[index];
+      if (!item) return;
+
+      if (!item.dataMentah) {
+        alert("Rekod lama ini tidak mempunyai data borang yang boleh disunting. Sila jana rekod baharu.");
+        return;
+      }
+
+      indexEditTugasan = index;
+      document.getElementById("modalPreviewBorangAduan").style.display = "none";
+
+      // Tukar ke paparan borang utama
+      buttons.forEach((b) => b.classList.remove("active"));
+      const btnBorang = document.querySelector('.menu-btn[data-action="permohonan-kebenaran-kp"]');
+      if (btnBorang) btnBorang.classList.add("active");
+
+      previewTitle.textContent = "PERMOHONAN KEBENARAN KETUA PENGARAH";
+      previewDetail.textContent = `Remark: LAMPIRAN 6 / PMT | Mod Kemaskini (${item.noFailPmt})`;
+
+      document.getElementById("view-senarai-tugasan").style.display = "none";
+      document.getElementById("form-permohonan-kebenaran").style.display = "block";
+
+      // Papar banner mod kemaskini
+      const banner = document.getElementById("bannerModKemaskini");
+      const teksBanner = document.getElementById("teksModKemaskini");
+      const btnSimpan = document.getElementById("btnJanaSimpanPmt");
+      if (banner && teksBanner) {
+        banner.style.display = "flex";
+        teksBanner.textContent = `✏️ Mod Kemaskini Aktif — No. Fail PMT: ${item.noFailPmt} (${item.namaSyarikat})`;
+      }
+      if (btnSimpan) {
+        btnSimpan.textContent = "💾 Simpan Kemaskini & Preview (Lampiran 6)";
+      }
+
+      pulihkanDataKeBorangPmt(item.dataMentah);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function kemaskiniDariPreview() {
+      if (indexPaparanTugasan >= 0) {
+        kemaskiniTugasanPmt(indexPaparanTugasan);
+      } else {
+        document.getElementById("modalPreviewBorangAduan").style.display = "none";
+      }
+    }
+
+    function batalModKemaskini(resetTeksHeader = true) {
+      indexEditTugasan = -1;
+      const banner = document.getElementById("bannerModKemaskini");
+      const btnSimpan = document.getElementById("btnJanaSimpanPmt");
+      if (banner) banner.style.display = "none";
+      if (btnSimpan) {
+        btnSimpan.textContent = "📄 Jana, Simpan Tugasan & Preview (Lampiran 6)";
+      }
+      if (resetTeksHeader) {
+        previewDetail.textContent = "Remark: LAMPIRAN 6 / PMT | Action: permohonan-kebenaran-kp";
+      }
+    }
+
     function hapusTugasanPmt(index) {
       if (confirm("Adakah anda pasti ingin memadam tugasan ini?")) {
+        if (indexEditTugasan === index) batalModKemaskini();
         senaraiTugasanPmt.splice(index, 1);
         localStorage.setItem("myPmt_senaraiTugasan", JSON.stringify(senaraiTugasanPmt));
         renderSenaraiTugasan();
