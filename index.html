@@ -1694,10 +1694,10 @@ Persetujuan pekerja yang terlibat.</textarea>
               <tr>
                 <td style="width:6%; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangA"))}</td>
                 <td style="width:28%; vertical-align:top;"><strong>Perlanjutan Tempoh Bayaran Upah</strong><br><span style="font-size:7.5pt;">Seksyen 19</span></td>
-                <td style="width:15%; vertical-align:top; font-style:italic;">Borang A</td>
+                <td style="width:15%; vertical-align:top; font-style:italic; text-align:right; padding-right:8px;">Borang A</td>
                 <td style="width:6%; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangB"))}</td>
                 <td style="width:30%; vertical-align:top;"><strong>Pendahuluan Upah</strong><br><span style="font-size:7.5pt;">Seksyen 22</span></td>
-                <td style="width:15%; vertical-align:top; font-style:italic;">Borang B</td>
+                <td style="width:15%; vertical-align:top; font-style:italic; text-align:right;">Borang B</td>
               </tr>
             </table>
 
@@ -1706,50 +1706,51 @@ Persetujuan pekerja yang terlibat.</textarea>
                 <tr>
                   <td style="width:6%; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangC"))}</td>
                   <td style="width:28%; vertical-align:top;"><strong>Potongan Upah</strong><br><span style="font-size:7.5pt;">Seksyen 24</span></td>
-                  <td style="vertical-align:top; font-style:italic;">Borang C</td>
+                  <td style="width:15%; vertical-align:top; font-style:italic; text-align:right; padding-right:8px;">Borang C</td>
+                  <td style="width:51%;"></td>
                 </tr>
               </table>
 
-              <table style="width:100%; border-collapse:collapse; font-size:7.5pt; margin-left:14px;">
+              <table style="width:100%; border-collapse:collapse; font-size:7.5pt;">
                 <tr>
-                  <td style="width:5%; padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c1"))}</td>
+                  <td style="width:5%; padding:3px 0; vertical-align:top; text-align:center;">${kotakTickHTML(cSet.has("c1"))}</td>
                   <td style="width:30%; padding:3px 4px; vertical-align:top;">Potongan untuk skim insurans</td>
-                  <td style="width:14%; padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(i)</td>
-                  <td style="width:5%; padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c2"))}</td>
+                  <td style="width:14%; padding:3px 8px 3px 0; vertical-align:top; font-style:italic; font-size:7.5pt; text-align:right; white-space:nowrap;">Lampiran C(i)</td>
+                  <td style="width:5%; padding:3px 0; vertical-align:top; text-align:center;">${kotakTickHTML(cSet.has("c2"))}</td>
                   <td style="width:31%; padding:3px 4px; vertical-align:top;">Potongan untuk pembelian barang keluaran syarikat</td>
-                  <td style="width:15%; padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(ii)</td>
+                  <td style="width:15%; padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt; text-align:right; white-space:nowrap;">Lampiran C(ii)</td>
                 </tr>
                 <tr>
-                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c3"))}</td>
+                  <td style="padding:3px 0; vertical-align:top; text-align:center;">${kotakTickHTML(cSet.has("c3"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk pembayaran FOMEMA</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(iii)</td>
-                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c4"))}</td>
+                  <td style="padding:3px 8px 3px 0; vertical-align:top; font-style:italic; font-size:7.5pt; text-align:right; white-space:nowrap;">Lampiran C(iii)</td>
+                  <td style="padding:3px 0; vertical-align:top; text-align:center;">${kotakTickHTML(cSet.has("c4"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk pembelian saham syarikat</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(iv)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt; text-align:right; white-space:nowrap;">Lampiran C(iv)</td>
                 </tr>
                 <tr>
-                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c5"))}</td>
+                  <td style="padding:3px 0; vertical-align:top; text-align:center;">${kotakTickHTML(cSet.has("c5"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk tempat tinggal / makanan / elektrik / air</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(v)</td>
-                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c6"))}</td>
+                  <td style="padding:3px 8px 3px 0; vertical-align:top; font-style:italic; font-size:7.5pt; text-align:right; white-space:nowrap;">Lampiran C(v)</td>
+                  <td style="padding:3px 0; vertical-align:top; text-align:center;">${kotakTickHTML(cSet.has("c6"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk bayaran perubatan</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(vi)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt; text-align:right; white-space:nowrap;">Lampiran C(vi)</td>
                 </tr>
                 <tr>
-                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c7"))}</td>
+                  <td style="padding:3px 0; vertical-align:top; text-align:center;">${kotakTickHTML(cSet.has("c7"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk membayar balik pinjaman perumahan / kenderaan / komputer / pelajaran / peribadi / koperasi</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(vii)</td>
-                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c8"))}</td>
+                  <td style="padding:3px 8px 3px 0; vertical-align:top; font-style:italic; font-size:7.5pt; text-align:right; white-space:nowrap;">Lampiran C(vii)</td>
+                  <td style="padding:3px 0; vertical-align:top; text-align:center;">${kotakTickHTML(cSet.has("c8"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk skim kebajikan / simpanan pekerja</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(viii)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt; text-align:right; white-space:nowrap;">Lampiran C(viii)</td>
                 </tr>
                 <tr>
-                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c9"))}</td>
+                  <td style="padding:3px 0; vertical-align:top; text-align:center;">${kotakTickHTML(cSet.has("c9"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk pembelian barang keluaran syarikat</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(ix)</td>
-                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c10"))}</td>
+                  <td style="padding:3px 8px 3px 0; vertical-align:top; font-style:italic; font-size:7.5pt; text-align:right; white-space:nowrap;">Lampiran C(ix)</td>
+                  <td style="padding:3px 0; vertical-align:top; text-align:center;">${kotakTickHTML(cSet.has("c10"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Lain-lain jenis potongan. Sila nyatakan jenis potongan</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(x)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt; text-align:right; white-space:nowrap;">Lampiran C(x)</td>
                 </tr>
               </table>
             </div>
@@ -1758,34 +1759,34 @@ Persetujuan pekerja yang terlibat.</textarea>
               <tr>
                 <td style="width:6%; padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangM"))}</td>
                 <td style="width:28%; padding:4px 2px; vertical-align:top;"><strong>Bayaran Upah Secara Wang Tunai/Cek Tunai</strong><br><span style="font-size:7.5pt;">Seksyen 25A(2A)</span></td>
-                <td style="width:15%; padding:4px 0; vertical-align:top; font-style:italic;">Borang M</td>
+                <td style="width:15%; padding:4px 8px 4px 0; vertical-align:top; font-style:italic; text-align:right;">Borang M</td>
                 <td style="width:6%; padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangG"))}</td>
                 <td style="width:30%; padding:4px 2px; vertical-align:top;"><strong>Pengumpulan Hari Rehat</strong><br><span style="font-size:7.5pt;">Seksyen 59</span></td>
-                <td style="width:15%; padding:4px 0; vertical-align:top; font-style:italic;">Borang G</td>
+                <td style="width:15%; padding:4px 0; vertical-align:top; font-style:italic; text-align:right;">Borang G</td>
               </tr>
               <tr>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangF"))}</td>
                 <td style="padding:4px 2px; vertical-align:top;"><strong>Kelonggaran Waktu Kerja</strong><br><span style="font-size:7.5pt;">Seksyen 60A(1)(a)(b)(c)(d)</span></td>
-                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang F</td>
+                <td style="padding:4px 8px 4px 0; vertical-align:top; font-style:italic; text-align:right;">Borang F</td>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangE"))}</td>
                 <td style="padding:4px 2px; vertical-align:top;"><strong>Had Kerja Lebih Masa</strong><br><span style="font-size:7.5pt;">Seksyen 60A(4)(a)</span></td>
-                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang E</td>
+                <td style="padding:4px 0; vertical-align:top; font-style:italic; text-align:right;">Borang E</td>
               </tr>
               <tr>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangN"))}</td>
                 <td style="padding:4px 2px; vertical-align:top;"><strong>Kelonggaran Waktu Kerja Syif</strong><br><span style="font-size:7.5pt;">Seksyen 60C(1)</span></td>
-                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang N</td>
+                <td style="padding:4px 8px 4px 0; vertical-align:top; font-style:italic; text-align:right;">Borang N</td>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangH"))}</td>
                 <td style="padding:4px 2px; vertical-align:top;"><strong>Skim Bayaran Insentif yang Telah Diluluskan</strong><br><span style="font-size:7.5pt;">Seksyen 60I(3)</span></td>
-                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang H</td>
+                <td style="padding:4px 0; vertical-align:top; font-style:italic; text-align:right;">Borang H</td>
               </tr>
               <tr>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangL"))}</td>
                 <td style="padding:4px 2px; vertical-align:top;"><strong>Simpan Daftar Pekerja Dalam Cara Lain</strong><br><span style="font-size:7.5pt;">Seksyen 61(3)</span></td>
-                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang L</td>
+                <td style="padding:4px 8px 4px 0; vertical-align:top; font-style:italic; text-align:right;">Borang L</td>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangI"))}</td>
                 <td style="padding:4px 2px; vertical-align:top;"><strong>Simpan Daftar di Ibu Pejabat / Tempat Lain</strong><br><span style="font-size:7.5pt;">Peraturan 6, Peraturan-Peraturan Kerja</span></td>
-                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang I</td>
+                <td style="padding:4px 0; vertical-align:top; font-style:italic; text-align:right;">Borang I</td>
               </tr>
             </table>
 
