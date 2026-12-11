@@ -19,7 +19,7 @@
       color: #1f2937;
     }
 
-    /* Side Bar - Tema Hijau Sedap Mata Memandang */
+    /* Side Bar - Tema Dark Slate Forest (Tenang & Tidak Sakit Mata) */
     .sidebar {
       width: 300px;
       min-width: 300px;
@@ -27,49 +27,52 @@
       position: sticky;
       top: 0;
       overflow-y: auto;
-      background-color: #064e3b;
-      color: #ecfdf5;
-      padding: 20px 14px;
+      background: linear-gradient(180deg, #13221d 0%, #0f1b17 100%);
+      color: #e2e8f0;
+      padding: 22px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      border-right: 1px solid #1e332b;
     }
 
     .sidebar-title {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #a7f3d0;
-      padding: 0 10px 8px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      margin-bottom: 4px;
+      letter-spacing: 0.1em;
+      color: #6ee7b7;
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 6px;
     }
 
     .menu-btn {
       width: 100%;
       background-color: transparent;
-      color: #d1fae5;
+      color: #cbd5e1;
       border: 1px solid transparent;
+      border-left: 3px solid transparent;
       border-radius: 8px;
       padding: 12px 14px;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      gap: 5px;
+      transition: all 0.2s ease;
     }
 
     .menu-btn:hover {
-      background-color: #065f46;
+      background-color: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
     }
 
     .menu-btn.active {
-      background-color: #059669;
+      background-color: rgba(16, 185, 129, 0.14);
       color: #ffffff;
-      border-color: #34d399;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      border-color: rgba(16, 185, 129, 0.25);
+      border-left: 3px solid #10b981;
     }
 
     .menu-label {
@@ -79,17 +82,18 @@
     }
 
     .menu-remark {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       color: #6ee7b7;
-      background-color: rgba(16, 185, 129, 0.2);
+      background-color: rgba(16, 185, 129, 0.15);
       align-self: flex-start;
       padding: 2px 8px;
       border-radius: 999px;
+      letter-spacing: 0.03em;
     }
 
     .menu-btn.active .menu-remark {
-      background-color: rgba(255, 255, 255, 0.22);
+      background-color: #059669;
       color: #ffffff;
     }
 
@@ -419,13 +423,13 @@
     }
 
     .preview-toolbar {
-      background: #064e3b;
+      background: #13221d;
       color: #ffffff;
       padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #047857;
+      border-bottom: 1px solid #1e332b;
     }
 
     .preview-toolbar-actions {
@@ -528,29 +532,23 @@
   <!-- KAWASAN CETAKAN TERSEMBUNYI -->
   <div id="printAreaBorangAduan" style="display: none;"></div>
 
-  <!-- SIDEBAR HIJAU -->
+  <!-- SIDEBAR DARK SLATE FOREST -->
   <aside class="sidebar" aria-label="Menu Sisi">
-    <div style="margin-bottom: 22px;">
-      <div
-        class="sidebar-title"
-        style="background-color: #047857; color: #ecfdf5; padding: 8px 10px; border-top: 1px solid rgba(255, 255, 255, 0.22); border-bottom: 1px solid rgba(255, 255, 255, 0.22); border-radius: 4px; margin-bottom: 8px;"
-      >Nama Pegawai</div>
+    <div style="margin-bottom: 18px;">
+      <div class="sidebar-title">Nama Pegawai</div>
       <div
         id="namaPegawaiSidebar"
         contenteditable="true"
         spellcheck="false"
-        style="font-size: 13px; font-weight: 700; color: #ffffff; outline: none; line-height: 1.35; padding: 6px 10px; border-radius: 6px; transition: background-color 0.2s, box-shadow 0.2s; word-wrap: break-word; overflow-wrap: break-word; cursor: text;"
-        onfocus="this.style.backgroundColor='#065f46'; this.style.boxShadow='inset 0 0 0 1px #34d399';"
+        style="font-size: 13px; font-weight: 700; color: #f8fafc; outline: none; line-height: 1.4; padding: 8px 10px; border-radius: 6px; transition: background-color 0.2s, box-shadow 0.2s; word-wrap: break-word; overflow-wrap: break-word; cursor: text;"
+        onfocus="this.style.backgroundColor='rgba(255,255,255,0.06)'; this.style.boxShadow='inset 0 0 0 1px #10b981';"
         onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; this.textContent = this.textContent.trim().toUpperCase() || 'MOHAMAD HAFIZ BIN ABU BAKAR'; simpanNamaPegawaiSidebar(this);"
         oninput="simpanNamaPegawaiSidebar(this);"
         title="Klik untuk edit nama pegawai"
       >MOHAMAD HAFIZ BIN ABU BAKAR</div>
     </div>
 
-    <div
-      class="sidebar-title"
-      style="background-color: #047857; color: #ecfdf5; padding: 8px 10px; border-top: 1px solid rgba(255, 255, 255, 0.22); border-bottom: 1px solid rgba(255, 255, 255, 0.22); border-radius: 4px; margin-bottom: 4px;"
-    >Menu Utama</div>
+    <div class="sidebar-title">Menu Utama</div>
 
     <button
       type="button"
@@ -571,17 +569,17 @@
       <span class="menu-label">SENARAI TUGASAN</span>
     </button>
 
-    <div class="stats" style="margin-top: auto; text-align: left; font-size: 11.5px; padding-top: 14px; color: #d1fae5; border-top: 1px solid rgba(255, 255, 255, 0.16);">
+    <div class="stats" style="margin-top: auto; text-align: left; font-size: 11.5px; padding-top: 14px; color: #94a3b8; border-top: 1px solid rgba(255, 255, 255, 0.08);">
       <div
         id="infoPejabatSidebar"
         contenteditable="true"
         spellcheck="false"
-        style="outline: none; line-height: 1.45; padding: 8px; border-radius: 8px; transition: background-color 0.2s, box-shadow 0.2s; word-wrap: break-word; overflow-wrap: break-word; cursor: text;"
-        onfocus="this.style.backgroundColor='#065f46'; this.style.color='#ffffff'; this.style.boxShadow='inset 0 0 0 1px #34d399';"
-        onblur="this.style.backgroundColor='transparent'; this.style.color='#d1fae5'; this.style.boxShadow='none'; simpanInfoPejabatSidebar(this);"
+        style="outline: none; line-height: 1.5; padding: 8px; border-radius: 8px; transition: background-color 0.2s, box-shadow 0.2s; word-wrap: break-word; overflow-wrap: break-word; cursor: text;"
+        onfocus="this.style.backgroundColor='rgba(255,255,255,0.06)'; this.style.color='#f8fafc'; this.style.boxShadow='inset 0 0 0 1px #10b981';"
+        onblur="this.style.backgroundColor='transparent'; this.style.color='#94a3b8'; this.style.boxShadow='none'; simpanInfoPejabatSidebar(this);"
         oninput="simpanInfoPejabatSidebar(this);"
         title="Klik untuk edit maklumat pejabat"
-      ><strong style="color: #ffffff;">PEJABAT TENAGA KERJA KLUANG</strong><br>
+      ><strong style="color: #f8fafc;">PEJABAT TENAGA KERJA KLUANG</strong><br>
 (KLUANG LABOUR OFFICE)<br>
 (KEMENTERIAN SUMBER MANUSIA)<br>
 (MINISTRY OF HUMAN RESOURCES)<br>
@@ -1191,7 +1189,7 @@ Persetujuan pekerja yang terlibat.</textarea>
       if (p) document.getElementById("infoPejabatSidebar").innerHTML = p;
     }
 
-    // Navigasi Menu Sisi (Hanya Permohonan Kebenaran & Senarai Tugasan)
+    // Navigasi Menu Sisi
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         buttons.forEach((b) => b.classList.remove("active"));
@@ -2028,7 +2026,6 @@ Persetujuan pekerja yang terlibat.</textarea>
         </div>
       `;
 
-      // Simpan rekod ke dalam Senarai Tugasan (kemaskini jika No. Fail PMT sama, atau tambah baharu)
       const rekodTugasan = {
         noFailPmt,
         namaSyarikat,
