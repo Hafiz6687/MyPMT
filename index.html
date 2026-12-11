@@ -1141,7 +1141,7 @@ Portal rasmi : jtksm.mohr.gov.my
             <div class="form-grid-2" style="margin-bottom: 10px;">
               <div>
                 <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Rujukan Surat (Ruj. Kami)</label>
-                <input type="text" id="pmtRujSurat" class="form-control" style="background: #fff;" value="PTK/KG/PMT/0135" />
+                <input type="text" id="pmtRujSurat" class="form-control" style="background: #fff;" placeholder="Automatik selaras dengan No. Fail PMT" value="PMT10103/2026/0135" />
               </div>
               <div>
                 <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Nama Ketua Pejabat (Penandatangan Surat)</label>
@@ -1255,7 +1255,38 @@ Persetujuan pekerja yang terlibat.</textarea>
       renderJadualTemubualPmt();
       renderSenaraiTugasan();
       muatkanProfilSidebar();
+      aktifkanAutoSyncRujukanPmt();
     });
+
+    // =========================================================================
+    // AUTO-SYNC DUA HALA: NO. FAIL PMT <-> RUJUKAN SURAT (RUJ. KAMI)
+    // =========================================================================
+    function aktifkanAutoSyncRujukanPmt() {
+      const inpPmt = document.getElementById("pmtNoFailPmt");
+      const inpRuj = document.getElementById("pmtRujSurat");
+      if (!inpPmt || !inpRuj) return;
+
+      let pmtEditedManually = false;
+      let rujEditedManually = false;
+
+      inpPmt.addEventListener("input", () => {
+        pmtEditedManually = true;
+        // Auto-isi Rujukan Surat jika belum diubah secara berasingan, atau jika kedua-duanya sedang selaras
+        if (!rujEditedManually || inpRuj.value.trim() === "") {
+          inpRuj.value = inpPmt.value;
+          rujEditedManually = false;
+        }
+      });
+
+      inpRuj.addEventListener("input", () => {
+        rujEditedManually = true;
+        // Auto-isi No. Fail PMT jika pengguna menaip di Rujukan Surat dahulu
+        if (!pmtEditedManually || inpPmt.value.trim() === "") {
+          inpPmt.value = inpRuj.value;
+          pmtEditedManually = false;
+        }
+      });
+    }
 
     function simpanNamaPegawaiSidebar(el) {
       localStorage.setItem("myAduan_namaPegawaiSidebar", el.textContent.trim());
