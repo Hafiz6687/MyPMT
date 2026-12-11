@@ -1026,10 +1026,6 @@ Portal rasmi : jtksm.mohr.gov.my
           <div class="form-row">
             <label>1. Pematuhan Undang-Undang</label>
             <div>
-              <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 8px; flex-wrap: wrap;">
-                <span style="font-size: 13px; font-weight: 600;">No. fail PMK (Jika ada):</span>
-                <input type="text" id="pmtNoFailPmk" class="form-control" style="max-width: 240px;" placeholder="Contoh: 1010306919" value="1010306919" />
-              </div>
               <div class="radio-inline">
                 <label><input type="radio" name="pmtStatusPatuh" value="Patuh" checked onchange="togolKesalahanPmt()" style="accent-color: #059669;" /> Patuh</label>
                 <label><input type="radio" name="pmtStatusPatuh" value="Tidak patuh" onchange="togolKesalahanPmt()" style="accent-color: #059669;" /> Tidak patuh</label>
@@ -1854,7 +1850,7 @@ Persetujuan pekerja yang terlibat.</textarea>
         la: parseInt(document.getElementById("pmtLelakiAsing").value, 10) || 0,
         pt: parseInt(document.getElementById("pmtPerempuanTempatan").value, 10) || 0,
         pa: parseInt(document.getElementById("pmtPerempuanAsing").value, 10) || 0,
-        noFailPmk: document.getElementById("pmtNoFailPmk").value.trim(),
+        noFailPmk: document.getElementById("pmtNoFailLmd").value.trim(),
         statusPatuh: document.querySelector('input[name="pmtStatusPatuh"]:checked')?.value || "Patuh",
         kesalahanTeks: document.getElementById("pmtKesalahanTeks").value.trim(),
         latarBelakang: document.getElementById("pmtLatarBelakang").value.trim(),
@@ -1930,7 +1926,6 @@ Persetujuan pekerja yang terlibat.</textarea>
       document.getElementById("pmtPerempuanAsing").value = d.pa ?? 0;
       kiraJumlahPekerjaPmt();
 
-      document.getElementById("pmtNoFailPmk").value = d.noFailPmk || "";
       document.querySelectorAll('input[name="pmtStatusPatuh"]').forEach((rad) => {
         rad.checked = rad.value === (d.statusPatuh || "Patuh");
       });
@@ -1987,7 +1982,7 @@ Persetujuan pekerja yang terlibat.</textarea>
       const pt = d.pt;
       const pa = d.pa;
 
-      const noFailPmk = d.noFailPmk;
+      const noFailPmk = noFailLmd;
       const statusPatuh = d.statusPatuh;
       const kesalahanTeks = d.kesalahanTeks;
       const latarBelakang = d.latarBelakang;
