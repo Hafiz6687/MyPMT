@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Side Bar Menu - Aduan & Permohonan Kebenaran</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f4f6f9;
+      color: #1f2937;
+    }
+
+    /* Side Bar */
+    .sidebar {
+      width: 300px;
+      min-width: 300px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      overflow-y: auto;
+      background-color: #1e293b;
+      color: #f8fafc;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      padding: 0 10px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 4px;
+    }
+
+    .menu-btn {
+      width: 100%;
+      background-color: transparent;
+      color: #e2e8f0;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .menu-btn:hover {
+      background-color: #334155;
+    }
+
+    .menu-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #3b82f6;
+    }
+
+    .menu-label {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .menu-remark {
+      font-size: 11px;
+      font-weight: 500;
+      color: #93c5fd;
+      background-color: rgba(37, 99, 235, 0.2);
+      align-self: flex-start;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .menu-btn.active .menu-remark {
+      background-color: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    /* Kawasan kandungan utama */
+    .main-content {
+      flex: 1;
+      padding: 28px;
+      overflow-y: auto;
+    }
+
+    .status-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 24px;
+    }
+
+    .status-card h1 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .status-card p {
+      font-size: 14px;
+      color: #475569;
+    }
+
+    /* Gaya Borang */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 1024px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .form-grid-2 .form-card {
+      margin-bottom: 0;
+    }
+
+    .form-card-header {
+      background-color: #f8fafc;
+      padding: 16px 20px;
+      font-weight: 700;
+      font-size: 15px;
+      color: #1e293b;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .form-card-header::before {
+      content: "";
+      display: block;
+      width: 4px;
+      height: 18px;
+      background-color: #2563eb;
+      border-radius: 4px;
+    }
+
+    .form-card-body {
+      padding: 20px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+
+    .form-row > label {
+      text-align: right;
+      font-size: 13px;
+      font-weight: 600;
+      color: #334155;
+      padding-top: 9px;
+    }
+
+    @media (max-width: 640px) {
+      .form-row > label {
+        text-align: left;
+        padding-top: 0;
+      }
+    }
+
+    .req {
+      color: #ef4444;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: #1e293b;
+      background-color: #f8fafc;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #2563eb;
+      background-color: #ffffff;
+    }
+
+    .form-control:disabled,
+    .form-control[readonly] {
+      background-color: #e2e8f0;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    .helper-text {
+      font-size: 11.5px;
+      color: #64748b;
+      font-style: italic;
+      margin-top: 4px;
+    }
+
+    .radio-inline {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      min-height: 38px;
+      font-size: 13.5px;
+      flex-wrap: wrap;
+    }
+
+    .radio-inline label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .input-rm-wrap {
+      position: relative;
+      max-width: 240px;
+    }
+
+    .input-rm-wrap span {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    .input-rm-wrap input {
+      padding-left: 42px;
+    }
+
+    .dashed-divider {
+      border: 0;
+      border-top: 1px dashed #cbd5e1;
+      margin: 22px 0;
+    }
+
+    .ssm-link-wrap {
+      display: flex;
+      justify-content: flex-end;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .ssm-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .ssm-link:hover {
+      text-decoration: underline;
+    }
+
+    .btn-primary {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-primary:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-success {
+      background-color: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-success:hover {
+      background-color: #059669;
+    }
+
+    .btn-sm-edit {
+      background-color: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm-warning {
+      background-color: #f59e0b;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm-report {
+      background-color: #10b981;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-sm-del {
+      background-color: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .table-responsive-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .aduan-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 12px;
+    }
+
+    .aduan-table th,
+    .aduan-table td {
+      border: 1px solid #e2e8f0;
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .aduan-table th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .empty-row {
+      text-align: center !important;
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .badge-jenis {
+      display: inline-block;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 999px;
+      background-color: #dbeafe;
+      color: #1e40af;
+      margin-top: 4px;
+    }
+
+    /* Gaya Kad Statistik & Badge Status Siasatan */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      border-left: 4px solid #2563eb;
+    }
+
+    .stat-box.baru { border-left-color: #2563eb; }
+    .stat-box.siasatan { border-left-color: #f59e0b; }
+    .stat-box.tindakan { border-left-color: #8b5cf6; }
+    .stat-box.selesai { border-left-color: #10b981; }
+
+    .stat-box-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .stat-box-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1e293b;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-baru { background-color: #dbeafe; color: #1e40af; }
+    .status-siasatan { background-color: #fef3c7; color: #92400e; }
+    .status-tindakan { background-color: #ede9fe; color: #5b21b6; }
+    .status-selesai { background-color: #d1fae5; color: #065f46; }
+    .status-batal { background-color: #fee2e2; color: #991b1b; }
+
+    .filter-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-dialog {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal-header {
+      font-size: 16px;
+      font-weight: 700;
+      color: #2563eb;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-cancel {
+      background-color: #e2e8f0;
+      color: #1e293b;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* =======================================================================
+       GAYA PREVIEW A4 & CETAKAN BORANG
+       ======================================================================= */
+    .preview-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 2000;
+      flex-direction: column;
+    }
+
+    .preview-toolbar {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .preview-toolbar-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .preview-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 30px 16px;
+      display: flex;
+      justify-content: center;
+      background: #525659;
+    }
+
+    .kertas-borang-aduan {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 1.2cm 1.5cm;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.25;
+    }
+
+    .kertas-borang-aduan * {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .helaian-a4-berasingan {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      margin-bottom: 24px;
+      color: #000000;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .helaian-a4-berasingan:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Gaya Khusus Permohonan Kebenaran (PMT - Lampiran 6) */
+    .pmt-grid-jenis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 768px) {
+      .pmt-grid-jenis {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pmt-opt-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pmt-opt-card:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .pmt-opt-card input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: #2563eb;
+    }
+
+    .pmt-sub-potongan {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px dashed #2563eb;
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+      @page pmtLampiran6 {
+        size: A4 portrait;
+        margin: 1.2cm 1.5cm;
+      }
+      body {
+        background: #ffffff;
+      }
+      body > *:not(#printAreaBorangAduan) {
+        display: none !important;
+      }
+      #printAreaBorangAduan {
+        display: block !important;
+        width: 100%;
+      }
+      .kertas-borang-aduan {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        width: 100% !important;
+        min-height: auto !important;
+      }
+      .helaian-a4-berasingan {
+        box-shadow: none !important;
+        margin-bottom: 0 !important;
+        min-height: 270mm !important;
+        width: 100% !important;
+        padding: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .helaian-a4-berasingan:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .pmt-lampiran6-print {
+        page: pmtLampiran6;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .pmt-lampiran6-print * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body spellcheck="false">
+  <!-- KAWASAN CETAKAN TERSEMBUNYI -->
+  <div id="printAreaBorangAduan" style="display: none;"></div>
+
+  <aside class="sidebar" aria-label="Menu Sisi">
+    <div style="margin-bottom: 22px;">
+      <div
+        class="sidebar-title"
+        style="background-color: #334155; color: #f8fafc; padding: 8px 10px; border-top: 1px solid rgba(255, 255, 255, 0.18); border-bottom: 1px solid rgba(255, 255, 255, 0.18); border-radius: 4px; margin-bottom: 8px;"
+      >Nama Pegawai</div>
+      <div
+        id="namaPegawaiSidebar"
+        contenteditable="true"
+        spellcheck="false"
+        style="font-size: 13px; font-weight: 700; color: #ffffff; outline: none; line-height: 1.35; padding: 6px 10px; border-radius: 6px; transition: background-color 0.2s, box-shadow 0.2s; word-wrap: break-word; overflow-wrap: break-word; cursor: text;"
+        onfocus="this.style.backgroundColor='#334155'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+        onblur="this.style.backgroundColor='transparent'; this.style.boxShadow='none'; this.textContent = this.textContent.trim().toUpperCase() || 'MOHAMAD HAFIZ BIN ABU BAKAR'; simpanNamaPegawaiSidebar(this);"
+        oninput="simpanNamaPegawaiSidebar(this);"
+        title="Klik untuk edit nama pegawai"
+      >MOHAMAD HAFIZ BIN ABU BAKAR</div>
+    </div>
+
+    <div
+      class="sidebar-title"
+      style="background-color: #334155; color: #f8fafc; padding: 8px 10px; border-top: 1px solid rgba(255, 255, 255, 0.18); border-bottom: 1px solid rgba(255, 255, 255, 0.18); border-radius: 4px; margin-bottom: 4px;"
+    >Menu Utama</div>
+
+    <button
+      type="button"
+      class="menu-btn active"
+      data-action="pendaftaran-aduan-lansung"
+      data-remark="ADUAN LANSUNG"
+    >
+      <span class="menu-label">PENDAFTARAN ADUAN</span>
+      <span class="menu-remark">ADUAN LANSUNG</span>
+    </button>
+
+    <button
+      type="button"
+      class="menu-btn"
+      data-action="pendaftaran-aduan-telekerja"
+      data-remark="TELEKERJA"
+    >
+      <span class="menu-label">PENDAFTARAN ADUAN</span>
+      <span class="menu-remark">TELEKERJA</span>
+    </button>
+
+    <button
+      type="button"
+      class="menu-btn"
+      data-action="pengurusan-aduan"
+      data-remark=""
+    >
+      <span class="menu-label">PENGURUSAN ADUAN</span>
+    </button>
+
+    <button
+      type="button"
+      class="menu-btn"
+      data-action="senarai-aduan"
+      data-remark=""
+    >
+      <span class="menu-label">SENARAI ADUAN</span>
+    </button>
+
+    <!-- MENU BAHARU: PERMOHONAN KEBENARAN KETUA PENGARAH (LAMPIRAN 6) -->
+    <button
+      type="button"
+      class="menu-btn"
+      data-action="permohonan-kebenaran-kp"
+      data-remark="LAMPIRAN 6 / PMT"
+    >
+      <span class="menu-label">PERMOHONAN KEBENARAN KETUA PENGARAH</span>
+      <span class="menu-remark">LAMPIRAN 6 / PMT</span>
+    </button>
+
+    <div class="stats" style="margin-top: auto; text-align: left; font-size: 11.5px; padding-top: 14px; color: #cbd5e1; border-top: 1px solid rgba(255, 255, 255, 0.12);">
+      <div
+        id="infoPejabatSidebar"
+        contenteditable="true"
+        spellcheck="false"
+        style="outline: none; line-height: 1.45; padding: 8px; border-radius: 8px; transition: background-color 0.2s, box-shadow 0.2s; word-wrap: break-word; overflow-wrap: break-word; cursor: text;"
+        onfocus="this.style.backgroundColor='#334155'; this.style.color='#ffffff'; this.style.boxShadow='inset 0 0 0 1px #3b82f6';"
+        onblur="this.style.backgroundColor='transparent'; this.style.color='#cbd5e1'; this.style.boxShadow='none'; simpanInfoPejabatSidebar(this);"
+        oninput="simpanInfoPejabatSidebar(this);"
+        title="Klik untuk edit maklumat pejabat"
+      ><strong style="color: #ffffff;">PEJABAT TENAGA KERJA KLUANG</strong><br>
+(KLUANG LABOUR OFFICE)<br>
+(KEMENTERIAN SUMBER MANUSIA)<br>
+(MINISTRY OF HUMAN RESOURCES)<br>
+JALAN PEJABAT KERAJAAN<br>
+86000 KLUANG<br>
+JOHOR DARUL TAKZIM
+<br><br>
+Telefon : 07-772 1646/2646<br>
+Telekerja : 07-7737111<br>
+E-mel : jtkdkluang@mohr.gov.my<br>
+Portal rasmi : jtksm.mohr.gov.my
+<br><br>
+<strong style="color: #93c5fd;">“Pekerja MADANI Kesuma Bangsa”</strong></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="status-card" id="preview-box" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px;">
+      <div>
+        <h1 id="preview-title">PENDAFTARAN ADUAN</h1>
+        <p id="preview-detail">Remark: ADUAN LANSUNG</p>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BORANG 1: PENDAFTARAN ADUAN (ADUAN LANSUNG)                         -->
+    <!-- =================================================================== -->
+    <div id="form-aduan-langsung">
+      <div class="form-grid-2">
+        <!-- KAD KIRI: MAKLUMAT PENGADU -->
+        <div class="form-card">
+          <div class="form-card-header">Maklumat Pengadu</div>
+          <div class="form-card-body">
+            <div class="form-row">
+              <label>Jenis Pengadu <span class="req">*</span></label>
+              <div>
+                <select id="jenisPengadu" class="form-control">
+                  <option value="Pekerja Individu" selected>Pekerja Individu</option>
+                  <option value="Pekerja Berkumpulan">Pekerja Berkumpulan</option>
+                  <option value="Bukan Pekerja (Individu)">Bukan Pekerja (Individu)</option>
+                  <option value="Bukan Pekerja (Berkumpulan)">Bukan Pekerja (Berkumpulan)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label>No. MyKad <span class="req">*</span></label>
+              <div>
+                <input type="text" id="noPendPengadu" class="form-control" placeholder="Contoh: 880101-01-1234" maxlength="14" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label>Nama <span class="req">*</span></label>
+              <div>
+                <input type="text" id="namaPengadu" class="form-control" placeholder="Nama penuh" />
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom: 0;">
+              <label>No. Tel (H/p):</label>
+              <div>
+                <input type="text" id="hpPengadu" class="form-control" style="max-width: 260px;" placeholder="Contoh: 012-3456789" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KAD KANAN: MAKLUMAT MAJIKAN -->
+        <div class="form-card">
+          <div class="form-card-header">Maklumat Majikan</div>
+          <div class="form-card-body">
+            <div class="form-row">
+              <label>Nombor Pendaftaran <span class="req">*</span></label>
+              <div>
+                <input type="text" id="noPendMajikan" class="form-control" placeholder="Contoh: 200401009263 (647766-V)" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label>Nama Syarikat <span class="req">*</span></label>
+              <div>
+                <input type="text" id="namaMajikan" class="form-control" placeholder="Nama penuh syarikat" />
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom: 0;">
+              <label>Alamat Majikan <span class="req">*</span></label>
+              <div>
+                <input type="text" id="alamatMajikan1" class="form-control" placeholder="Alamat lengkap" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card-header">Maklumat Tuntutan</div>
+        <div class="form-card-body">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="color: #ef4444; font-size: 13px;">* Sila isi sekurang-kurangnya SATU tuntutan</span>
+            <button type="button" class="btn-primary" onclick="bukaModalAduan()">+ Jenis Aduan</button>
+          </div>
+          <table class="aduan-table">
+            <thead>
+              <tr>
+                <th style="width: 60px; text-align: center;">Bil.</th>
+                <th style="width: 30%;">Jenis Aduan</th>
+                <th>Keterangan Aduan</th>
+                <th style="width: 90px; text-align: center;">Hapus</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyJenisAduan">
+              <tr><td colspan="4" class="empty-row">Tiada maklumat aduan direkodkan.</td></tr>
+            </tbody>
+          </table>
+          <div style="display: flex; justify-content: flex-end; margin-top: 20px;">
+            <button type="button" class="btn-success" onclick="simpanAduanRingkas()">Daftar Aduan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BORANG 2: PENDAFTARAN ADUAN (TELEKERJA)                             -->
+    <!-- =================================================================== -->
+    <div id="form-aduan-telekerja" style="display: none;">
+      <div class="form-card">
+        <div class="form-card-header">PENDAFTARAN ADUAN MELALUI TELEKERJA</div>
+        <div class="form-card-body">
+          <p class="helper-text">Sila gunakan paparan ini untuk merekodkan aduan telekerja.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAPARAN 3: PENGURUSAN ADUAN                                         -->
+    <!-- =================================================================== -->
+    <div id="view-pengurusan-aduan" style="display: none;">
+      <div class="form-card">
+        <div class="form-card-header">Pengurusan Status Siasatan & Tindakan Kes</div>
+        <div class="form-card-body">
+          <p class="empty-row">Gunakan tab Permohonan Kebenaran Ketua Pengarah untuk menjana Lampiran 6.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PAPARAN 4: SENARAI ADUAN                                            -->
+    <!-- =================================================================== -->
+    <div id="view-senarai-aduan" style="display: none;">
+      <div class="form-card">
+        <div class="form-card-header">Senarai Aduan Didaftarkan</div>
+        <div class="form-card-body">
+          <table class="aduan-table">
+            <thead>
+              <tr>
+                <th>No. Rujukan</th>
+                <th>Pengadu</th>
+                <th>Majikan</th>
+                <th>Tarikh Daftar</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySenaraiAduan">
+              <tr><td colspan="4" class="empty-row">Tiada aduan didaftarkan setakat ini.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- BORANG 5 (BAHARU): PERMOHONAN KEBENARAN KETUA PENGARAH (LAMPIRAN 6) -->
+    <!-- =================================================================== -->
+    <div id="form-permohonan-kebenaran" style="display: none;">
+      <!-- KAD 1: MAKLUMAT FAIL & SIASATAN -->
+      <div class="form-card">
+        <div class="form-card-header">1. Maklumat Fail & Siasatan Permohonan (Lampiran 6)</div>
+        <div class="form-card-body">
+          <div class="form-grid-2" style="margin-bottom: 0;">
+            <div>
+              <div class="form-row">
+                <label>Pejabat Tenaga Kerja</label>
+                <div>
+                  <input type="text" id="pmtPejabatTk" class="form-control" value="Pejabat Tenaga Kerja Kluang" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Tarikh Terima Permohonan <span class="req">*</span></label>
+                <div>
+                  <input type="date" id="pmtTarikhTerima" class="form-control" style="max-width: 220px;" />
+                </div>
+              </div>
+              <div class="form-row" style="margin-bottom: 0;">
+                <label>Tarikh Terima Dokumen Lengkap <span class="req">*</span></label>
+                <div>
+                  <input type="date" id="pmtTarikhLengkap" class="form-control" style="max-width: 220px;" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="form-row">
+                <label>No. Fail PMT <span class="req">*</span></label>
+                <div>
+                  <input type="text" id="pmtNoFailPmt" class="form-control" placeholder="Contoh: PMT10103/2026/0135" value="PMT10103/2026/0135" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>No. Fail Majikan (LMD)</label>
+                <div>
+                  <input type="text" id="pmtNoFailLmd" class="form-control" placeholder="Contoh: 1010306919" value="1010306919" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Tarikh Siasatan <span class="req">*</span></label>
+                <div>
+                  <input type="date" id="pmtTarikhSiasatan" class="form-control" style="max-width: 220px;" />
+                </div>
+              </div>
+              <div class="form-row" style="margin-bottom: 0;">
+                <label>Masa Siasatan <span class="req">*</span></label>
+                <div>
+                  <input type="time" id="pmtMasaSiasatan" class="form-control" style="max-width: 180px;" value="15:00" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KAD 2: BAHAGIAN A - JENIS PERMOHONAN -->
+      <div class="form-card">
+        <div class="form-card-header">2. Bahagian A — Jenis Permohonan (Akta Kerja 1955 & Akta 350)</div>
+        <div class="form-card-body">
+          <div style="font-size: 13px; color: #475569; margin-bottom: 12px;">
+            Sila tandakan (✓) jenis permohonan yang berkaitan (boleh pilih satu atau lebih):
+          </div>
+
+          <div class="pmt-grid-jenis">
+            <label class="pmt-opt-card">
+              <input type="checkbox" class="pmt-chk-jenis" value="borangA" />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Perlanjutan Tempoh Bayaran Upah <span style="color:#2563eb;">(Borang A)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Seksyen 19 Akta Kerja 1955</div>
+              </div>
+            </label>
+
+            <label class="pmt-opt-card">
+              <input type="checkbox" class="pmt-chk-jenis" value="borangB" />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Pendahuluan Upah <span style="color:#2563eb;">(Borang B)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Seksyen 22 Akta Kerja 1955</div>
+              </div>
+            </label>
+
+            <label class="pmt-opt-card" style="grid-column: 1 / -1;">
+              <input type="checkbox" id="pmtChkBorangC" class="pmt-chk-jenis" value="borangC" onchange="togolSubPotonganPmt()" />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Potongan Upah <span style="color:#2563eb;">(Borang C)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Seksyen 24 Akta Kerja 1955 (Klik untuk pilih sub-jenis Lampiran C(i) - C(x))</div>
+              </div>
+            </label>
+
+            <!-- SUB-PILIHAN POTONGAN UPAH (BORANG C) -->
+            <div id="pmtSubPotonganWrap" class="pmt-sub-potongan" style="display: none;">
+              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c1" /> Potongan untuk skim insurans <em>(Lampiran C(i))</em></label>
+              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c2" /> Potongan untuk pembelian barang keluaran syarikat <em>(Lampiran C(ii))</em></label>
+              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c3" /> Potongan untuk pembayaran FOMEMA <em>(Lampiran C(iii))</em></label>
+              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c4" /> Potongan untuk pembelian saham syarikat <em>(Lampiran C(iv))</em></label>
+              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c5" /> Potongan untuk tempat tinggal / makanan / elektrik / air <em>(Lampiran C(v))</em></label>
+              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c6" /> Potongan untuk bayaran perubatan <em>(Lampiran C(vi))</em></label>
+              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c7" /> Potongan untuk membayar balik pinjaman perumahan / kenderaan / komputer / pelajaran / peribadi / koperasi <em>(Lampiran C(vii))</em></label>
+              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c8" /> Potongan untuk skim kebajikan / simpanan pekerja <em>(Lampiran C(viii))</em></label>
+              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c9" /> Potongan untuk pembelian barang keluaran syarikat (Lain) <em>(Lampiran C(ix))</em></label>
+              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c10" /> Lain-lain jenis potongan <em>(Lampiran C(x))</em></label>
+            </div>
+
+            <label class="pmt-opt-card">
+              <input type="checkbox" class="pmt-chk-jenis" value="borangM" checked />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Bayaran Upah Secara Wang Tunai/Cek Tunai <span style="color:#2563eb;">(Borang M)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Seksyen 25A(2A) Akta Kerja 1955</div>
+              </div>
+            </label>
+
+            <label class="pmt-opt-card">
+              <input type="checkbox" class="pmt-chk-jenis" value="borangG" />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Pengumpulan Hari Rehat <span style="color:#2563eb;">(Borang G)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Seksyen 59 Akta Kerja 1955</div>
+              </div>
+            </label>
+
+            <label class="pmt-opt-card">
+              <input type="checkbox" class="pmt-chk-jenis" value="borangF" />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Kelonggaran Waktu Kerja <span style="color:#2563eb;">(Borang F)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Seksyen 60A(1)(a)(b)(c)(d) Akta Kerja 1955</div>
+              </div>
+            </label>
+
+            <label class="pmt-opt-card">
+              <input type="checkbox" class="pmt-chk-jenis" value="borangE" />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Had Kerja Lebih Masa <span style="color:#2563eb;">(Borang E)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Seksyen 60A(4)(a) Akta Kerja 1955</div>
+              </div>
+            </label>
+
+            <label class="pmt-opt-card">
+              <input type="checkbox" class="pmt-chk-jenis" value="borangN" />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Kelonggaran Waktu Kerja Syif <span style="color:#2563eb;">(Borang N)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Seksyen 60C(1) Akta Kerja 1955</div>
+              </div>
+            </label>
+
+            <label class="pmt-opt-card">
+              <input type="checkbox" class="pmt-chk-jenis" value="borangH" />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Skim Bayaran Insentif yang Telah Diluluskan <span style="color:#2563eb;">(Borang H)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Seksyen 60I(3) Akta Kerja 1955</div>
+              </div>
+            </label>
+
+            <label class="pmt-opt-card">
+              <input type="checkbox" class="pmt-chk-jenis" value="borangL" />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Simpan Daftar Pekerja Dalam Cara Lain <span style="color:#2563eb;">(Borang L)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Seksyen 61(3) Akta Kerja 1955</div>
+              </div>
+            </label>
+
+            <label class="pmt-opt-card">
+              <input type="checkbox" class="pmt-chk-jenis" value="borangI" />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Simpan Daftar di Ibu Pejabat / Tempat Lain <span style="color:#2563eb;">(Borang I)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Peraturan 6, Peraturan-Peraturan Kerja</div>
+              </div>
+            </label>
+
+            <label class="pmt-opt-card" style="grid-column: 1 / -1;">
+              <input type="checkbox" class="pmt-chk-jenis" value="borangAKOM" />
+              <div>
+                <div style="font-weight: 700; font-size: 13px;">Lesen Hiburan Awam Kanak-kanak dan Orang Muda <span style="color:#2563eb;">(Borang AKOM)</span></div>
+                <div style="font-size: 11.5px; color: #64748b;">Seksyen 7(1) Akta Kanak-Kanak dan Orang Muda (Pekerjaan) 1966</div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- KAD 3: BAHAGIAN B - MAKLUMAT SYARIKAT -->
+      <div class="form-card">
+        <div class="form-card-header">3. Bahagian B — Maklumat Syarikat</div>
+        <div class="form-card-body">
+          <div class="form-grid-2" style="margin-bottom: 0;">
+            <div>
+              <div class="form-row">
+                <label>Nama Syarikat <span class="req">*</span></label>
+                <div>
+                  <input type="text" id="pmtNamaSyarikat" class="form-control" placeholder="Contoh: SD GUTHRIE BERHAD (BUKIT PALOH ESTATE)" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Alamat Lengkap <span class="req">*</span></label>
+                <div>
+                  <input type="text" id="pmtAlamatSyarikat" class="form-control" placeholder="Contoh: K/B NO.107" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Poskod & Bandar</label>
+                <div style="display: grid; grid-template-columns: 110px 1fr; gap: 8px;">
+                  <input type="text" id="pmtPoskod" class="form-control" placeholder="86609" maxlength="5" />
+                  <input type="text" id="pmtBandar" class="form-control" placeholder="PALOH, KLUANG" />
+                </div>
+              </div>
+              <div class="form-row" style="margin-bottom: 0;">
+                <label>Negeri</label>
+                <div>
+                  <input type="text" id="pmtNegeri" class="form-control" value="JOHOR" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="form-row">
+                <label>No. Pendaftaran (SSM)</label>
+                <div>
+                  <input type="text" id="pmtNoSsm" class="form-control" placeholder="Contoh: 200401009263 (647766-V)" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>No. Tel. Pejabat / Bimbit</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                  <input type="text" id="pmtTelPejabat" class="form-control" placeholder="Tel. Pejabat" />
+                  <input type="text" id="pmtTelBimbit" class="form-control" placeholder="Tel. Bimbit" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Emel Syarikat</label>
+                <div>
+                  <input type="email" id="pmtEmelSyarikat" class="form-control" placeholder="Contoh: ldg.bk.paloh@sdguthrie.com" />
+                </div>
+              </div>
+              <div class="form-row">
+                <label>Sektor <span class="req">*</span></label>
+                <div>
+                  <select id="pmtSektor" class="form-control" onchange="togolSektorLainPmt()">
+                    <option value="Perkhidmatan">Perkhidmatan</option>
+                    <option value="Pembuatan">Pembuatan</option>
+                    <option value="Pembinaan">Pembinaan</option>
+                    <option value="Pertanian">Pertanian</option>
+                    <option value="Perladangan" selected>Perladangan</option>
+                    <option value="Lain-Lain">Lain-Lain</option>
+                  </select>
+                  <input type="text" id="pmtSektorLainTeks" class="form-control" style="display: none; margin-top: 8px;" placeholder="Nyatakan sektor lain..." />
+                </div>
+              </div>
+              <div class="form-row" style="margin-bottom: 0;">
+                <label>Aktiviti Perniagaan</label>
+                <div>
+                  <input type="text" id="pmtAktiviti" class="form-control" placeholder="Contoh: Ladang kelapa sawit" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <hr class="dashed-divider" />
+
+          <!-- JADUAL 6: MAKLUMAT PEGAWAI YANG DITEMUBUAL -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <strong style="font-size: 13.5px; color: #1e293b;">6. Maklumat Pegawai yang Ditemubual:</strong>
+            <button type="button" class="btn-primary" style="padding: 5px 12px; font-size: 12px;" onclick="tambahBarisTemubualPmt()">+ Tambah Pegawai</button>
+          </div>
+          <table class="aduan-table" style="margin-top: 0; margin-bottom: 20px;">
+            <thead>
+              <tr>
+                <th style="width: 50px; text-align: center;">Bil.</th>
+                <th>Nama</th>
+                <th style="width: 22%;">Jawatan</th>
+                <th style="width: 24%;">No. Tel.</th>
+                <th style="width: 24%;">Emel</th>
+                <th style="width: 65px; text-align: center;">Hapus</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyTemubualPmt"></tbody>
+          </table>
+
+          <!-- JADUAL 7: BILANGAN PEKERJA -->
+          <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap;">
+            <strong style="font-size: 13.5px; color: #1e293b;">7. Bilangan pekerja yang sedang digajikan oleh syarikat sehingga bertarikh:</strong>
+            <input type="date" id="pmtTarikhBilPekerja" class="form-control" style="max-width: 190px; padding: 5px 10px;" />
+          </div>
+          <table class="aduan-table" style="margin-top: 0; max-width: 600px;">
+            <thead>
+              <tr>
+                <th>Perkara</th>
+                <th style="text-align: center;">Tempatan</th>
+                <th style="text-align: center;">Asing</th>
+                <th style="text-align: center;">Jumlah</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight: 600;">Lelaki</td>
+                <td><input type="number" id="pmtLelakiTempatan" class="form-control" value="16" min="0" oninput="kiraJumlahPekerjaPmt()" style="text-align: center; padding: 5px;" /></td>
+                <td><input type="number" id="pmtLelakiAsing" class="form-control" value="185" min="0" oninput="kiraJumlahPekerjaPmt()" style="text-align: center; padding: 5px;" /></td>
+                <td id="pmtJumLelaki" style="text-align: center; font-weight: 700; vertical-align: middle;">201</td>
+              </tr>
+              <tr>
+                <td style="font-weight: 600;">Perempuan</td>
+                <td><input type="number" id="pmtPerempuanTempatan" class="form-control" value="12" min="0" oninput="kiraJumlahPekerjaPmt()" style="text-align: center; padding: 5px;" /></td>
+                <td><input type="number" id="pmtPerempuanAsing" class="form-control" value="0" min="0" oninput="kiraJumlahPekerjaPmt()" style="text-align: center; padding: 5px;" /></td>
+                <td id="pmtJumPerempuan" style="text-align: center; font-weight: 700; vertical-align: middle;">12</td>
+              </tr>
+              <tr style="background: #eff6ff; font-weight: 800; color: #1e40af;">
+                <td>Jumlah Keseluruhan</td>
+                <td id="pmtJumTempatan" style="text-align: center;">28</td>
+                <td id="pmtJumAsing" style="text-align: center;">185</td>
+                <td id="pmtJumSemua" style="text-align: center;">213</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- KAD 4: BAHAGIAN C - HASIL SIASATAN -->
+      <div class="form-card">
+        <div class="form-card-header">4. Bahagian C — Hasil Siasatan</div>
+        <div class="form-card-body">
+          <div class="form-row">
+            <label>1. Pematuhan Undang-Undang</label>
+            <div>
+              <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 8px; flex-wrap: wrap;">
+                <span style="font-size: 13px; font-weight: 600;">No. fail PMK (Jika ada):</span>
+                <input type="text" id="pmtNoFailPmk" class="form-control" style="max-width: 240px;" placeholder="Contoh: 1010306919" value="1010306919" />
+              </div>
+              <div class="radio-inline">
+                <label><input type="radio" name="pmtStatusPatuh" value="Patuh" checked onchange="togolKesalahanPmt()" /> Patuh</label>
+                <label><input type="radio" name="pmtStatusPatuh" value="Tidak patuh" onchange="togolKesalahanPmt()" /> Tidak patuh</label>
+              </div>
+              <div id="pmtKesalahanWrap" style="display: none; margin-top: 8px;">
+                <input type="text" id="pmtKesalahanTeks" class="form-control" placeholder="Jika tidak patuh, nyatakan kesalahan yang dikesan..." />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>2. Latar Belakang Permohonan</label>
+            <div>
+              <textarea id="pmtLatarBelakang" rows="2" class="form-control" placeholder="Contoh: Pemohon ini merupakan permohonan baru. Tiada melibatkan lain-lain cawangan.">Pemohon ini merupakan permohonan baru. Tiada melibatkan lain-lain cawangan.</textarea>
+            </div>
+          </div>
+
+          <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+            <div style="font-weight: 700; font-size: 13.5px; color: #1e293b; margin-bottom: 10px;">
+              3. Maklumat Permohonan (Butiran i. hingga vii.):
+            </div>
+            <div class="form-row">
+              <label>i. Alasan permohonan & dokumen sokongan</label>
+              <div>
+                <textarea id="pmtInfo1" rows="2" class="form-control">1) Permohonan melibatkan 1 orang pekerja asing yang akan menamatkan perkhidmatan dengan majikan (pemohon).</textarea>
+              </div>
+            </div>
+            <div class="form-row">
+              <label>ii. Tempoh permohonan</label>
+              <div>
+                <input type="text" id="pmtInfo2" class="form-control" value="27 Oktober 2026 hingga 30 Oktober 2026" />
+              </div>
+            </div>
+            <div class="form-row">
+              <label>iii. Surat permohonan bertulis pekerja</label>
+              <div>
+                <input type="text" id="pmtInfo3" class="form-control" value="Pekerja terlibat telah membuat permohonan dan menyatakan persetujuan bertulis." />
+              </div>
+            </div>
+            <div class="form-row">
+              <label>iv. Alamat rumah pekerja</label>
+              <div>
+                <input type="text" id="pmtInfo4" class="form-control" value="Di alamat ladang." />
+              </div>
+            </div>
+            <div class="form-row">
+              <label>v. Jarak cawangan bank/ATM terdekat</label>
+              <div>
+                <input type="text" id="pmtInfo5" class="form-control" value="Tidak berkaitan." />
+              </div>
+            </div>
+            <div class="form-row">
+              <label>vi. Siasatan kes jenayah (scammer account)</label>
+              <div>
+                <input type="text" id="pmtInfo6" class="form-control" value="Tidak berkaitan." />
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom: 0;">
+              <label>vii. Tahap kesukaran & kemudahan majikan</label>
+              <div>
+                <input type="text" id="pmtInfo7" class="form-control" value="Tidak berkaitan." />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>4. Kebaikan Kepada Pekerja</label>
+            <div>
+              <textarea id="pmtKebaikanPekerja" rows="2" class="form-control">1) Pekerja terlibat akan menamatkan kontrak perkhidmatan kerana masalah kesihatan. Kebenaran ini akan memastikan pekerja menerima gajinya sebelum pulang ke negara asal.</textarea>
+            </div>
+          </div>
+
+          <div class="form-row" style="margin-bottom: 0;">
+            <label>5. Cadangan Tarikh Permulaan Majikan</label>
+            <div>
+              <input type="text" id="pmtCadanganTarikh" class="form-control" value="27 Oktober 2026 sehingga 30 Oktober 2026" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KAD 5: BAHAGIAN D & E + SURAT LITUP KE PENGARAH NEGERI -->
+      <div class="form-card" style="margin-bottom: 0;">
+        <div class="form-card-header">5. Bahagian D (Ulasan & Syor), Pengesahan Ketua Pejabat & Surat Litup</div>
+        <div class="form-card-body">
+          <div class="form-row">
+            <label>Syor Pegawai Penyiasat <span class="req">*</span></label>
+            <div>
+              <select id="pmtSyorStatus" class="form-control" style="max-width: 300px; font-weight: 700;">
+                <option value="PERMOHONAN DISOKONG" selected>PERMOHONAN DISOKONG</option>
+                <option value="PERMOHONAN TIDAK DISOKONG">PERMOHONAN TIDAK DISOKONG</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>Huraian Siasatan Mendapati <span class="req">*</span></label>
+            <div>
+              <textarea id="pmtUlasanSyor" rows="4" class="form-control">1) Permohonan melibatkan 1 orang pekerja asing yang telah menamatkan perkhidmatan pada 23 Oktober 2026 atas faktor kesihatan dan akan pulang ke negara asal pada 30 Oktober 2026.
+2) Pekerja terlibat telah mengemukakan permohonan dan persetujuan bertulis kepada pihak majikan.
+3) Kebenaran ini akan memastikan pekerja menerima gajinya sebelum pulang ke negara asal.</textarea>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-bottom: 16px;">
+            <div class="form-row" style="margin-bottom: 0;">
+              <label>Jawatan Penyiasat</label>
+              <div>
+                <input type="text" id="pmtJawatanPenyiasat" class="form-control" value="PEN. PENGARAH TENAGA KERJA" />
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom: 0;">
+              <label>Tarikh Laporan & Surat</label>
+              <div>
+                <input type="date" id="pmtTarikhLaporan" class="form-control" style="max-width: 220px;" />
+              </div>
+            </div>
+          </div>
+
+          <hr class="dashed-divider" />
+
+          <!-- TETAPAN SURAT LITUP (MUKA SURAT 5 / LAMPIRAN SURAT KE PTK NEGERI) -->
+          <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 14px; margin-bottom: 16px;">
+            <label style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; color: #1e40af; cursor: pointer; margin-bottom: 10px;">
+              <input type="checkbox" id="pmtSertakanSuratLitup" checked style="width: 16px; height: 16px; accent-color: #2563eb;" />
+              <span>📨 Sertakan Surat Litup ke Pengarah Tenaga Kerja Negeri (Muka Surat 5)</span>
+            </label>
+
+            <div class="form-grid-2" style="margin-bottom: 10px;">
+              <div>
+                <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Rujukan Surat (Ruj. Kami)</label>
+                <input type="text" id="pmtRujSurat" class="form-control" style="background: #fff;" value="PTK/KG/PMT/0135" />
+              </div>
+              <div>
+                <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Nama Ketua Pejabat (Penandatangan Surat)</label>
+                <input type="text" id="pmtNamaKetuaPejabat" class="form-control" style="background: #fff;" value="MOHD FAIZAL BIN MOHAMMAD" />
+              </div>
+            </div>
+
+            <div style="margin-bottom: 10px;">
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Alamat Pengarah Tenaga Kerja Negeri</label>
+              <textarea id="pmtAlamatPengarahNegeri" rows="4" class="form-control" style="background: #fff;">Pengarah Tenaga Kerja Negeri
+Jabatan Tenaga Kerja Negeri Johor
+Aras 3, Blok A, Wisma Persekutuan, Jalan Ayer Molek
+80888 Ibrahim International Business District
+Johor Darul Ta'zim</textarea>
+            </div>
+
+            <div style="margin-bottom: 10px;">
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Tajuk Surat Litup</label>
+              <input type="text" id="pmtTajukSuratLitup" class="form-control" style="background: #fff;" value="PERMOHONAN KEBENARAN KETUA PENGARAH BAGI BAYARAN UPAH SECARA WANG TUNAI/CEK TUNAI DI BAWAH SEKSYEN 25A(2A) AKTA KERJA 1955." />
+            </div>
+
+            <div>
+              <label style="display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px;">Senarai Dokumen yang Disertakan (Setiap baris = i., ii., iii....)</label>
+              <textarea id="pmtSenaraiDokumenSurat" rows="5" class="form-control" style="background: #fff;">Laporan siasatan;
+Borang M;
+Senarai nama pekerja terlibat;
+Salinan kontrak perkhidmatan dan penyata gaji pekerja terlibat; dan
+Persetujuan pekerja yang terlibat.</textarea>
+            </div>
+          </div>
+
+          <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; margin-bottom: 16px;">
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; cursor: pointer;">
+              <input type="checkbox" id="pmtGunaTandatangan" style="width: 16px; height: 16px; accent-color: #2563eb;" />
+              <span>✍️ Sertakan Tandatangan Digital Pegawai Penyiasat (TT.png)</span>
+            </label>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button type="button" class="btn-success" onclick="janaPreviewPermohonanKebenaran()">📄 Jana & Preview Dokumen (Lampiran 6)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL TAMBAH JENIS ADUAN -->
+  <div class="modal-backdrop" id="modalJenisAduan">
+    <div class="modal-dialog">
+      <div class="modal-header">Tambah Jenis Aduan</div>
+      <div style="margin-bottom: 12px;">
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Jenis Aduan</label>
+        <input type="text" id="inputJenisAduan" class="form-control" placeholder="Contoh: Gaji Tertunggak" />
+      </div>
+      <div>
+        <label style="display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px;">Keterangan Aduan</label>
+        <textarea id="inputKeteranganAduan" rows="3" class="form-control"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-cancel" onclick="document.getElementById('modalJenisAduan').style.display='none'">Batal</button>
+        <button type="button" class="btn-success" onclick="simpanJenisAduan()">✔ Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PREVIEW DOKUMEN A4 & CETAKAN / MUAT TURUN WORD -->
+  <div class="preview-overlay" id="modalPreviewBorangAduan">
+    <div class="preview-toolbar">
+      <div id="previewModalTajuk" style="font-weight: 700; font-size: 15px;">📄 Preview Dokumen</div>
+      <div class="preview-toolbar-actions">
+        <button type="button" class="btn-success" style="background-color: #0284c7;" onclick="muatTurunWordDokumenSemasa()">📥 Muat Turun Word</button>
+        <button type="button" class="btn-primary" onclick="window.print()">🖨️ Cetak Dokumen</button>
+        <button type="button" class="btn-cancel" onclick="document.getElementById('modalPreviewBorangAduan').style.display='none'">✖ Tutup</button>
+      </div>
+    </div>
+    <div class="preview-scroll-area">
+      <div id="previewKandunganBorangAduan"></div>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".menu-btn");
+    const previewTitle = document.getElementById("preview-title");
+    const previewDetail = document.getElementById("preview-detail");
+
+    let senaraiAduan = [];
+    let senaraiTemubualPmt = [
+      { nama: "Masita binti Alias", jawatan: "Kerani", tel: "019-3808926", emel: "ldg.bk.paloh@sdguthrie.com" }
+    ];
+    let namaFailWordSemasa = "Laporan_Siasatan_PMT.doc";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+      document.getElementById("pmtTarikhTerima").value = todayIso;
+      document.getElementById("pmtTarikhLengkap").value = todayIso;
+      document.getElementById("pmtTarikhSiasatan").value = todayIso;
+      document.getElementById("pmtTarikhBilPekerja").value = todayIso;
+      document.getElementById("pmtTarikhLaporan").value = todayIso;
+
+      renderJadualTemubualPmt();
+      muatkanProfilSidebar();
+    });
+
+    function simpanNamaPegawaiSidebar(el) {
+      localStorage.setItem("myAduan_namaPegawaiSidebar", el.textContent.trim());
+    }
+
+    function simpanInfoPejabatSidebar(el) {
+      localStorage.setItem("myAduan_infoPejabatSidebar", el.innerHTML);
+    }
+
+    function muatkanProfilSidebar() {
+      const n = localStorage.getItem("myAduan_namaPegawaiSidebar");
+      const p = localStorage.getItem("myAduan_infoPejabatSidebar");
+      if (n) document.getElementById("namaPegawaiSidebar").textContent = n;
+      if (p) document.getElementById("infoPejabatSidebar").innerHTML = p;
+    }
+
+    // Navigasi Menu Sisi
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const label = btn.querySelector(".menu-label").textContent.trim();
+        const remark = btn.dataset.remark;
+        const action = btn.dataset.action;
+
+        previewTitle.textContent = label;
+        previewDetail.textContent = remark
+          ? `Remark: ${remark} | Action: ${action}`
+          : `Action: ${action}`;
+
+        document.getElementById("form-aduan-langsung").style.display = "none";
+        document.getElementById("form-aduan-telekerja").style.display = "none";
+        document.getElementById("view-pengurusan-aduan").style.display = "none";
+        document.getElementById("view-senarai-aduan").style.display = "none";
+        document.getElementById("form-permohonan-kebenaran").style.display = "none";
+
+        if (action === "pendaftaran-aduan-lansung") {
+          document.getElementById("form-aduan-langsung").style.display = "block";
+        } else if (action === "pendaftaran-aduan-telekerja") {
+          document.getElementById("form-aduan-telekerja").style.display = "block";
+        } else if (action === "pengurusan-aduan") {
+          document.getElementById("view-pengurusan-aduan").style.display = "block";
+        } else if (action === "senarai-aduan") {
+          document.getElementById("view-senarai-aduan").style.display = "block";
+        } else if (action === "permohonan-kebenaran-kp") {
+          document.getElementById("form-permohonan-kebenaran").style.display = "block";
+        }
+      });
+    });
+
+    // Fungsi Asas Aduan
+    function bukaModalAduan() {
+      document.getElementById("inputJenisAduan").value = "";
+      document.getElementById("inputKeteranganAduan").value = "";
+      document.getElementById("modalJenisAduan").style.display = "flex";
+    }
+
+    function simpanJenisAduan() {
+      const jenis = document.getElementById("inputJenisAduan").value.trim();
+      const ket = document.getElementById("inputKeteranganAduan").value.trim();
+      if (!jenis || !ket) return alert("Sila lengkapkan butiran aduan.");
+      senaraiAduan.push({ jenis, keterangan: ket });
+      document.getElementById("tbodyJenisAduan").innerHTML = senaraiAduan
+        .map((a, i) => `<tr><td style="text-align:center;">${i + 1}</td><td><strong>${a.jenis}</strong></td><td>${a.keterangan}</td><td style="text-align:center;"><button type="button" class="btn-sm-del" onclick="senaraiAduan.splice(${i},1); this.closest('tr').remove();">🗑️</button></td></tr>`)
+        .join("");
+      document.getElementById("modalJenisAduan").style.display = "none";
+    }
+
+    function simpanAduanRingkas() {
+      alert("Aduan direkodkan.");
+    }
+
+    // =========================================================================
+    // FUNGSI KAWALAN BORANG PERMOHONAN KEBENARAN KETUA PENGARAH (LAMPIRAN 6)
+    // =========================================================================
+    function togolSubPotonganPmt() {
+      const chk = document.getElementById("pmtChkBorangC").checked;
+      document.getElementById("pmtSubPotonganWrap").style.display = chk ? "grid" : "none";
+    }
+
+    function togolSektorLainPmt() {
+      const sek = document.getElementById("pmtSektor").value;
+      document.getElementById("pmtSektorLainTeks").style.display = sek === "Lain-Lain" ? "block" : "none";
+    }
+
+    function togolKesalahanPmt() {
+      const val = document.querySelector('input[name="pmtStatusPatuh"]:checked')?.value;
+      document.getElementById("pmtKesalahanWrap").style.display = val === "Tidak patuh" ? "block" : "none";
+    }
+
+    function tambahBarisTemubualPmt() {
+      senaraiTemubualPmt.push({ nama: "", jawatan: "", tel: "", emel: "" });
+      renderJadualTemubualPmt();
+    }
+
+    function renderJadualTemubualPmt() {
+      const tbody = document.getElementById("tbodyTemubualPmt");
+      if (senaraiTemubualPmt.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty-row">Tiada pegawai ditemubual direkodkan.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = senaraiTemubualPmt
+        .map(
+          (item, i) => `
+          <tr>
+            <td style="text-align:center; font-weight:700;">${i + 1}.</td>
+            <td><input type="text" class="form-control" style="padding:6px 8px;" value="${item.nama}" oninput="senaraiTemubualPmt[${i}].nama=this.value" placeholder="Nama penuh" /></td>
+            <td><input type="text" class="form-control" style="padding:6px 8px;" value="${item.jawatan}" oninput="senaraiTemubualPmt[${i}].jawatan=this.value" placeholder="Jawatan" /></td>
+            <td><input type="text" class="form-control" style="padding:6px 8px;" value="${item.tel}" oninput="senaraiTemubualPmt[${i}].tel=this.value" placeholder="No. Tel" /></td>
+            <td><input type="text" class="form-control" style="padding:6px 8px;" value="${item.emel}" oninput="senaraiTemubualPmt[${i}].emel=this.value" placeholder="Emel" /></td>
+            <td style="text-align:center;"><button type="button" class="btn-sm-del" onclick="senaraiTemubualPmt.splice(${i},1); renderJadualTemubualPmt();">🗑️</button></td>
+          </tr>
+        `
+        )
+        .join("");
+    }
+
+    function kiraJumlahPekerjaPmt() {
+      const lt = parseInt(document.getElementById("pmtLelakiTempatan").value, 10) || 0;
+      const la = parseInt(document.getElementById("pmtLelakiAsing").value, 10) || 0;
+      const pt = parseInt(document.getElementById("pmtPerempuanTempatan").value, 10) || 0;
+      const pa = parseInt(document.getElementById("pmtPerempuanAsing").value, 10) || 0;
+
+      document.getElementById("pmtJumLelaki").textContent = lt + la;
+      document.getElementById("pmtJumPerempuan").textContent = pt + pa;
+      document.getElementById("pmtJumTempatan").textContent = lt + pt;
+      document.getElementById("pmtJumAsing").textContent = la + pa;
+      document.getElementById("pmtJumSemua").textContent = lt + la + pt + pa;
+    }
+
+    function formatTarikhSlash(iso) {
+      if (!iso || !iso.includes("-")) return iso || "";
+      const [y, m, d] = iso.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatTarikhPenuhMY(iso) {
+      const bulan = ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"];
+      if (!iso || !iso.includes("-")) return iso || "";
+      const [y, m, d] = iso.split("-");
+      return `${parseInt(d, 10)} ${bulan[parseInt(m, 10) - 1] || m} ${y}`;
+    }
+
+    function formatMasaMY(masa24) {
+      if (!masa24 || !masa24.includes(":")) return masa24 || "";
+      const [hhStr, mmStr] = masa24.split(":");
+      let hh = parseInt(hhStr, 10);
+      const tempoh = hh >= 12 && hh < 19 ? "petang" : hh >= 19 ? "malam" : "pagi";
+      hh = hh % 12 || 12;
+      return `${hh}.${mmStr} ${tempoh}`;
+    }
+
+    function kotakTickHTML(isChecked) {
+      return `<span style="display:inline-block; width:17px; height:17px; border:1px solid #000000; text-align:center; line-height:16px; font-weight:bold; font-size:11pt; vertical-align:middle; background:#ffffff;">${isChecked ? "√" : "&nbsp;"}</span>`;
+    }
+
+    function headerBahagianHitamHTML(kodBahagian, tajukBahagian) {
+      return `
+        <table style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:10.5pt;">
+          <tr>
+            <td style="width:140px; background:#000000; color:#ffffff; font-weight:bold; text-align:center; padding:5px 8px; border:1px solid #000000;">${kodBahagian}</td>
+            <td style="background:#ffffff; color:#000000; font-weight:bold; text-align:center; padding:5px 8px; border:1px solid #000000;">${tajukBahagian}</td>
+          </tr>
+        </table>
+      `;
+    }
+
+    function janaPreviewPermohonanKebenaran() {
+      const namaSyarikat = (document.getElementById("pmtNamaSyarikat").value.trim() || "SD GUTHRIE BERHAD (BUKIT PALOH ESTATE)").toUpperCase();
+      const alamatSyarikat = (document.getElementById("pmtAlamatSyarikat").value.trim() || "K/B NO.107").toUpperCase();
+      const poskod = document.getElementById("pmtPoskod").value.trim() || "86609";
+      const bandar = (document.getElementById("pmtBandar").value.trim() || "PALOH, KLUANG").toUpperCase();
+      const negeri = (document.getElementById("pmtNegeri").value.trim() || "JOHOR").toUpperCase();
+      const telPejabat = document.getElementById("pmtTelPejabat").value.trim() || "019-3808926";
+      const telBimbit = document.getElementById("pmtTelBimbit").value.trim() || "019-3808926";
+      const emelSyarikat = document.getElementById("pmtEmelSyarikat").value.trim() || "ldg.bk.paloh@sdguthrie.com";
+      const noSsm = document.getElementById("pmtNoSsm").value.trim() || "200401009263 (647766-V)";
+      const sektor = document.getElementById("pmtSektor").value;
+      const sektorLainTeks = document.getElementById("pmtSektorLainTeks").value.trim();
+      const aktiviti = document.getElementById("pmtAktiviti").value.trim() || "Ladang kelapa sawit";
+
+      const pejabatTk = document.getElementById("pmtPejabatTk").value.trim() || "Pejabat Tenaga Kerja Kluang";
+      const noFailPmt = document.getElementById("pmtNoFailPmt").value.trim() || "PMT10103/2026/0135";
+      const noFailLmd = document.getElementById("pmtNoFailLmd").value.trim() || "1010306919";
+      const tarikhTerima = formatTarikhSlash(document.getElementById("pmtTarikhTerima").value);
+      const tarikhLengkap = formatTarikhSlash(document.getElementById("pmtTarikhLengkap").value);
+      const tarikhSiasatan = formatTarikhSlash(document.getElementById("pmtTarikhSiasatan").value);
+      const masaSiasatan = formatMasaMY(document.getElementById("pmtMasaSiasatan").value);
+      const tarikhBilPekerja = formatTarikhSlash(document.getElementById("pmtTarikhBilPekerja").value);
+
+      // Jenis Permohonan & Sub-Potongan
+      const jenisSet = new Set(Array.from(document.querySelectorAll(".pmt-chk-jenis:checked")).map((c) => c.value));
+      const cSet = new Set(Array.from(document.querySelectorAll(".pmt-chk-c:checked")).map((c) => c.value));
+
+      // Jumlah Pekerja
+      const lt = parseInt(document.getElementById("pmtLelakiTempatan").value, 10) || 0;
+      const la = parseInt(document.getElementById("pmtLelakiAsing").value, 10) || 0;
+      const pt = parseInt(document.getElementById("pmtPerempuanTempatan").value, 10) || 0;
+      const pa = parseInt(document.getElementById("pmtPerempuanAsing").value, 10) || 0;
+
+      // Hasil Siasatan
+      const noFailPmk = document.getElementById("pmtNoFailPmk").value.trim();
+      const statusPatuh = document.querySelector('input[name="pmtStatusPatuh"]:checked')?.value || "Patuh";
+      const kesalahanTeks = document.getElementById("pmtKesalahanTeks").value.trim();
+      const latarBelakang = document.getElementById("pmtLatarBelakang").value.trim();
+      const info1 = document.getElementById("pmtInfo1").value.trim();
+      const info2 = document.getElementById("pmtInfo2").value.trim();
+      const info3 = document.getElementById("pmtInfo3").value.trim();
+      const info4 = document.getElementById("pmtInfo4").value.trim();
+      const info5 = document.getElementById("pmtInfo5").value.trim();
+      const info6 = document.getElementById("pmtInfo6").value.trim();
+      const info7 = document.getElementById("pmtInfo7").value.trim();
+      const kebaikanPekerja = document.getElementById("pmtKebaikanPekerja").value.trim();
+      const cadanganTarikh = document.getElementById("pmtCadanganTarikh").value.trim();
+
+      const syorStatus = document.getElementById("pmtSyorStatus").value;
+      const ulasanSyorLines = document.getElementById("pmtUlasanSyor").value.trim().split(/\r?\n/).filter(Boolean);
+      const jawatanPenyiasat = document.getElementById("pmtJawatanPenyiasat").value.trim().toUpperCase();
+      const tarikhLaporanPenuh = formatTarikhPenuhMY(document.getElementById("pmtTarikhLaporan").value);
+      const namaPegawai = (document.getElementById("namaPegawaiSidebar")?.textContent.trim() || "MOHAMAD HAFIZ BIN ABU BAKAR").toUpperCase();
+      const gunaTandatangan = document.getElementById("pmtGunaTandatangan").checked;
+
+      // Bina baris jadual ditemubual (minimum 2 baris seperti rujukan)
+      const bilBarisTemubual = Math.max(2, senaraiTemubualPmt.length);
+      let temubualHTML = "";
+      for (let i = 0; i < bilBarisTemubual; i++) {
+        const p = senaraiTemubualPmt[i];
+        if (p && (p.nama || p.jawatan || p.tel || p.emel)) {
+          const kontak = [p.tel, p.emel].filter(Boolean).join("<br />");
+          temubualHTML += `
+            <tr>
+              <td style="border:1px solid #000; padding:4px 6px; text-align:center;">${i + 1}.</td>
+              <td style="border:1px solid #000; padding:4px 6px;">${p.nama}</td>
+              <td style="border:1px solid #000; padding:4px 6px; text-align:center;">${p.jawatan}</td>
+              <td style="border:1px solid #000; padding:4px 6px; text-align:center; font-size:8.5pt;">${kontak || "&nbsp;"}</td>
+            </tr>
+          `;
+        } else {
+          temubualHTML += `
+            <tr>
+              <td style="border:1px solid #000; padding:8px 6px;">&nbsp;</td>
+              <td style="border:1px solid #000; padding:8px 6px;">&nbsp;</td>
+              <td style="border:1px solid #000; padding:8px 6px;">&nbsp;</td>
+              <td style="border:1px solid #000; padding:8px 6px;">&nbsp;</td>
+            </tr>
+          `;
+        }
+      }
+
+      // =======================================================================
+      // MUKA SURAT 1: LAMPIRAN 6 (BAHAGIAN A - JENIS PERMOHONAN)
+      // =======================================================================
+      const page1HTML = `
+        <div class="helaian-a4-berasingan" style="padding: 1.1cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 9pt; line-height: 1.25;">
+          <div>
+            <div style="text-align: right; font-weight: bold; color: #64748b; font-size: 9.5pt; margin-bottom: 2px;">LAMPIRAN 6</div>
+            <div style="text-align: center; margin-bottom: 10px;">
+              <img src="jata-negara1.jpg" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';" alt="Jata Negara" style="width: 78px; height: auto; margin-bottom: 4px;" />
+              <div style="font-size: 10.5pt; font-weight: bold;">JABATAN TENAGA KERJA SEMENANJUNG MALAYSIA</div>
+              <div style="font-size: 10.5pt; font-weight: bold; margin-top: 4px;">LAPORAN SIASATAN PERMOHONAN KEBENARAN KETUA PENGARAH</div>
+            </div>
+
+            <!-- JADUAL META ATAS -->
+            <table style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:8.8pt;">
+              <tr>
+                <td style="width:24%; padding:2px 0;">Pejabat Tenaga Kerja</td>
+                <td style="width:2%; padding:2px 0;">:</td>
+                <td style="width:23%; border-bottom:1px solid #000; padding:2px 4px;">&nbsp;</td>
+                <td style="width:3%;"></td>
+                <td style="width:22%; padding:2px 0;">No. Fail PMT</td>
+                <td style="width:2%; padding:2px 0;">:</td>
+                <td style="width:24%; border-bottom:1px solid #000; padding:2px 4px; text-align:center;">${noFailPmt}</td>
+              </tr>
+              <tr>
+                <td colspan="3" style="border-bottom:1px solid #000; padding:3px 4px;">${pejabatTk}</td>
+                <td></td>
+                <td style="padding:2px 0;">No. Fail Majikan (LMD)</td>
+                <td style="padding:2px 0;">:</td>
+                <td style="border-bottom:1px solid #000; padding:2px 4px; text-align:center;">${noFailLmd}</td>
+              </tr>
+              <tr>
+                <td style="padding:3px 0;">Tarikh terima permohonan</td>
+                <td style="padding:3px 0;">:</td>
+                <td style="border-bottom:1px solid #000; padding:3px 4px; text-align:center;">${tarikhTerima}</td>
+                <td></td>
+                <td style="padding:3px 0;">Tarikh siasatan</td>
+                <td style="padding:3px 0;">:</td>
+                <td style="border-bottom:1px solid #000; padding:3px 4px; text-align:center;">${tarikhSiasatan}</td>
+              </tr>
+              <tr>
+                <td style="padding:3px 0;">Tarikh terima dokumen lengkap</td>
+                <td style="padding:3px 0;">:</td>
+                <td style="border-bottom:1px solid #000; padding:3px 4px; text-align:center;">${tarikhLengkap}</td>
+                <td></td>
+                <td style="padding:3px 0;">Masa siasatan</td>
+                <td style="padding:3px 0;">:</td>
+                <td style="border-bottom:1px solid #000; padding:3px 4px; text-align:center;">${masaSiasatan}</td>
+              </tr>
+            </table>
+
+            ${headerBahagianHitamHTML("BAHAGIAN A", "JENIS PERMOHONAN")}
+            <div style="font-weight:bold; font-size:8.8pt; margin-bottom:6px;">Sila tandakan √ pada kotak yang berkenaan.</div>
+
+            <div style="border:1px solid #000; text-align:center; font-weight:bold; padding:4px; font-size:9.5pt; margin-bottom:8px;">AKTA KERJA 1955</div>
+
+            <!-- BARIS 1: BORANG A & B -->
+            <table style="width:100%; border-collapse:collapse; margin-bottom:8px; font-size:8.5pt;">
+              <tr>
+                <td style="width:6%; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangA"))}</td>
+                <td style="width:28%; vertical-align:top;"><strong>Perlanjutan Tempoh Bayaran Upah</strong><br><span style="font-size:7.5pt;">Seksyen 19</span></td>
+                <td style="width:15%; vertical-align:top; font-style:italic;">Borang A</td>
+                <td style="width:6%; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangB"))}</td>
+                <td style="width:30%; vertical-align:top;"><strong>Pendahuluan Upah</strong><br><span style="font-size:7.5pt;">Seksyen 22</span></td>
+                <td style="width:15%; vertical-align:top; font-style:italic;">Borang B</td>
+              </tr>
+            </table>
+
+            <!-- KOTAK POTONGAN UPAH (BORANG C) -->
+            <div style="border:1px solid #000; padding:8px; margin-bottom:8px;">
+              <table style="width:100%; border-collapse:collapse; margin-bottom:6px; font-size:8.5pt;">
+                <tr>
+                  <td style="width:6%; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangC"))}</td>
+                  <td style="width:28%; vertical-align:top;"><strong>Potongan Upah</strong><br><span style="font-size:7.5pt;">Seksyen 24</span></td>
+                  <td style="vertical-align:top; font-style:italic;">Borang C</td>
+                </tr>
+              </table>
+
+              <table style="width:100%; border-collapse:collapse; font-size:7.8pt; margin-left:14px;">
+                <tr>
+                  <td style="width:5%; padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c1"))}</td>
+                  <td style="width:30%; padding:3px 4px; vertical-align:top;">Potongan untuk skim insurans</td>
+                  <td style="width:14%; padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(i)</td>
+                  <td style="width:5%; padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c2"))}</td>
+                  <td style="width:31%; padding:3px 4px; vertical-align:top;">Potongan untuk pembelian barang keluaran syarikat</td>
+                  <td style="width:15%; padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(ii)</td>
+                </tr>
+                <tr>
+                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c3"))}</td>
+                  <td style="padding:3px 4px; vertical-align:top;">Potongan untuk pembayaran FOMEMA</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(iii)</td>
+                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c4"))}</td>
+                  <td style="padding:3px 4px; vertical-align:top;">Potongan untuk pembelian saham syarikat</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(iv)</td>
+                </tr>
+                <tr>
+                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c5"))}</td>
+                  <td style="padding:3px 4px; vertical-align:top;">Potongan untuk tempat tinggal / makanan / elektrik / air</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(v)</td>
+                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c6"))}</td>
+                  <td style="padding:3px 4px; vertical-align:top;">Potongan untuk bayaran perubatan</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(vi)</td>
+                </tr>
+                <tr>
+                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c7"))}</td>
+                  <td style="padding:3px 4px; vertical-align:top;">Potongan untuk membayar balik pinjaman perumahan / kenderaan / komputer / pelajaran / peribadi / koperasi</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(vii)</td>
+                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c8"))}</td>
+                  <td style="padding:3px 4px; vertical-align:top;">Potongan untuk skim kebajikan / simpanan pekerja</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(viii)</td>
+                </tr>
+                <tr>
+                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c9"))}</td>
+                  <td style="padding:3px 4px; vertical-align:top;">Potongan untuk pembelian barang keluaran syarikat</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(ix)</td>
+                  <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c10"))}</td>
+                  <td style="padding:3px 4px; vertical-align:top;">Lain-lain jenis potongan. Sila nyatakan jenis potongan</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(x)</td>
+                </tr>
+              </table>
+            </div>
+
+            <!-- BORANG M, G, F, E, N, H, L, I -->
+            <table style="width:100%; border-collapse:collapse; margin-bottom:8px; font-size:8.4pt;">
+              <tr>
+                <td style="width:6%; padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangM"))}</td>
+                <td style="width:28%; padding:4px 2px; vertical-align:top;"><strong>Bayaran Upah Secara Wang Tunai/Cek Tunai</strong><br><span style="font-size:7.2pt;">Seksyen 25A(2A)</span></td>
+                <td style="width:15%; padding:4px 0; vertical-align:top; font-style:italic;">Borang M</td>
+                <td style="width:6%; padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangG"))}</td>
+                <td style="width:30%; padding:4px 2px; vertical-align:top;"><strong>Pengumpulan Hari Rehat</strong><br><span style="font-size:7.2pt;">Seksyen 59</span></td>
+                <td style="width:15%; padding:4px 0; vertical-align:top; font-style:italic;">Borang G</td>
+              </tr>
+              <tr>
+                <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangF"))}</td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Kelonggaran Waktu Kerja</strong><br><span style="font-size:7.2pt;">Seksyen 60A(1)(a)(b)(c)(d)</span></td>
+                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang F</td>
+                <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangE"))}</td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Had Kerja Lebih Masa</strong><br><span style="font-size:7.2pt;">Seksyen 60A(4)(a)</span></td>
+                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang E</td>
+              </tr>
+              <tr>
+                <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangN"))}</td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Kelonggaran Waktu Kerja Syif</strong><br><span style="font-size:7.2pt;">Seksyen 60C(1)</span></td>
+                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang N</td>
+                <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangH"))}</td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Skim Bayaran Insentif yang Telah Diluluskan</strong><br><span style="font-size:7.2pt;">Seksyen 60I(3)</span></td>
+                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang H</td>
+              </tr>
+              <tr>
+                <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangL"))}</td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Simpan Daftar Pekerja Dalam Cara Lain</strong><br><span style="font-size:7.2pt;">Seksyen 61(3)</span></td>
+                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang L</td>
+                <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangI"))}</td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Simpan Daftar di Ibu Pejabat / Tempat Lain</strong><br><span style="font-size:7.2pt;">Peraturan 6, Peraturan-Peraturan Kerja</span></td>
+                <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang I</td>
+              </tr>
+            </table>
+
+            <div style="border:1px solid #000; text-align:center; font-weight:bold; padding:4px; font-size:9.5pt; margin-bottom:8px;">AKTA KANAK-KANAK DAN ORANG MUDA (PEKERJAAN) 1966</div>
+            <table style="width:100%; border-collapse:collapse; font-size:8.5pt;">
+              <tr>
+                <td style="width:6%; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangAKOM"))}</td>
+                <td style="width:74%; vertical-align:top;"><strong>Lesen Hiburan Awam Kanak-kanak dan Orang Muda</strong><br><span style="font-size:7.5pt;">Seksyen 7(1)</span></td>
+                <td style="width:20%; vertical-align:top; text-align:right;">Borang AKOM</td>
+              </tr>
+            </table>
+          </div>
+          <div style="text-align:center; font-size:9pt; color:#475569;">1</div>
+        </div>
+      `;
+
+      // =======================================================================
+      // MUKA SURAT 2: LAMPIRAN 6 (BAHAGIAN B & BAHAGIAN C PERKARA 1)
+      // =======================================================================
+      const page2HTML = `
+        <div class="helaian-a4-berasingan" style="padding: 1.2cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 9pt; line-height: 1.3;">
+          <div>
+            ${headerBahagianHitamHTML("BAHAGIAN B", "MAKLUMAT SYARIKAT")}
+
+            <table style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:9pt;">
+              <tr>
+                <td style="width:24px; vertical-align:top; padding:3px 0;">1.</td>
+                <td style="vertical-align:top; padding:3px 0;">
+                  Nama syarikat:
+                  <div style="border-bottom:1px solid #000; padding:3px 4px; font-weight:bold; margin-top:2px;">${namaSyarikat}</div>
+                </td>
+              </tr>
+              <tr>
+                <td style="vertical-align:top; padding:6px 0 3px;">2.</td>
+                <td style="vertical-align:top; padding:6px 0 3px;">
+                  Alamat lengkap syarikat:
+                  <div style="border-bottom:1px solid #000; padding:3px 4px; margin-top:2px;">${alamatSyarikat}</div>
+                  <div style="border-bottom:1px solid #000; padding:3px 4px; min-height:18px;">&nbsp;</div>
+
+                  <table style="width:100%; border-collapse:collapse; margin-top:6px; font-size:8.8pt;">
+                    <tr>
+                      <td style="width:52px; padding:3px 0;">Poskod:</td>
+                      <td style="width:75px; border-bottom:1px solid #000; padding:3px 4px; text-align:center;">${poskod}</td>
+                      <td style="width:55px; padding:3px 0 3px 12px;">Bandar:</td>
+                      <td style="border-bottom:1px solid #000; padding:3px 4px;">${bandar}</td>
+                      <td style="width:50px; padding:3px 0 3px 12px;">Negeri:</td>
+                      <td style="width:110px; border-bottom:1px solid #000; padding:3px 4px; text-align:center;">${negeri}</td>
+                    </tr>
+                  </table>
+
+                  <table style="width:100%; border-collapse:collapse; margin-top:6px; font-size:8.8pt;">
+                    <tr>
+                      <td style="width:105px; padding:3px 0;">No. Tel. Pejabat:</td>
+                      <td style="width:170px; border-bottom:1px solid #000; padding:3px 4px;">${telPejabat}</td>
+                      <td style="width:105px; padding:3px 0 3px 16px;">No. Tel. Bimbit:</td>
+                      <td style="border-bottom:1px solid #000; padding:3px 4px;">${telBimbit}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:5px 0 3px;">Emel:</td>
+                      <td colspan="3" style="border-bottom:1px solid #000; padding:5px 4px 3px;">${emelSyarikat}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="vertical-align:top; padding:8px 0 3px;">3.</td>
+                <td style="vertical-align:top; padding:8px 0 3px;">
+                  <table style="width:100%; border-collapse:collapse;">
+                    <tr>
+                      <td style="width:215px;">No. Pendaftaran Perniagaan (SSM):</td>
+                      <td style="border-bottom:1px solid #000; padding:2px 6px;">${noSsm}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="vertical-align:top; padding:8px 0 3px;">4.</td>
+                <td style="vertical-align:top; padding:8px 0 3px;">
+                  <table style="width:100%; border-collapse:collapse; font-size:8.8pt;">
+                    <tr>
+                      <td style="width:58px; vertical-align:top; padding:3px 0;">Sektor</td>
+                      <td style="width:26px; padding:3px 0;">${kotakTickHTML(sektor === "Perkhidmatan")}</td>
+                      <td style="width:140px; padding:3px 0;">Perkhidmatan</td>
+                      <td style="width:26px; padding:3px 0;">${kotakTickHTML(sektor === "Perladangan")}</td>
+                      <td style="padding:3px 0;">Perladangan</td>
+                    </tr>
+                    <tr>
+                      <td></td>
+                      <td style="padding:3px 0;">${kotakTickHTML(sektor === "Pembuatan")}</td>
+                      <td style="padding:3px 0;">Pembuatan</td>
+                      <td style="padding:3px 0;">${kotakTickHTML(sektor === "Lain-Lain")}</td>
+                      <td style="padding:3px 0;">Lain-Lain (Nyatakan):</td>
+                    </tr>
+                    <tr>
+                      <td></td>
+                      <td style="padding:3px 0;">${kotakTickHTML(sektor === "Pembinaan")}</td>
+                      <td style="padding:3px 0;">Pembinaan</td>
+                      <td></td>
+                      <td style="border-bottom:1px solid #000; padding:3px 4px;">${sektor === "Lain-Lain" ? sektorLainTeks : "&nbsp;"}</td>
+                    </tr>
+                    <tr>
+                      <td></td>
+                      <td style="padding:3px 0;">${kotakTickHTML(sektor === "Pertanian")}</td>
+                      <td style="padding:3px 0;">Pertanian</td>
+                      <td></td>
+                      <td style="border-bottom:1px solid #000; padding:3px 4px;">&nbsp;</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="vertical-align:top; padding:8px 0 3px;">5.</td>
+                <td style="vertical-align:top; padding:8px 0 3px;">
+                  <table style="width:100%; border-collapse:collapse;">
+                    <tr>
+                      <td style="width:175px;">Aktiviti perniagaan syarikat:</td>
+                      <td style="border-bottom:1px solid #000; padding:2px 6px;">${aktiviti}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="vertical-align:top; padding:8px 0 3px;">6.</td>
+                <td style="vertical-align:top; padding:8px 0 3px;">
+                  Maklumat pegawai yang ditemubual:
+                  <table style="width:100%; border-collapse:collapse; margin-top:4px; font-size:8.5pt;">
+                    <tr>
+                      <th style="border:1px solid #000; padding:4px; width:36px;">Bil.</th>
+                      <th style="border:1px solid #000; padding:4px;">Nama</th>
+                      <th style="border:1px solid #000; padding:4px; width:24%;">Jawatan</th>
+                      <th style="border:1px solid #000; padding:4px; width:30%;">No. Tel. & Emel</th>
+                    </tr>
+                    ${temubualHTML}
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="vertical-align:top; padding:10px 0 3px;">7.</td>
+                <td style="vertical-align:top; padding:10px 0 3px;">
+                  Bilangan pekerja yang sedang digajikan oleh syarikat sehingga bertarikh: &nbsp; <strong>${tarikhBilPekerja}</strong>
+                  <table style="width:100%; border-collapse:collapse; margin-top:5px; font-size:8.8pt; text-align:center;">
+                    <tr>
+                      <th rowspan="2" style="border:1px solid #000; padding:5px; width:28%;">Perkara</th>
+                      <th colspan="3" style="border:1px solid #000; padding:4px;">Bilangan</th>
+                    </tr>
+                    <tr>
+                      <th style="border:1px solid #000; padding:4px; width:24%;">Tempatan</th>
+                      <th style="border:1px solid #000; padding:4px; width:24%;">Asing</th>
+                      <th style="border:1px solid #000; padding:4px; width:24%;">Jumlah</th>
+                    </tr>
+                    <tr>
+                      <td style="border:1px solid #000; padding:4px;">Lelaki</td>
+                      <td style="border:1px solid #000; padding:4px;">${lt}</td>
+                      <td style="border:1px solid #000; padding:4px;">${la}</td>
+                      <td style="border:1px solid #000; padding:4px;">${lt + la}</td>
+                    </tr>
+                    <tr>
+                      <td style="border:1px solid #000; padding:4px;">Perempuan</td>
+                      <td style="border:1px solid #000; padding:4px;">${pt}</td>
+                      <td style="border:1px solid #000; padding:4px;">${pa}</td>
+                      <td style="border:1px solid #000; padding:4px;">${pt + pa}</td>
+                    </tr>
+                    <tr>
+                      <td style="border:1px solid #000; padding:4px; font-weight:bold;">Jumlah Keseluruhan</td>
+                      <td style="border:1px solid #000; padding:4px; font-weight:bold;">${lt + pt}</td>
+                      <td style="border:1px solid #000; padding:4px; font-weight:bold;">${la + pa}</td>
+                      <td style="border:1px solid #000; padding:4px; font-weight:bold;">${lt + la + pt + pa}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+            <!-- BAHAGIAN C -->
+            ${headerBahagianHitamHTML("BAHAGIAN C", "HASIL SIASATAN")}
+            <div style="font-weight:bold; font-size:9.8pt; margin-bottom:6px;">Hasil siasatan mendapati:</div>
+
+            <table style="width:100%; border-collapse:collapse; font-size:9pt;">
+              <tr>
+                <td style="width:24px; vertical-align:top;">1.</td>
+                <td style="vertical-align:top;">
+                  <strong>PEMATUHAN UNDANG-UNDANG</strong>
+                  <table style="width:100%; border-collapse:collapse; margin-top:6px;">
+                    <tr>
+                      <td style="width:145px;">No. fail PMK (Jika ada):</td>
+                      <td style="border-bottom:1px solid #000; padding:2px 6px;">${noFailPmk || "&nbsp;"}</td>
+                    </tr>
+                  </table>
+                  <div style="margin-top:8px; margin-bottom:8px;">
+                    ${kotakTickHTML(statusPatuh === "Patuh")} &nbsp; Patuh
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    ${kotakTickHTML(statusPatuh === "Tidak patuh")} &nbsp; Tidak patuh
+                  </div>
+                  <div>Jika tidak patuh, kesalahan yang dikesan adalah</div>
+                  <div style="border-bottom:1px solid #000; padding:4px; min-height:20px;">${statusPatuh === "Tidak patuh" ? kesalahanTeks : "&nbsp;"}</div>
+                </td>
+              </tr>
+            </table>
+          </div>
+          <div style="text-align:center; font-size:9pt; color:#475569;">2</div>
+        </div>
+      `;
+
+      // =======================================================================
+      // MUKA SURAT 3: LAMPIRAN 6 (BAHAGIAN C PERKARA 2-5 & BAHAGIAN D)
+      // =======================================================================
+      const ulasanSyorHTML = ulasanSyorLines.map((baris) => `<div style="margin-bottom:3px; text-align:justify;">${baris}</div>`).join("");
+
+      const page3HTML = `
+        <div class="helaian-a4-berasingan" style="padding: 1.2cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 9pt; line-height: 1.32;">
+          <div>
+            <table style="width:100%; border-collapse:collapse; font-size:9pt;">
+              <tr>
+                <td style="width:24px; vertical-align:top; padding-bottom:12px;">2.</td>
+                <td style="vertical-align:top; padding-bottom:12px;">
+                  <strong>LATAR BELAKANG PERMOHONAN</strong><br />
+                  (Permohonan ini baharu atau sudah diamalkan, melibatkan satu cawangan atau lebih)
+                  <div style="border-bottom:1px solid #000; padding:4px 2px; margin-top:4px;">${latarBelakang || "&nbsp;"}</div>
+                </td>
+              </tr>
+
+              <tr>
+                <td style="vertical-align:top; padding-bottom:12px;">3.</td>
+                <td style="vertical-align:top; padding-bottom:12px;">
+                  <strong>MAKLUMAT PERMOHONAN</strong><br />
+                  (Sila rujuk kepada Panduan Siasatan Permohonan Kebenaran Ketua Pengarah)
+
+                  <div style="margin-top:6px;">
+                    <strong>i. Alasan permohonan beserta dokumen sokongan;</strong>
+                    <div style="border-bottom:1px solid #000; padding:3px 2px; text-align:justify;">${info1 || "&nbsp;"}</div>
+                  </div>
+                  <div style="margin-top:6px;">
+                    <strong>ii. Tempoh permohonan;</strong>
+                    <div style="border-bottom:1px solid #000; padding:3px 2px;">${info2 || "&nbsp;"}</div>
+                  </div>
+                  <div style="margin-top:6px;">
+                    <strong>iii. Surat permohonan bertulis daripada pekerja;</strong>
+                    <div style="border-bottom:1px solid #000; padding:3px 2px;">${info3 || "&nbsp;"}</div>
+                  </div>
+                  <div style="margin-top:6px;">
+                    <strong>iv. Alamat rumah pekerja yang mohon dibayar tunai / cek tunai;</strong>
+                    <div style="border-bottom:1px solid #000; padding:3px 2px;">${info4 || "&nbsp;"}</div>
+                  </div>
+                  <div style="margin-top:6px;">
+                    <strong>v. Jarak cawangan bank/ATM yang terdekat dengan tempat pekerjaan;</strong>
+                    <div style="border-bottom:1px solid #000; padding:3px 2px;">${info5 || "&nbsp;"}</div>
+                  </div>
+                  <div style="margin-top:6px;">
+                    <strong>vi. Siasatan kes jenayah (<em>scammer account</em>); dan</strong>
+                    <div style="border-bottom:1px solid #000; padding:3px 2px;">${info6 || "&nbsp;"}</div>
+                  </div>
+                  <div style="margin-top:6px;">
+                    <strong>vii. Tahap kesukaran (jarak ke bank) dan kemudahan yang disediakan majikan.</strong>
+                    <div style="border-bottom:1px solid #000; padding:3px 2px;">${info7 || "&nbsp;"}</div>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td style="vertical-align:top; padding-bottom:12px;">4.</td>
+                <td style="vertical-align:top; padding-bottom:12px;">
+                  <strong>KEBAIKAN KEPADA PEKERJA</strong>
+                  <div style="border-bottom:1px solid #000; padding:4px 2px; text-align:justify;">${kebaikanPekerja || "&nbsp;"}</div>
+                </td>
+              </tr>
+
+              <tr>
+                <td style="vertical-align:top; padding-bottom:14px;">5.</td>
+                <td style="vertical-align:top; padding-bottom:14px;">
+                  <strong>CADANGAN TARIKH PERMULAAN OLEH MAJIKAN</strong>
+                  <div style="border-bottom:1px solid #000; padding:4px 2px;">${cadanganTarikh || "&nbsp;"}</div>
+                </td>
+              </tr>
+            </table>
+
+            <!-- BAHAGIAN D -->
+            ${headerBahagianHitamHTML("BAHAGIAN D", "ULASAN DAN SYOR PEGAWAI PENYIASAT")}
+
+            <table style="width:100%; border-collapse:collapse; font-size:9pt;">
+              <tr>
+                <td style="border:1px solid #000; padding:6px 10px; font-weight:bold; text-transform:uppercase;">${syorStatus}</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #000; padding:8px 10px 8px 34px; min-height:110px; vertical-align:top;">
+                  <div style="margin-bottom:4px;">Siasatan mendapati:</div>
+                  ${ulasanSyorHTML}
+                </td>
+              </tr>
+            </table>
+          </div>
+          <div style="text-align:center; font-size:9pt; color:#475569;">3</div>
+        </div>
+      `;
+
+      // =======================================================================
+      // MUKA SURAT 4: LAMPIRAN 6 (TANDATANGAN PENYIASAT, BAHAGIAN E & BAHAGIAN F)
+      // =======================================================================
+      const page4HTML = `
+        <div class="helaian-a4-berasingan" style="padding: 1.2cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 9pt; line-height: 1.32;">
+          <div>
+            <div style="font-weight:bold; margin-bottom:24px;">Laporan disediakan oleh:</div>
+
+            <table style="width:100%; border-collapse:collapse; margin-bottom:26px; font-size:9pt;">
+              <tr>
+                <td style="width:45%; vertical-align:top; padding-left:24px; position:relative;">
+                  Tandatangan:
+                  ${
+                    gunaTandatangan
+                      ? `<img src="TT.png" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/TT.png';" style="position:absolute; top:-10px; left:105px; width:145px; height:auto; mix-blend-mode:multiply;" />`
+                      : ""
+                  }
+                </td>
+                <td style="width:55%; vertical-align:top;">
+                  <table style="width:100%; border-collapse:collapse;">
+                    <tr>
+                      <td style="width:65px; padding:3px 0;">Nama:</td>
+                      <td style="border-bottom:1px solid #000; padding:3px 6px;">${namaPegawai}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:3px 0;">Jawatan:</td>
+                      <td style="border-bottom:1px solid #000; padding:3px 6px;">${jawatanPenyiasat}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:3px 0;">Tarikh:</td>
+                      <td style="border-bottom:1px solid #000; padding:3px 6px;">${tarikhLaporanPenuh}</td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+            <!-- BAHAGIAN E -->
+            ${headerBahagianHitamHTML("BAHAGIAN E", "ULASAN KETUA PEJABAT")}
+            <div style="margin-bottom:18px;">
+              ${Array(6).fill('<div style="border-bottom:1px solid #000; height:22px;">&nbsp;</div>').join("")}
+            </div>
+
+            <table style="width:100%; border-collapse:collapse; margin-bottom:26px; font-size:9pt;">
+              <tr>
+                <td style="width:45%; vertical-align:top; padding-left:24px;">Tandatangan:</td>
+                <td style="width:55%; vertical-align:top;">
+                  <table style="width:100%; border-collapse:collapse;">
+                    <tr><td style="width:65px; padding:3px 0;">Nama:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
+                    <tr><td style="padding:3px 0;">Jawatan:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
+                    <tr><td style="padding:3px 0;">Tarikh:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+            <!-- UNTUK KEGUNAAN PEJABAT NEGERI -->
+            <div style="border:1px solid #000; font-weight:bold; padding:4px 8px; margin-bottom:10px; font-size:9.5pt;">Untuk kegunaan pejabat negeri</div>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:16px; font-size:9pt;">
+              <tr>
+                <td style="width:240px; padding:4px 0;">Tarikh terima laporan siasatan daripada PTK:</td>
+                <td style="border-bottom:1px solid #000; padding:4px 6px;">&nbsp;</td>
+              </tr>
+              <tr>
+                <td style="padding:4px 0;">No. Fail Majikan (LMD)</td>
+                <td style="border-bottom:1px solid #000; padding:4px 6px;">&nbsp;</td>
+              </tr>
+            </table>
+
+            <!-- BAHAGIAN F -->
+            ${headerBahagianHitamHTML("BAHAGIAN F", "ULASAN PENGARAH NEGERI")}
+            <div style="margin-bottom:18px;">
+              ${Array(5).fill('<div style="border-bottom:1px solid #000; height:22px;">&nbsp;</div>').join("")}
+            </div>
+
+            <table style="width:100%; border-collapse:collapse; font-size:9pt;">
+              <tr>
+                <td style="width:45%; vertical-align:top; padding-left:24px;">Tandatangan:</td>
+                <td style="width:55%; vertical-align:top;">
+                  <table style="width:100%; border-collapse:collapse;">
+                    <tr><td style="width:65px; padding:3px 0;">Nama:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
+                    <tr><td style="padding:3px 0;">Jawatan:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
+                    <tr><td style="padding:3px 0;">Tarikh:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </div>
+          <div style="text-align:center; font-size:9pt; color:#475569;">4</div>
+        </div>
+      `;
+
+      // =======================================================================
+      // MUKA SURAT 5: SURAT LITUP KE PENGARAH TENAGA KERJA NEGERI
+      // =======================================================================
+      let page5SuratHTML = "";
+      if (document.getElementById("pmtSertakanSuratLitup").checked) {
+        const elInfoPejabat = document.getElementById("infoPejabatSidebar");
+        const barisPejabat = elInfoPejabat ? elInfoPejabat.innerText.split("\n").map((s) => s.trim()).filter(Boolean) : [];
+        const namaPtkRaw = (barisPejabat[0] || "PEJABAT TENAGA KERJA KLUANG").toUpperCase();
+        const namaPtkEng = barisPejabat[1] || "(KLUANG LABOUR OFFICE)";
+        const namaKsmBm = barisPejabat[2] || "(KEMENTERIAN SUMBER MANUSIA)";
+        const namaKsmEng = barisPejabat[3] || "(MINISTRY OF HUMAN RESOURCES)";
+        const jalanPtkRaw = (barisPejabat[4] || "JALAN PEJABAT KERAJAAN").toUpperCase();
+        const poskodBandarPtkRaw = (barisPejabat[5] || "86000 KLUANG").toUpperCase();
+        const negeriPtkRaw = (barisPejabat[6] || "JOHOR DARUL TAKZIM").toUpperCase();
+
+        const rujSurat = document.getElementById("pmtRujSurat").value.trim();
+        const alamatPengarahHTML = document.getElementById("pmtAlamatPengarahNegeri").value.trim().split(/\r?\n/).join("<br />");
+        const tajukSurat = document.getElementById("pmtTajukSuratLitup").value.trim().toUpperCase();
+        const namaKetuaPejabat = (document.getElementById("pmtNamaKetuaPejabat").value.trim() || "MOHD FAIZAL BIN MOHAMMAD").toUpperCase();
+
+        const senaraiDok = document.getElementById("pmtSenaraiDokumenSurat").value.trim().split(/\r?\n/).filter(Boolean);
+        const romanNums = ["i.", "ii.", "iii.", "iv.", "v.", "vi.", "vii.", "viii."];
+        const dokRowsHTML = senaraiDok
+          .map((dTeks, idx) => `<tr><td style="width:28px; vertical-align:top; padding:2px 0;">${romanNums[idx] || idx + 1 + "."}</td><td style="vertical-align:top; padding:2px 0;">${dTeks}</td></tr>`)
+          .join("");
+
+        page5SuratHTML = `
+          <div class="helaian-a4-berasingan" style="padding: 1.25cm 1.5cm; font-size: 11pt; line-height: 1.35;">
+            <!-- KEPALA SURAT RASMI -->
+            <table style="width:100%; border-collapse:collapse; border-bottom:1.5px solid #000; padding-bottom:6px; margin-bottom:16px;">
+              <tr>
+                <td style="width:115px; vertical-align:top; padding-bottom:6px;">
+                  <img src="jata-negara1.jpg" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';" style="width:105px; height:auto;" />
+                </td>
+                <td style="vertical-align:top; padding-bottom:6px; line-height:1.25;">
+                  <div style="font-size:11pt; font-weight:bold;">${namaPtkRaw}</div>
+                  <div style="font-size:9pt; font-weight:bold; font-style:italic;">${namaPtkEng}</div>
+                  <div style="font-size:9pt; font-weight:bold;">${namaKsmBm}</div>
+                  <div style="font-size:9pt; font-weight:bold; font-style:italic;">${namaKsmEng}</div>
+                  <div style="font-size:9.5pt; font-weight:bold; margin-top:2px;">${jalanPtkRaw}</div>
+                  <div style="font-size:9.5pt; font-weight:bold;">${poskodBandarPtkRaw}</div>
+                  <div style="font-size:9.5pt; font-weight:bold;">${negeriPtkRaw}</div>
+                </td>
+                <td style="width:210px; vertical-align:bottom; padding-bottom:6px; font-size:8pt; line-height:1.35;">
+                  <table style="width:100%; border-collapse:collapse;">
+                    <tr><td style="text-align:right; padding-right:4px;">Telefon</td><td>: 07-772 1646/2646</td></tr>
+                    <tr><td style="text-align:right; padding-right:4px;">Telekerja</td><td>: 07-7737111</td></tr>
+                    <tr><td style="text-align:right; padding-right:4px;">E-mel</td><td>: jtkdkluang@mohr.gov.my</td></tr>
+                    <tr><td style="text-align:right; padding-right:4px;">Portal rasmi</td><td>: jtksm.mohr.gov.my</td></tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+            <div style="padding: 0 0.8cm;">
+              <table style="margin-left:auto; border-collapse:collapse; margin-bottom:16px; font-size:11pt;">
+                <tr><td style="padding:2px 6px 2px 0;">Ruj Kami:</td><td style="padding:2px 0;">${rujSurat}</td></tr>
+                <tr><td style="padding:2px 6px 2px 0;">Tarikh:</td><td style="padding:2px 0;">${tarikhLaporanPenuh}</td></tr>
+              </table>
+
+              <div style="margin-bottom:14px; line-height:1.35;">${alamatPengarahHTML}</div>
+              <div style="margin-bottom:14px;">Tuan,</div>
+
+              <div style="font-weight:bold; text-align:justify; margin-bottom:14px; line-height:1.35;">${tajukSurat}</div>
+
+              <div style="margin-bottom:14px; text-align:justify;">Dengan segala hormatnya saya merujuk kepada perkara di atas.</div>
+
+              <div style="margin-bottom:12px; text-align:justify;">
+                <span style="display:inline-block; width:34px;">2.</span>Bersama-sama ini disertakan laporan, borang permohonan dan dokumen ke atas siasatan permohonan untuk perhatian dan tindakan tuan:
+              </div>
+
+              <table style="margin-left:34px; width:calc(100% - 34px); border-collapse:collapse; margin-bottom:20px; font-size:11pt;">
+                <tr>
+                  <td style="width:140px; vertical-align:top; padding:3px 0;">Nama Syarikat</td>
+                  <td style="width:16px; vertical-align:top; padding:3px 0;">:</td>
+                  <td style="vertical-align:top; padding:3px 0; font-weight:bold;">${namaSyarikat}</td>
+                </tr>
+                <tr>
+                  <td style="vertical-align:top; padding:3px 0;">Dokumen yang disertakan</td>
+                  <td style="vertical-align:top; padding:3px 0;">:</td>
+                  <td style="vertical-align:top; padding:3px 0;">
+                    <table style="width:100%; border-collapse:collapse;">${dokRowsHTML}</table>
+                  </td>
+                </tr>
+              </table>
+
+              <div style="margin-bottom:16px;">Sekian, terima kasih.</div>
+
+              <div style="font-weight:bold; margin-bottom:16px; line-height:1.35;">
+                “MALAYSIA MADANI”<br />
+                “BERKHIDMAT UNTUK NEGARA”<br />
+                <em>“Pekerja MADANI Kesuma Bangsa”</em>
+              </div>
+
+              <div style="margin-bottom:44px;">Saya yang menjalankan amanah,</div>
+
+              <div style="line-height:1.35;">
+                <strong>(${namaKetuaPejabat})</strong><br />
+                Ketua Pejabat<br />
+                ${pejabatTk}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const gabunganHTML = `
+        <div class="kertas-borang-aduan pmt-lampiran6-print" style="background: transparent; box-shadow: none; padding: 0; min-height: auto;">
+          ${page1HTML}
+          ${page2HTML}
+          ${page3HTML}
+          ${page4HTML}
+          ${page5SuratHTML}
+        </div>
+      `;
+
+      namaFailWordSemasa = `Laporan_Siasatan_${noFailPmt.replace(/\//g, "_")}.doc`;
+      document.getElementById("previewModalTajuk").textContent = "📄 Preview Laporan Siasatan (Lampiran 6) & Surat Litup";
+      document.getElementById("previewKandunganBorangAduan").innerHTML = gabunganHTML;
+      document.getElementById("printAreaBorangAduan").innerHTML = gabunganHTML;
+      document.getElementById("modalPreviewBorangAduan").style.display = "flex";
+    }
+
+    function muatTurunWordDokumenSemasa() {
+      const elKandungan = document.getElementById("previewKandunganBorangAduan");
+      if (!elKandungan) return;
+
+      const htmlWord = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>Dokumen Rasmi</title></head>
+        <body style="font-family: Arial, sans-serif; font-size: 10pt;">
+          ${elKandungan.innerHTML}
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(["\ufeff", htmlWord], { type: "application/msword" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = namaFailWordSemasa;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
