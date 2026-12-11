@@ -695,18 +695,57 @@ Portal rasmi : jtksm.mohr.gov.my
               </div>
             </label>
 
-            <!-- SUB-PILIHAN POTONGAN UPAH (BORANG C) -->
-            <div id="pmtSubPotonganWrap" class="pmt-sub-potongan" style="display: none;">
-              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c1" /> Potongan untuk skim insurans <em>(Lampiran C(i))</em></label>
-              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c2" /> Potongan untuk pembelian barang keluaran syarikat <em>(Lampiran C(ii))</em></label>
-              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c3" /> Potongan untuk pembayaran FOMEMA <em>(Lampiran C(iii))</em></label>
-              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c4" /> Potongan untuk pembelian saham syarikat <em>(Lampiran C(iv))</em></label>
-              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c5" /> Potongan untuk tempat tinggal / makanan / elektrik / air <em>(Lampiran C(v))</em></label>
-              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c6" /> Potongan untuk bayaran perubatan <em>(Lampiran C(vi))</em></label>
-              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c7" /> Potongan untuk membayar balik pinjaman perumahan / kenderaan / komputer / pelajaran / peribadi / koperasi <em>(Lampiran C(vii))</em></label>
-              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c8" /> Potongan untuk skim kebajikan / simpanan pekerja <em>(Lampiran C(viii))</em></label>
-              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c9" /> Potongan untuk pembelian barang keluaran syarikat (Lain) <em>(Lampiran C(ix))</em></label>
-              <label style="display:flex; gap:8px; font-size:12.5px; cursor:pointer;"><input type="checkbox" class="pmt-chk-c" value="c10" /> Lain-lain jenis potongan <em>(Lampiran C(x))</em></label>
+            <!-- SUB-PILIHAN POTONGAN UPAH (BORANG C) - KEMAS & ALIGN KANAN -->
+            <div id="pmtSubPotonganWrap" class="pmt-sub-potongan" style="display: none; gap: 10px 24px;">
+              <label style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-size:12.5px; cursor:pointer; padding:4px 6px; border-radius:6px;">
+                <span style="display:flex; align-items:flex-start; gap:8px;"><input type="checkbox" class="pmt-chk-c" value="c1" style="margin-top:2px; flex-shrink:0;" /> <span>Potongan untuk skim insurans</span></span>
+                <span style="white-space:nowrap; font-style:italic; font-size:11.5px; color:#059669; font-weight:600; flex-shrink:0;">(Lampiran C(i))</span>
+              </label>
+
+              <label style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-size:12.5px; cursor:pointer; padding:4px 6px; border-radius:6px;">
+                <span style="display:flex; align-items:flex-start; gap:8px;"><input type="checkbox" class="pmt-chk-c" value="c2" style="margin-top:2px; flex-shrink:0;" /> <span>Potongan untuk pembelian barang keluaran syarikat</span></span>
+                <span style="white-space:nowrap; font-style:italic; font-size:11.5px; color:#059669; font-weight:600; flex-shrink:0;">(Lampiran C(ii))</span>
+              </label>
+
+              <label style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-size:12.5px; cursor:pointer; padding:4px 6px; border-radius:6px;">
+                <span style="display:flex; align-items:flex-start; gap:8px;"><input type="checkbox" class="pmt-chk-c" value="c3" style="margin-top:2px; flex-shrink:0;" /> <span>Potongan untuk pembayaran FOMEMA</span></span>
+                <span style="white-space:nowrap; font-style:italic; font-size:11.5px; color:#059669; font-weight:600; flex-shrink:0;">(Lampiran C(iii))</span>
+              </label>
+
+              <label style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-size:12.5px; cursor:pointer; padding:4px 6px; border-radius:6px;">
+                <span style="display:flex; align-items:flex-start; gap:8px;"><input type="checkbox" class="pmt-chk-c" value="c4" style="margin-top:2px; flex-shrink:0;" /> <span>Potongan untuk pembelian saham syarikat</span></span>
+                <span style="white-space:nowrap; font-style:italic; font-size:11.5px; color:#059669; font-weight:600; flex-shrink:0;">(Lampiran C(iv))</span>
+              </label>
+
+              <label style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-size:12.5px; cursor:pointer; padding:4px 6px; border-radius:6px;">
+                <span style="display:flex; align-items:flex-start; gap:8px;"><input type="checkbox" class="pmt-chk-c" value="c5" style="margin-top:2px; flex-shrink:0;" /> <span>Potongan untuk tempat tinggal / makanan / elektrik / air</span></span>
+                <span style="white-space:nowrap; font-style:italic; font-size:11.5px; color:#059669; font-weight:600; flex-shrink:0;">(Lampiran C(v))</span>
+              </label>
+
+              <label style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-size:12.5px; cursor:pointer; padding:4px 6px; border-radius:6px;">
+                <span style="display:flex; align-items:flex-start; gap:8px;"><input type="checkbox" class="pmt-chk-c" value="c6" style="margin-top:2px; flex-shrink:0;" /> <span>Potongan untuk bayaran perubatan</span></span>
+                <span style="white-space:nowrap; font-style:italic; font-size:11.5px; color:#059669; font-weight:600; flex-shrink:0;">(Lampiran C(vi))</span>
+              </label>
+
+              <label style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-size:12.5px; cursor:pointer; padding:4px 6px; border-radius:6px;">
+                <span style="display:flex; align-items:flex-start; gap:8px;"><input type="checkbox" class="pmt-chk-c" value="c7" style="margin-top:2px; flex-shrink:0;" /> <span>Potongan untuk membayar balik pinjaman perumahan / kenderaan / komputer / pelajaran / peribadi / koperasi</span></span>
+                <span style="white-space:nowrap; font-style:italic; font-size:11.5px; color:#059669; font-weight:600; flex-shrink:0;">(Lampiran C(vii))</span>
+              </label>
+
+              <label style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-size:12.5px; cursor:pointer; padding:4px 6px; border-radius:6px;">
+                <span style="display:flex; align-items:flex-start; gap:8px;"><input type="checkbox" class="pmt-chk-c" value="c8" style="margin-top:2px; flex-shrink:0;" /> <span>Potongan untuk skim kebajikan / simpanan pekerja</span></span>
+                <span style="white-space:nowrap; font-style:italic; font-size:11.5px; color:#059669; font-weight:600; flex-shrink:0;">(Lampiran C(viii))</span>
+              </label>
+
+              <label style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-size:12.5px; cursor:pointer; padding:4px 6px; border-radius:6px;">
+                <span style="display:flex; align-items:flex-start; gap:8px;"><input type="checkbox" class="pmt-chk-c" value="c9" style="margin-top:2px; flex-shrink:0;" /> <span>Potongan untuk pembelian barang keluaran syarikat (Lain)</span></span>
+                <span style="white-space:nowrap; font-style:italic; font-size:11.5px; color:#059669; font-weight:600; flex-shrink:0;">(Lampiran C(ix))</span>
+              </label>
+
+              <label style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-size:12.5px; cursor:pointer; padding:4px 6px; border-radius:6px;">
+                <span style="display:flex; align-items:flex-start; gap:8px;"><input type="checkbox" class="pmt-chk-c" value="c10" style="margin-top:2px; flex-shrink:0;" /> <span>Lain-lain jenis potongan</span></span>
+                <span style="white-space:nowrap; font-style:italic; font-size:11.5px; color:#059669; font-weight:600; flex-shrink:0;">(Lampiran C(x))</span>
+              </label>
             </div>
 
             <label class="pmt-opt-card">
