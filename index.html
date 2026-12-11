@@ -1608,16 +1608,16 @@ Persetujuan pekerja yang terlibat.</textarea>
 
       // MUKA SURAT 1: LAMPIRAN 6 (BAHAGIAN A)
       const page1HTML = `
-        <div class="helaian-a4-berasingan" style="padding: 1.1cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 9pt; line-height: 1.25;">
+        <div class="helaian-a4-berasingan" style="padding: 1.1cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 10.5pt; line-height: 1.25;">
           <div>
-            <div style="text-align: right; font-weight: bold; color: #64748b; font-size: 9.5pt; margin-bottom: 2px;">LAMPIRAN 6</div>
+            <div style="text-align: right; font-weight: bold; color: #64748b; font-size: 10.5pt; margin-bottom: 2px;">LAMPIRAN 6</div>
             <div style="text-align: center; margin-bottom: 10px;">
               <img src="jata-negara1.jpg" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';" alt="Jata Negara" style="width: 78px; height: auto; margin-bottom: 4px;" />
               <div style="font-size: 10.5pt; font-weight: bold;">JABATAN TENAGA KERJA SEMENANJUNG MALAYSIA</div>
               <div style="font-size: 10.5pt; font-weight: bold; margin-top: 4px;">LAPORAN SIASATAN PERMOHONAN KEBENARAN KETUA PENGARAH</div>
             </div>
 
-            <table style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:8.8pt;">
+            <table style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:10.5pt;">
               <tr>
                 <td style="width:24%; padding:2px 0;">Pejabat Tenaga Kerja</td>
                 <td style="width:2%; padding:2px 0;">:</td>
@@ -1655,11 +1655,11 @@ Persetujuan pekerja yang terlibat.</textarea>
             </table>
 
             ${headerBahagianHitamHTML("BAHAGIAN A", "JENIS PERMOHONAN")}
-            <div style="font-weight:bold; font-size:8.8pt; margin-bottom:6px;">Sila tandakan √ pada kotak yang berkenaan.</div>
+            <div style="font-weight:bold; font-size:10.5pt; margin-bottom:6px;">Sila tandakan √ pada kotak yang berkenaan.</div>
 
-            <div style="border:1px solid #000; text-align:center; font-weight:bold; padding:4px; font-size:9.5pt; margin-bottom:8px;">AKTA KERJA 1955</div>
+            <div style="border:1px solid #000; text-align:center; font-weight:bold; padding:4px; font-size:10.5pt; margin-bottom:8px;">AKTA KERJA 1955</div>
 
-            <table style="width:100%; border-collapse:collapse; margin-bottom:8px; font-size:8.5pt;">
+            <table style="width:100%; border-collapse:collapse; margin-bottom:8px; font-size:10pt;">
               <tr>
                 <td style="width:6%; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangA"))}</td>
                 <td style="width:28%; vertical-align:top;"><strong>Perlanjutan Tempoh Bayaran Upah</strong><br><span style="font-size:7.5pt;">Seksyen 19</span></td>
@@ -1671,7 +1671,7 @@ Persetujuan pekerja yang terlibat.</textarea>
             </table>
 
             <div style="border:1px solid #000; padding:8px; margin-bottom:8px;">
-              <table style="width:100%; border-collapse:collapse; margin-bottom:6px; font-size:8.5pt;">
+              <table style="width:100%; border-collapse:collapse; margin-bottom:6px; font-size:10pt;">
                 <tr>
                   <td style="width:6%; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangC"))}</td>
                   <td style="width:28%; vertical-align:top;"><strong>Potongan Upah</strong><br><span style="font-size:7.5pt;">Seksyen 24</span></td>
@@ -1679,87 +1679,87 @@ Persetujuan pekerja yang terlibat.</textarea>
                 </tr>
               </table>
 
-              <table style="width:100%; border-collapse:collapse; font-size:7.8pt; margin-left:14px;">
+              <table style="width:100%; border-collapse:collapse; font-size:7.5pt; margin-left:14px;">
                 <tr>
                   <td style="width:5%; padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c1"))}</td>
                   <td style="width:30%; padding:3px 4px; vertical-align:top;">Potongan untuk skim insurans</td>
-                  <td style="width:14%; padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(i)</td>
+                  <td style="width:14%; padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(i)</td>
                   <td style="width:5%; padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c2"))}</td>
                   <td style="width:31%; padding:3px 4px; vertical-align:top;">Potongan untuk pembelian barang keluaran syarikat</td>
-                  <td style="width:15%; padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(ii)</td>
+                  <td style="width:15%; padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(ii)</td>
                 </tr>
                 <tr>
                   <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c3"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk pembayaran FOMEMA</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(iii)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(iii)</td>
                   <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c4"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk pembelian saham syarikat</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(iv)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(iv)</td>
                 </tr>
                 <tr>
                   <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c5"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk tempat tinggal / makanan / elektrik / air</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(v)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(v)</td>
                   <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c6"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk bayaran perubatan</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(vi)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(vi)</td>
                 </tr>
                 <tr>
                   <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c7"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk membayar balik pinjaman perumahan / kenderaan / komputer / pelajaran / peribadi / koperasi</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(vii)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(vii)</td>
                   <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c8"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk skim kebajikan / simpanan pekerja</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(viii)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(viii)</td>
                 </tr>
                 <tr>
                   <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c9"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Potongan untuk pembelian barang keluaran syarikat</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(ix)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(ix)</td>
                   <td style="padding:3px 0; vertical-align:top;">${kotakTickHTML(cSet.has("c10"))}</td>
                   <td style="padding:3px 4px; vertical-align:top;">Lain-lain jenis potongan. Sila nyatakan jenis potongan</td>
-                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.2pt;">Lampiran C(x)</td>
+                  <td style="padding:3px 0; vertical-align:top; font-style:italic; font-size:7.5pt;">Lampiran C(x)</td>
                 </tr>
               </table>
             </div>
 
-            <table style="width:100%; border-collapse:collapse; margin-bottom:8px; font-size:8.4pt;">
+            <table style="width:100%; border-collapse:collapse; margin-bottom:8px; font-size:10pt;">
               <tr>
                 <td style="width:6%; padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangM"))}</td>
-                <td style="width:28%; padding:4px 2px; vertical-align:top;"><strong>Bayaran Upah Secara Wang Tunai/Cek Tunai</strong><br><span style="font-size:7.2pt;">Seksyen 25A(2A)</span></td>
+                <td style="width:28%; padding:4px 2px; vertical-align:top;"><strong>Bayaran Upah Secara Wang Tunai/Cek Tunai</strong><br><span style="font-size:7.5pt;">Seksyen 25A(2A)</span></td>
                 <td style="width:15%; padding:4px 0; vertical-align:top; font-style:italic;">Borang M</td>
                 <td style="width:6%; padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangG"))}</td>
-                <td style="width:30%; padding:4px 2px; vertical-align:top;"><strong>Pengumpulan Hari Rehat</strong><br><span style="font-size:7.2pt;">Seksyen 59</span></td>
+                <td style="width:30%; padding:4px 2px; vertical-align:top;"><strong>Pengumpulan Hari Rehat</strong><br><span style="font-size:7.5pt;">Seksyen 59</span></td>
                 <td style="width:15%; padding:4px 0; vertical-align:top; font-style:italic;">Borang G</td>
               </tr>
               <tr>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangF"))}</td>
-                <td style="padding:4px 2px; vertical-align:top;"><strong>Kelonggaran Waktu Kerja</strong><br><span style="font-size:7.2pt;">Seksyen 60A(1)(a)(b)(c)(d)</span></td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Kelonggaran Waktu Kerja</strong><br><span style="font-size:7.5pt;">Seksyen 60A(1)(a)(b)(c)(d)</span></td>
                 <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang F</td>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangE"))}</td>
-                <td style="padding:4px 2px; vertical-align:top;"><strong>Had Kerja Lebih Masa</strong><br><span style="font-size:7.2pt;">Seksyen 60A(4)(a)</span></td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Had Kerja Lebih Masa</strong><br><span style="font-size:7.5pt;">Seksyen 60A(4)(a)</span></td>
                 <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang E</td>
               </tr>
               <tr>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangN"))}</td>
-                <td style="padding:4px 2px; vertical-align:top;"><strong>Kelonggaran Waktu Kerja Syif</strong><br><span style="font-size:7.2pt;">Seksyen 60C(1)</span></td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Kelonggaran Waktu Kerja Syif</strong><br><span style="font-size:7.5pt;">Seksyen 60C(1)</span></td>
                 <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang N</td>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangH"))}</td>
-                <td style="padding:4px 2px; vertical-align:top;"><strong>Skim Bayaran Insentif yang Telah Diluluskan</strong><br><span style="font-size:7.2pt;">Seksyen 60I(3)</span></td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Skim Bayaran Insentif yang Telah Diluluskan</strong><br><span style="font-size:7.5pt;">Seksyen 60I(3)</span></td>
                 <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang H</td>
               </tr>
               <tr>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangL"))}</td>
-                <td style="padding:4px 2px; vertical-align:top;"><strong>Simpan Daftar Pekerja Dalam Cara Lain</strong><br><span style="font-size:7.2pt;">Seksyen 61(3)</span></td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Simpan Daftar Pekerja Dalam Cara Lain</strong><br><span style="font-size:7.5pt;">Seksyen 61(3)</span></td>
                 <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang L</td>
                 <td style="padding:4px 0; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangI"))}</td>
-                <td style="padding:4px 2px; vertical-align:top;"><strong>Simpan Daftar di Ibu Pejabat / Tempat Lain</strong><br><span style="font-size:7.2pt;">Peraturan 6, Peraturan-Peraturan Kerja</span></td>
+                <td style="padding:4px 2px; vertical-align:top;"><strong>Simpan Daftar di Ibu Pejabat / Tempat Lain</strong><br><span style="font-size:7.5pt;">Peraturan 6, Peraturan-Peraturan Kerja</span></td>
                 <td style="padding:4px 0; vertical-align:top; font-style:italic;">Borang I</td>
               </tr>
             </table>
 
-            <div style="border:1px solid #000; text-align:center; font-weight:bold; padding:4px; font-size:9.5pt; margin-bottom:8px;">AKTA KANAK-KANAK DAN ORANG MUDA (PEKERJAAN) 1966</div>
-            <table style="width:100%; border-collapse:collapse; font-size:8.5pt;">
+            <div style="border:1px solid #000; text-align:center; font-weight:bold; padding:4px; font-size:10.5pt; margin-bottom:8px;">AKTA KANAK-KANAK DAN ORANG MUDA (PEKERJAAN) 1966</div>
+            <table style="width:100%; border-collapse:collapse; font-size:10pt;">
               <tr>
                 <td style="width:6%; vertical-align:top; text-align:center;">${kotakTickHTML(jenisSet.has("borangAKOM"))}</td>
                 <td style="width:74%; vertical-align:top;"><strong>Lesen Hiburan Awam Kanak-kanak dan Orang Muda</strong><br><span style="font-size:7.5pt;">Seksyen 7(1)</span></td>
@@ -1767,17 +1767,17 @@ Persetujuan pekerja yang terlibat.</textarea>
               </tr>
             </table>
           </div>
-          <div style="text-align:center; font-size:9pt; color:#475569;">1</div>
+          <div style="text-align:center; font-size:10.5pt; color:#475569;">1</div>
         </div>
       `;
 
       // MUKA SURAT 2: LAMPIRAN 6 (BAHAGIAN B & BAHAGIAN C PERKARA 1)
       const page2HTML = `
-        <div class="helaian-a4-berasingan" style="padding: 1.2cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 9pt; line-height: 1.3;">
+        <div class="helaian-a4-berasingan" style="padding: 1.2cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 10.5pt; line-height: 1.3;">
           <div>
             ${headerBahagianHitamHTML("BAHAGIAN B", "MAKLUMAT SYARIKAT")}
 
-            <table style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:9pt;">
+            <table style="width:100%; border-collapse:collapse; margin-bottom:10px; font-size:10.5pt;">
               <tr>
                 <td style="width:24px; vertical-align:top; padding:3px 0;">1.</td>
                 <td style="vertical-align:top; padding:3px 0;">
@@ -1792,22 +1792,22 @@ Persetujuan pekerja yang terlibat.</textarea>
                   <div style="border-bottom:1px solid #000; padding:3px 4px; margin-top:2px;">${alamatSyarikat}</div>
                   <div style="border-bottom:1px solid #000; padding:3px 4px; min-height:18px;">&nbsp;</div>
 
-                  <table style="width:100%; border-collapse:collapse; margin-top:6px; font-size:8.8pt;">
+                  <table style="width:100%; border-collapse:collapse; margin-top:6px; font-size:10.5pt;">
                     <tr>
-                      <td style="width:52px; padding:3px 0;">Poskod:</td>
-                      <td style="width:75px; border-bottom:1px solid #000; padding:3px 4px; text-align:center;">${poskod}</td>
-                      <td style="width:55px; padding:3px 0 3px 12px;">Bandar:</td>
+                      <td style="width:58px; padding:3px 0;">Poskod:</td>
+                      <td style="width:80px; border-bottom:1px solid #000; padding:3px 4px; text-align:center;">${poskod}</td>
+                      <td style="width:62px; padding:3px 0 3px 12px;">Bandar:</td>
                       <td style="border-bottom:1px solid #000; padding:3px 4px;">${bandar}</td>
-                      <td style="width:50px; padding:3px 0 3px 12px;">Negeri:</td>
-                      <td style="width:110px; border-bottom:1px solid #000; padding:3px 4px; text-align:center;">${negeri}</td>
+                      <td style="width:55px; padding:3px 0 3px 12px;">Negeri:</td>
+                      <td style="width:115px; border-bottom:1px solid #000; padding:3px 4px; text-align:center;">${negeri}</td>
                     </tr>
                   </table>
 
-                  <table style="width:100%; border-collapse:collapse; margin-top:6px; font-size:8.8pt;">
+                  <table style="width:100%; border-collapse:collapse; margin-top:6px; font-size:10.5pt;">
                     <tr>
-                      <td style="width:105px; padding:3px 0;">No. Tel. Pejabat:</td>
+                      <td style="width:120px; padding:3px 0;">No. Tel. Pejabat:</td>
                       <td style="width:170px; border-bottom:1px solid #000; padding:3px 4px;">${telPejabat}</td>
-                      <td style="width:105px; padding:3px 0 3px 16px;">No. Tel. Bimbit:</td>
+                      <td style="width:120px; padding:3px 0 3px 16px;">No. Tel. Bimbit:</td>
                       <td style="border-bottom:1px solid #000; padding:3px 4px;">${telBimbit}</td>
                     </tr>
                     <tr>
@@ -1820,9 +1820,9 @@ Persetujuan pekerja yang terlibat.</textarea>
               <tr>
                 <td style="vertical-align:top; padding:8px 0 3px;">3.</td>
                 <td style="vertical-align:top; padding:8px 0 3px;">
-                  <table style="width:100%; border-collapse:collapse;">
+                  <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
                     <tr>
-                      <td style="width:215px;">No. Pendaftaran Perniagaan (SSM):</td>
+                      <td style="width:245px;">No. Pendaftaran Perniagaan (SSM):</td>
                       <td style="border-bottom:1px solid #000; padding:2px 6px;">${noSsm}</td>
                     </tr>
                   </table>
@@ -1831,11 +1831,11 @@ Persetujuan pekerja yang terlibat.</textarea>
               <tr>
                 <td style="vertical-align:top; padding:8px 0 3px;">4.</td>
                 <td style="vertical-align:top; padding:8px 0 3px;">
-                  <table style="width:100%; border-collapse:collapse; font-size:8.8pt;">
+                  <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
                     <tr>
-                      <td style="width:58px; vertical-align:top; padding:3px 0;">Sektor</td>
+                      <td style="width:65px; vertical-align:top; padding:3px 0;">Sektor</td>
                       <td style="width:26px; padding:3px 0;">${kotakTickHTML(sektor === "Perkhidmatan")}</td>
-                      <td style="width:140px; padding:3px 0;">Perkhidmatan</td>
+                      <td style="width:155px; padding:3px 0;">Perkhidmatan</td>
                       <td style="width:26px; padding:3px 0;">${kotakTickHTML(sektor === "Perladangan")}</td>
                       <td style="padding:3px 0;">Perladangan</td>
                     </tr>
@@ -1866,9 +1866,9 @@ Persetujuan pekerja yang terlibat.</textarea>
               <tr>
                 <td style="vertical-align:top; padding:8px 0 3px;">5.</td>
                 <td style="vertical-align:top; padding:8px 0 3px;">
-                  <table style="width:100%; border-collapse:collapse;">
+                  <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
                     <tr>
-                      <td style="width:175px;">Aktiviti perniagaan syarikat:</td>
+                      <td style="width:205px;">Aktiviti perniagaan syarikat:</td>
                       <td style="border-bottom:1px solid #000; padding:2px 6px;">${aktiviti}</td>
                     </tr>
                   </table>
@@ -1878,12 +1878,12 @@ Persetujuan pekerja yang terlibat.</textarea>
                 <td style="vertical-align:top; padding:8px 0 3px;">6.</td>
                 <td style="vertical-align:top; padding:8px 0 3px;">
                   Maklumat pegawai yang ditemubual:
-                  <table style="width:100%; border-collapse:collapse; margin-top:4px; font-size:8.5pt;">
+                  <table style="width:100%; border-collapse:collapse; margin-top:4px; font-size:10.5pt;">
                     <tr>
-                      <th style="border:1px solid #000; padding:4px; width:36px;">Bil.</th>
+                      <th style="border:1px solid #000; padding:4px; width:42px;">Bil.</th>
                       <th style="border:1px solid #000; padding:4px;">Nama</th>
                       <th style="border:1px solid #000; padding:4px; width:24%;">Jawatan</th>
-                      <th style="border:1px solid #000; padding:4px; width:30%;">No. Tel. & Emel</th>
+                      <th style="border:1px solid #000; padding:4px; width:32%;">No. Tel. & Emel</th>
                     </tr>
                     ${temubualHTML}
                   </table>
@@ -1893,7 +1893,7 @@ Persetujuan pekerja yang terlibat.</textarea>
                 <td style="vertical-align:top; padding:10px 0 3px;">7.</td>
                 <td style="vertical-align:top; padding:10px 0 3px;">
                   Bilangan pekerja yang sedang digajikan oleh syarikat sehingga bertarikh: &nbsp; <strong>${tarikhBilPekerja}</strong>
-                  <table style="width:100%; border-collapse:collapse; margin-top:5px; font-size:8.8pt; text-align:center;">
+                  <table style="width:100%; border-collapse:collapse; margin-top:5px; font-size:10.5pt; text-align:center;">
                     <tr>
                       <th rowspan="2" style="border:1px solid #000; padding:5px; width:28%;">Perkara</th>
                       <th colspan="3" style="border:1px solid #000; padding:4px;">Bilangan</th>
@@ -1927,16 +1927,16 @@ Persetujuan pekerja yang terlibat.</textarea>
             </table>
 
             ${headerBahagianHitamHTML("BAHAGIAN C", "HASIL SIASATAN")}
-            <div style="font-weight:bold; font-size:9.8pt; margin-bottom:6px;">Hasil siasatan mendapati:</div>
+            <div style="font-weight:bold; font-size:10.5pt; margin-bottom:6px;">Hasil siasatan mendapati:</div>
 
-            <table style="width:100%; border-collapse:collapse; font-size:9pt;">
+            <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
               <tr>
                 <td style="width:24px; vertical-align:top;">1.</td>
                 <td style="vertical-align:top;">
                   <strong>PEMATUHAN UNDANG-UNDANG</strong>
-                  <table style="width:100%; border-collapse:collapse; margin-top:6px;">
+                  <table style="width:100%; border-collapse:collapse; margin-top:6px; font-size:10.5pt;">
                     <tr>
-                      <td style="width:145px;">No. fail PMK (Jika ada):</td>
+                      <td style="width:170px;">No. fail PMK (Jika ada):</td>
                       <td style="border-bottom:1px solid #000; padding:2px 6px;">${noFailPmk || "&nbsp;"}</td>
                     </tr>
                   </table>
@@ -1951,7 +1951,7 @@ Persetujuan pekerja yang terlibat.</textarea>
               </tr>
             </table>
           </div>
-          <div style="text-align:center; font-size:9pt; color:#475569;">2</div>
+          <div style="text-align:center; font-size:10.5pt; color:#475569;">2</div>
         </div>
       `;
 
@@ -1959,9 +1959,9 @@ Persetujuan pekerja yang terlibat.</textarea>
       const ulasanSyorHTML = ulasanSyorLines.map((baris) => `<div style="margin-bottom:3px; text-align:justify;">${baris}</div>`).join("");
 
       const page3HTML = `
-        <div class="helaian-a4-berasingan" style="padding: 1.2cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 9pt; line-height: 1.32;">
+        <div class="helaian-a4-berasingan" style="padding: 1.2cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 10.5pt; line-height: 1.32;">
           <div>
-            <table style="width:100%; border-collapse:collapse; font-size:9pt;">
+            <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
               <tr>
                 <td style="width:24px; vertical-align:top; padding-bottom:12px;">2.</td>
                 <td style="vertical-align:top; padding-bottom:12px;">
@@ -2027,7 +2027,7 @@ Persetujuan pekerja yang terlibat.</textarea>
 
             ${headerBahagianHitamHTML("BAHAGIAN D", "ULASAN DAN SYOR PEGAWAI PENYIASAT")}
 
-            <table style="width:100%; border-collapse:collapse; font-size:9pt;">
+            <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
               <tr>
                 <td style="border:1px solid #000; padding:6px 10px; font-weight:bold; text-transform:uppercase;">${syorStatus}</td>
               </tr>
@@ -2039,30 +2039,30 @@ Persetujuan pekerja yang terlibat.</textarea>
               </tr>
             </table>
           </div>
-          <div style="text-align:center; font-size:9pt; color:#475569;">3</div>
+          <div style="text-align:center; font-size:10.5pt; color:#475569;">3</div>
         </div>
       `;
 
       // MUKA SURAT 4: LAMPIRAN 6 (TANDATANGAN PENYIASAT, BAHAGIAN E & BAHAGIAN F)
       const page4HTML = `
-        <div class="helaian-a4-berasingan" style="padding: 1.2cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 9pt; line-height: 1.32;">
+        <div class="helaian-a4-berasingan" style="padding: 1.2cm 1.4cm; display: flex; flex-direction: column; justify-content: space-between; font-size: 10.5pt; line-height: 1.32;">
           <div>
             <div style="font-weight:bold; margin-bottom:24px;">Laporan disediakan oleh:</div>
 
-            <table style="width:100%; border-collapse:collapse; margin-bottom:26px; font-size:9pt;">
+            <table style="width:100%; border-collapse:collapse; margin-bottom:26px; font-size:10.5pt;">
               <tr>
                 <td style="width:45%; vertical-align:top; padding-left:24px; position:relative;">
                   Tandatangan:
                   ${
                     gunaTandatangan
-                      ? `<img src="TT.png" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/TT.png';" style="position:absolute; top:-10px; left:105px; width:145px; height:auto; mix-blend-mode:multiply;" />`
+                      ? `<img src="TT.png" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/TT.png';" style="position:absolute; top:-10px; left:115px; width:145px; height:auto; mix-blend-mode:multiply;" />`
                       : ""
                   }
                 </td>
                 <td style="width:55%; vertical-align:top;">
-                  <table style="width:100%; border-collapse:collapse;">
+                  <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
                     <tr>
-                      <td style="width:65px; padding:3px 0;">Nama:</td>
+                      <td style="width:75px; padding:3px 0;">Nama:</td>
                       <td style="border-bottom:1px solid #000; padding:3px 6px;">${namaPegawai}</td>
                     </tr>
                     <tr>
@@ -2083,12 +2083,12 @@ Persetujuan pekerja yang terlibat.</textarea>
               ${Array(6).fill('<div style="border-bottom:1px solid #000; height:22px;">&nbsp;</div>').join("")}
             </div>
 
-            <table style="width:100%; border-collapse:collapse; margin-bottom:26px; font-size:9pt;">
+            <table style="width:100%; border-collapse:collapse; margin-bottom:26px; font-size:10.5pt;">
               <tr>
                 <td style="width:45%; vertical-align:top; padding-left:24px;">Tandatangan:</td>
                 <td style="width:55%; vertical-align:top;">
-                  <table style="width:100%; border-collapse:collapse;">
-                    <tr><td style="width:65px; padding:3px 0;">Nama:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
+                  <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
+                    <tr><td style="width:75px; padding:3px 0;">Nama:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
                     <tr><td style="padding:3px 0;">Jawatan:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
                     <tr><td style="padding:3px 0;">Tarikh:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
                   </table>
@@ -2096,10 +2096,10 @@ Persetujuan pekerja yang terlibat.</textarea>
               </tr>
             </table>
 
-            <div style="border:1px solid #000; font-weight:bold; padding:4px 8px; margin-bottom:10px; font-size:9.5pt;">Untuk kegunaan pejabat negeri</div>
-            <table style="width:100%; border-collapse:collapse; margin-bottom:16px; font-size:9pt;">
+            <div style="border:1px solid #000; font-weight:bold; padding:4px 8px; margin-bottom:10px; font-size:10.5pt;">Untuk kegunaan pejabat negeri</div>
+            <table style="width:100%; border-collapse:collapse; margin-bottom:16px; font-size:10.5pt;">
               <tr>
-                <td style="width:240px; padding:4px 0;">Tarikh terima laporan siasatan daripada PTK:</td>
+                <td style="width:280px; padding:4px 0;">Tarikh terima laporan siasatan daripada PTK:</td>
                 <td style="border-bottom:1px solid #000; padding:4px 6px;">&nbsp;</td>
               </tr>
               <tr>
@@ -2113,12 +2113,12 @@ Persetujuan pekerja yang terlibat.</textarea>
               ${Array(5).fill('<div style="border-bottom:1px solid #000; height:22px;">&nbsp;</div>').join("")}
             </div>
 
-            <table style="width:100%; border-collapse:collapse; font-size:9pt;">
+            <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
               <tr>
                 <td style="width:45%; vertical-align:top; padding-left:24px;">Tandatangan:</td>
                 <td style="width:55%; vertical-align:top;">
-                  <table style="width:100%; border-collapse:collapse;">
-                    <tr><td style="width:65px; padding:3px 0;">Nama:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
+                  <table style="width:100%; border-collapse:collapse; font-size:10.5pt;">
+                    <tr><td style="width:75px; padding:3px 0;">Nama:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
                     <tr><td style="padding:3px 0;">Jawatan:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
                     <tr><td style="padding:3px 0;">Tarikh:</td><td style="border-bottom:1px solid #000; padding:3px 6px;">&nbsp;</td></tr>
                   </table>
@@ -2126,7 +2126,7 @@ Persetujuan pekerja yang terlibat.</textarea>
               </tr>
             </table>
           </div>
-          <div style="text-align:center; font-size:9pt; color:#475569;">4</div>
+          <div style="text-align:center; font-size:10.5pt; color:#475569;">4</div>
         </div>
       `;
 
@@ -2155,23 +2155,23 @@ Persetujuan pekerja yang terlibat.</textarea>
           .join("");
 
         page5SuratHTML = `
-          <div class="helaian-a4-berasingan" style="padding: 1.25cm 1.5cm; font-size: 11pt; line-height: 1.35;">
+          <div class="helaian-a4-berasingan" style="padding: 1.25cm 1.5cm; font-size: 12pt; line-height: 1.35;">
             <table style="width:100%; border-collapse:collapse; border-bottom:1.5px solid #000; padding-bottom:6px; margin-bottom:16px;">
               <tr>
                 <td style="width:125px; vertical-align:top; padding-bottom:6px;">
-                  <img src="jata-negara1.jpg" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';" style="width: 115px; height: auto;" />
+                  <img src="jata-negara1.jpg" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';" style="width:115px; height:auto;" />
                 </td>
                 <td style="vertical-align:top; padding-bottom:6px; line-height:1.25;">
-                  <div style="font-size:11pt; font-weight:bold;">${namaPtkRaw}</div>
-                  <div style="font-size:9pt; font-weight:bold; font-style:italic;">${namaPtkEng}</div>
-                  <div style="font-size:9pt; font-weight:bold;">${namaKsmBm}</div>
-                  <div style="font-size:9pt; font-weight:bold; font-style:italic;">${namaKsmEng}</div>
-                  <div style="font-size:9.5pt; font-weight:bold; margin-top:2px;">${jalanPtkRaw}</div>
-                  <div style="font-size:9.5pt; font-weight:bold;">${poskodBandarPtkRaw}</div>
-                  <div style="font-size:9.5pt; font-weight:bold;">${negeriPtkRaw}</div>
+                  <div style="font-size:12pt; font-weight:bold;">${namaPtkRaw}</div>
+                  <div style="font-size:10pt; font-weight:bold; font-style:italic;">${namaPtkEng}</div>
+                  <div style="font-size:10pt; font-weight:bold;">${namaKsmBm}</div>
+                  <div style="font-size:10pt; font-weight:bold; font-style:italic;">${namaKsmEng}</div>
+                  <div style="font-size:10pt; font-weight:bold; margin-top:2px;">${jalanPtkRaw}</div>
+                  <div style="font-size:10pt; font-weight:bold;">${poskodBandarPtkRaw}</div>
+                  <div style="font-size:10pt; font-weight:bold;">${negeriPtkRaw}</div>
                 </td>
                 <td style="width:210px; vertical-align:bottom; padding-bottom:6px; font-size:8pt; line-height:1.35;">
-                  <table style="width:100%; border-collapse:collapse;">
+                  <table style="width:100%; border-collapse:collapse; font-size:8pt;">
                     <tr><td style="text-align:right; padding-right:4px;">Telefon</td><td>: 07-772 1646/2646</td></tr>
                     <tr><td style="text-align:right; padding-right:4px;">Telekerja</td><td>: 07-7737111</td></tr>
                     <tr><td style="text-align:right; padding-right:4px;">E-mel</td><td>: jtkdkluang@mohr.gov.my</td></tr>
@@ -2181,26 +2181,26 @@ Persetujuan pekerja yang terlibat.</textarea>
               </tr>
             </table>
 
-            <div style="padding: 0 0.8cm;">
-              <table style="margin-left:auto; border-collapse:collapse; margin-bottom:16px; font-size:11pt;">
+            <div style="padding: 0 0.8cm; font-size: 12pt;">
+              <table style="margin-left:auto; border-collapse:collapse; margin-bottom:16px; font-size:12pt;">
                 <tr><td style="padding:2px 6px 2px 0;">Ruj Kami:</td><td style="padding:2px 0;">${rujSurat}</td></tr>
                 <tr><td style="padding:2px 6px 2px 0;">Tarikh:</td><td style="padding:2px 0;">${tarikhLaporanPenuh}</td></tr>
               </table>
 
-              <div style="margin-bottom:14px; line-height:1.35;">${alamatPengarahHTML}</div>
-              <div style="margin-bottom:14px;">Tuan,</div>
+              <div style="margin-bottom:14px; line-height:1.35; font-size:12pt;">${alamatPengarahHTML}</div>
+              <div style="margin-bottom:14px; font-size:12pt;">Tuan,</div>
 
-              <div style="font-weight:bold; text-align:justify; margin-bottom:14px; line-height:1.35;">${tajukSurat}</div>
+              <div style="font-weight:bold; text-align:justify; margin-bottom:14px; line-height:1.35; font-size:12pt;">${tajukSurat}</div>
 
-              <div style="margin-bottom:14px; text-align:justify;">Dengan segala hormatnya saya merujuk kepada perkara di atas.</div>
+              <div style="margin-bottom:14px; text-align:justify; font-size:12pt;">Dengan segala hormatnya saya merujuk kepada perkara di atas.</div>
 
-              <div style="margin-bottom:12px; text-align:justify;">
+              <div style="margin-bottom:12px; text-align:justify; font-size:12pt;">
                 <span style="display:inline-block; width:34px;">2.</span>Bersama-sama ini disertakan laporan, borang permohonan dan dokumen ke atas siasatan permohonan untuk perhatian dan tindakan tuan:
               </div>
 
-              <table style="margin-left:34px; width:calc(100% - 34px); border-collapse:collapse; margin-bottom:20px; font-size:11pt;">
+              <table style="margin-left:34px; width:calc(100% - 34px); border-collapse:collapse; margin-bottom:20px; font-size:12pt;">
                 <tr>
-                  <td style="width:140px; vertical-align:top; padding:3px 0;">Nama Syarikat</td>
+                  <td style="width:155px; vertical-align:top; padding:3px 0;">Nama Syarikat</td>
                   <td style="width:16px; vertical-align:top; padding:3px 0;">:</td>
                   <td style="vertical-align:top; padding:3px 0; font-weight:bold;">${namaSyarikat}</td>
                 </tr>
@@ -2208,22 +2208,22 @@ Persetujuan pekerja yang terlibat.</textarea>
                   <td style="vertical-align:top; padding:3px 0;">Dokumen yang disertakan</td>
                   <td style="vertical-align:top; padding:3px 0;">:</td>
                   <td style="vertical-align:top; padding:3px 0;">
-                    <table style="width:100%; border-collapse:collapse;">${dokRowsHTML}</table>
+                    <table style="width:100%; border-collapse:collapse; font-size:12pt;">${dokRowsHTML}</table>
                   </td>
                 </tr>
               </table>
 
-              <div style="margin-bottom:16px;">Sekian, terima kasih.</div>
+              <div style="margin-bottom:16px; font-size:12pt;">Sekian, terima kasih.</div>
 
-              <div style="font-weight:bold; margin-bottom:16px; line-height:1.35;">
+              <div style="font-weight:bold; margin-bottom:16px; line-height:1.35; font-size:12pt;">
                 “MALAYSIA MADANI”<br />
                 “BERKHIDMAT UNTUK NEGARA”<br />
                 <em>“Pekerja MADANI Kesuma Bangsa”</em>
               </div>
 
-              <div style="margin-bottom:44px;">Saya yang menjalankan amanah,</div>
+              <div style="margin-bottom:44px; font-size:12pt;">Saya yang menjalankan amanah,</div>
 
-              <div style="line-height:1.35;">
+              <div style="line-height:1.35; font-size:12pt;">
                 <strong>(${namaKetuaPejabat})</strong><br />
                 Ketua Pejabat<br />
                 ${pejabatTk}
@@ -2395,7 +2395,7 @@ Persetujuan pekerja yang terlibat.</textarea>
       const htmlWord = `
         <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
         <head><meta charset='utf-8'><title>Dokumen Rasmi</title></head>
-        <body style="font-family: Arial, sans-serif; font-size: 10pt;">
+        <body style="font-family: Arial, sans-serif; font-size: 10.5pt;">
           ${elKandungan.innerHTML}
         </body>
         </html>
