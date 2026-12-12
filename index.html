@@ -724,9 +724,23 @@ Portal rasmi : jtksm.mohr.gov.my
       </div>
 
       <!-- KAD 2: BAHAGIAN A - JENIS PERMOHONAN -->
-      <div class="form-card">
-        <div class="form-card-header">2. Bahagian A — Jenis Permohonan (Akta Kerja 1955 & Akta 350)</div>
-        <div class="form-card-body">
+   <div class="form-card" id="kadBahagianA">
+     <div
+       class="form-card-header"
+       style="justify-content: space-between; cursor: pointer; user-select: none;"
+       onclick="togolPaparanKadBahagianA()"
+       title="Klik untuk sembunyi atau buka senarai jenis permohonan"
+     >
+       <span style="display: flex; align-items: center; gap: 10px;">
+         <span style="display: inline-block; width: 4px; height: 18px; background-color: #059669; border-radius: 4px;"></span>
+         <span>2. Bahagian A — Jenis Permohonan (Akta Kerja 1955 &amp; Akta 350)</span>
+       </span>
+       <span
+         id="btnTogolBahagianA"
+         style="font-size: 11.5px; font-weight: 700; color: #059669; background: #d1fae5; padding: 3px 10px; border-radius: 999px;"
+       >▲ Sembunyi</span>
+     </div>
+     <div class="form-card-body" id="bodyBahagianA">
           <div style="font-size: 13px; color: #475569; margin-bottom: 12px;">
             Sila tandakan (✓) jenis permohonan yang berkaitan (bahagian <strong>3. Maklumat Permohonan</strong> di bawah akan berubah secara automatik mengikut pilihan anda):
           </div>
@@ -810,7 +824,7 @@ Portal rasmi : jtksm.mohr.gov.my
             </div>
 
             <label class="pmt-opt-card">
-              <input type="checkbox" class="pmt-chk-jenis" value="borangM" checked onchange="kemaskiniMedanMaklumatPermohonan()" />
+              <input type="checkbox" class="pmt-chk-jenis" value="borangM" onchange="kemaskiniMedanMaklumatPermohonan()" />
               <div>
                 <div style="font-weight: 700; font-size: 13px;">Bayaran Upah Secara Wang Tunai/Cek Tunai <span style="color:#059669;">(Borang M)</span></div>
                 <div style="font-size: 11.5px; color: #64748b;">Seksyen 25A(2A) Akta Kerja 1955</div>
@@ -1665,13 +1679,58 @@ Persetujuan pekerja yang terlibat</textarea>
       return hasil;
     }
 
-    function kemaskiniMedanMaklumatPermohonan(gunaDefaultAwal = false, segerakTajukSurat = true) {
-      if (segerakTajukSurat) {
-        kemaskiniTajukSuratLitupAutomatik();
-      }
-      const container = document.getElementById("containerMedanMaklumatPermohonan");
-      const badgeInfo = document.getElementById("badgeJenisAktifInfo");
-      if (!container) return;
+    function togolPaparanKadBahagianA(paksaBuka = null) {
+   const bodyA = document.getElementById("bodyBahagianA");
+   const btnTogol = document.getElementById("btnTogolBahagianA");
+   if (!bodyA || !btnTogol) return;
+
+   const akanBuka = paksaBuka !== null ? paksaBuka : bodyA.style.display === "none";
+   bodyA.style.display = akanBuka ? "block" : "none";
+   btnTogol.textContent = akanBuka ? "▲ Sembunyi" : "▼ Buka";
+ }
+
+ function kawalPaparanKadLanjutan(adaPilihan) {
+   document.querySelectorAll(".pmt-kad-lanjutan").forEach((kad) => {
+     kad.style.display = adaPilihan ? "block" : "none";
+   });
+ }
+
+ function setSemulaPilihanBahagianA() {
+   document.querySelectorAll(".pmt-chk-jenis").forEach((chk) => {
+     chk.checked = false;
+   });
+   document.querySelectorAll(".pmt-chk-c").forEach((chk) => {
+     chk.checked = false;
+   });
+   const subC = document.getElementById("pmtSubPotonganWrap");
+   if (subC) subC.style.display = "none";
+
+   rekodJawapanMaklumatPermohonan = {};
+   togolPaparanKadBahagianA(true);
+   kawalPaparanKadLanjutan(false);
+   kemaskiniMedanMaklumatPermohonan(true, true);
+ }
+
+ function kemaskiniMedanMaklumatPermohonan(gunaDefaultAwal = true, segerakTajukSurat = true) {
+   if (segerakTajukSurat) {
+     kemaskiniTajukSuratLitupAutomatik();
+   }
+   const container = document.getElementById("containerMedanMaklumatPermohonan");
+   const badgeInfo = document.getElementById("badgeJenisAktifInfo");
+   if (!container) return;
+
+   // Simpan jawapan sedia ada yang sedang ditaip pengguna sebelum render semula
+   container.querySelectorAll(".input-maklumat-permohonan").forEach((el) => {
+     if (el.dataset.key) {
+       rekodJawapanMaklumatPermohonan[el.dataset.key] = el.value;
+     }
+   });
+
+   const jenisArr = Array.from(document.querySelectorAll(".pmt-chk-jenis:checked")).map((c) => c.value);
+   const cArr = Array.from(document.querySelectorAll(".pmt-chk-c:checked")).map((c) => c.value);
+
+   // Buka atau sembunyikan Kad 3, 4 & 5 berdasarkan sama ada jenis permohonan telah dipilih
+   kawalPaparanKadLanjutan(jenisArr.length > 0);
 
       // Simpan jawapan sedia ada yang sedang ditaip pengguna sebelum render semula
       container.querySelectorAll(".input-maklumat-permohonan").forEach((el) => {
@@ -1822,8 +1881,10 @@ Persetujuan pekerja yang terlibat</textarea>
         document.getElementById("view-senarai-tugasan").style.display = "none";
 
         if (action === "permohonan-kebenaran-kp") {
-          document.getElementById("form-permohonan-kebenaran").style.display = "block";
-        } else if (action === "senarai-tugasan") {
+     batalModKemaskini();
+     document.getElementById("form-permohonan-kebenaran").style.display = "block";
+     setSemulaPilihanBahagianA();
+   } else if (action === "senarai-tugasan") {
           document.getElementById("view-senarai-tugasan").style.display = "block";
           renderSenaraiTugasan();
         }
