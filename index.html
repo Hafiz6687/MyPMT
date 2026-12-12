@@ -905,9 +905,15 @@ Portal rasmi : jtksm.mohr.gov.my
           <div class="form-grid-2" style="margin-bottom: 0;">
             <div>
               <div class="form-row" style="grid-template-columns: 165px 1fr;">
+                <label>Agensi Pengurusan<br /><span style="font-size: 11px; font-weight: 400; color: #64748b;">(Jika ada, kosongkan jika tiada)</span></label>
+                <div>
+                  <input type="text" id="pmtAgensiPengurusan" class="form-control" placeholder="Contoh: SD GUTHRIE BERHAD" />
+                </div>
+              </div>
+              <div class="form-row" style="grid-template-columns: 165px 1fr;">
                 <label>Nama Syarikat <span class="req">*</span></label>
                 <div>
-                  <input type="text" id="pmtNamaSyarikat" class="form-control" placeholder="Contoh: SD GUTHRIE BERHAD (BUKIT PALOH ESTATE)" />
+                  <input type="text" id="pmtNamaSyarikat" class="form-control" placeholder="Contoh: BUKIT PALOH ESTATE" />
                 </div>
               </div>
               <div class="form-row" style="grid-template-columns: 165px 1fr;">
@@ -2003,6 +2009,7 @@ Persetujuan pekerja yang terlibat</textarea>
         masaSiasatan24: document.getElementById("pmtMasaSiasatan").value,
         jenisArr: Array.from(document.querySelectorAll(".pmt-chk-jenis:checked")).map((c) => c.value),
         cArr: Array.from(document.querySelectorAll(".pmt-chk-c:checked")).map((c) => c.value),
+        agensiPengurusan: document.getElementById("pmtAgensiPengurusan").value.trim(),
         namaSyarikat: document.getElementById("pmtNamaSyarikat").value.trim(),
         alamatSyarikat: document.getElementById("pmtAlamatSyarikat").value.trim(),
         poskod: document.getElementById("pmtPoskod").value.trim(),
@@ -2073,6 +2080,7 @@ Persetujuan pekerja yang terlibat</textarea>
       }
       kemaskiniMedanMaklumatPermohonan(false);
 
+      document.getElementById("pmtAgensiPengurusan").value = d.agensiPengurusan || "";
       document.getElementById("pmtNamaSyarikat").value = d.namaSyarikat || "";
       document.getElementById("pmtAlamatSyarikat").value = d.alamatSyarikat || "";
       document.getElementById("pmtPoskod").value = d.poskod || "";
@@ -2123,7 +2131,9 @@ Persetujuan pekerja yang terlibat</textarea>
     function janaPreviewPermohonanKebenaran() {
       const d = kumpulDataBorangPmt();
 
-      const namaSyarikat = (d.namaSyarikat || "SD GUTHRIE BERHAD (BUKIT PALOH ESTATE)").toUpperCase();
+      const agensiRaw = (d.agensiPengurusan || "").trim().toUpperCase();
+      const syarikatRaw = (d.namaSyarikat || "BUKIT PALOH ESTATE").trim().toUpperCase();
+      const namaSyarikat = agensiRaw ? `${agensiRaw} (${syarikatRaw})` : syarikatRaw;
       const alamatSyarikat = (d.alamatSyarikat || "K/B NO.107").toUpperCase();
       const poskod = d.poskod || "86609";
       const bandar = (d.bandar || "PALOH, KLUANG").toUpperCase();
