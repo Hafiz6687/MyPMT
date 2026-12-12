@@ -1507,6 +1507,7 @@ Persetujuan pekerja yang terlibat</textarea>
     ];
 
     let rekodJawapanMaklumatPermohonan = {};
+    let sudahAutoSembunyiBahagianA = false;
 
     // =========================================================================
     // PEMETAAN AUTOMATIK TAJUK SURAT LITUP & KOD BORANG MENGIKUT BAHAGIAN A
@@ -1699,22 +1700,23 @@ Persetujuan pekerja yang terlibat</textarea>
  }
 
  function setSemulaPilihanBahagianA() {
-   document.querySelectorAll(".pmt-chk-jenis").forEach((chk) => {
-     chk.checked = false;
-   });
-   document.querySelectorAll(".pmt-chk-c").forEach((chk) => {
-     chk.checked = false;
-   });
-   const subC = document.getElementById("pmtSubPotonganWrap");
-   if (subC) subC.style.display = "none";
+      document.querySelectorAll(".pmt-chk-jenis").forEach((chk) => {
+        chk.checked = false;
+      });
+      document.querySelectorAll(".pmt-chk-c").forEach((chk) => {
+        chk.checked = false;
+      });
+      const subC = document.getElementById("pmtSubPotonganWrap");
+      if (subC) subC.style.display = "none";
 
-   rekodJawapanMaklumatPermohonan = {};
-   togolPaparanKadBahagianA(true);
-   kawalPaparanKadLanjutan(false);
-   kemaskiniMedanMaklumatPermohonan(true, true);
- }
+      rekodJawapanMaklumatPermohonan = {};
+      sudahAutoSembunyiBahagianA = false;
+      togolPaparanKadBahagianA(true);
+      kawalPaparanKadLanjutan(false);
+      kemaskiniMedanMaklumatPermohonan(true, true);
+    }
 
- function kemaskiniMedanMaklumatPermohonan(gunaDefaultAwal = true, segerakTajukSurat = true) {
+    function kemaskiniMedanMaklumatPermohonan(gunaDefaultAwal = true, segerakTajukSurat = true) {
       if (segerakTajukSurat) {
         kemaskiniTajukSuratLitupAutomatik();
       }
@@ -1734,6 +1736,16 @@ Persetujuan pekerja yang terlibat</textarea>
 
       // Buka atau sembunyikan Kad 3, 4 & 5 berdasarkan sama ada jenis permohonan telah dipilih
       kawalPaparanKadLanjutan(jenisArr.length > 0);
+
+      // Auto-sembunyi Kad 2 (Bahagian A) selepas pilihan pertama dibuat
+      // (Jika Borang C dipilih sebagai pilihan pertama, tunggu sehingga sub-lampiran C(i)-C(x) dipilih)
+      if (!sudahAutoSembunyiBahagianA && jenisArr.length > 0) {
+        const hanyaBorangCBelumSub = jenisArr.length === 1 && jenisArr[0] === "borangC" && cArr.length === 0;
+        if (!hanyaBorangCBelumSub) {
+          sudahAutoSembunyiBahagianA = true;
+          togolPaparanKadBahagianA(false);
+        }
+      }
 
       const senaraiSoalan = binaSenaraiSoalanAktif(jenisArr, cArr);
 
