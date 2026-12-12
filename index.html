@@ -899,7 +899,7 @@ Portal rasmi : jtksm.mohr.gov.my
       </div>
 
       <!-- KAD 3: BAHAGIAN B - MAKLUMAT SYARIKAT -->
-      <div class="form-card">
+      <div class="form-card pmt-kad-lanjutan" id="kadBahagianB" style="display: none;">
         <div class="form-card-header">3. Bahagian B — Maklumat Syarikat</div>
         <div class="form-card-body">
           <div class="form-grid-2" style="margin-bottom: 0;">
@@ -1034,7 +1034,7 @@ Portal rasmi : jtksm.mohr.gov.my
       </div>
 
       <!-- KAD 4: BAHAGIAN C - HASIL SIASATAN -->
-      <div class="form-card">
+      <div class="form-card pmt-kad-lanjutan" id="kadBahagianC" style="display: none;">
         <div class="form-card-header">4. Bahagian C — Hasil Siasatan</div>
         <div class="form-card-body">
           <div class="form-row">
@@ -1087,7 +1087,7 @@ Portal rasmi : jtksm.mohr.gov.my
       </div>
 
       <!-- KAD 5: BAHAGIAN D & E + SURAT LITUP KE PENGARAH NEGERI -->
-      <div class="form-card" style="margin-bottom: 0;">
+      <div class="form-card pmt-kad-lanjutan" id="kadBahagianD" style="margin-bottom: 0; display: none;">
         <div class="form-card-header">5. Bahagian D (Ulasan & Syor), Pengesahan Ketua Pejabat & Surat Litup</div>
         <div class="form-card-body">
           <div class="form-row">
@@ -1712,25 +1712,12 @@ Persetujuan pekerja yang terlibat</textarea>
  }
 
  function kemaskiniMedanMaklumatPermohonan(gunaDefaultAwal = true, segerakTajukSurat = true) {
-   if (segerakTajukSurat) {
-     kemaskiniTajukSuratLitupAutomatik();
-   }
-   const container = document.getElementById("containerMedanMaklumatPermohonan");
-   const badgeInfo = document.getElementById("badgeJenisAktifInfo");
-   if (!container) return;
-
-   // Simpan jawapan sedia ada yang sedang ditaip pengguna sebelum render semula
-   container.querySelectorAll(".input-maklumat-permohonan").forEach((el) => {
-     if (el.dataset.key) {
-       rekodJawapanMaklumatPermohonan[el.dataset.key] = el.value;
-     }
-   });
-
-   const jenisArr = Array.from(document.querySelectorAll(".pmt-chk-jenis:checked")).map((c) => c.value);
-   const cArr = Array.from(document.querySelectorAll(".pmt-chk-c:checked")).map((c) => c.value);
-
-   // Buka atau sembunyikan Kad 3, 4 & 5 berdasarkan sama ada jenis permohonan telah dipilih
-   kawalPaparanKadLanjutan(jenisArr.length > 0);
+      if (segerakTajukSurat) {
+        kemaskiniTajukSuratLitupAutomatik();
+      }
+      const container = document.getElementById("containerMedanMaklumatPermohonan");
+      const badgeInfo = document.getElementById("badgeJenisAktifInfo");
+      if (!container) return;
 
       // Simpan jawapan sedia ada yang sedang ditaip pengguna sebelum render semula
       container.querySelectorAll(".input-maklumat-permohonan").forEach((el) => {
@@ -1741,6 +1728,9 @@ Persetujuan pekerja yang terlibat</textarea>
 
       const jenisArr = Array.from(document.querySelectorAll(".pmt-chk-jenis:checked")).map((c) => c.value);
       const cArr = Array.from(document.querySelectorAll(".pmt-chk-c:checked")).map((c) => c.value);
+
+      // Buka atau sembunyikan Kad 3, 4 & 5 berdasarkan sama ada jenis permohonan telah dipilih
+      kawalPaparanKadLanjutan(jenisArr.length > 0);
 
       const senaraiSoalan = binaSenaraiSoalanAktif(jenisArr, cArr);
 
@@ -1816,7 +1806,7 @@ Persetujuan pekerja yang terlibat</textarea>
       renderSenaraiTugasan();
       muatkanProfilSidebar();
       aktifkanAutoSyncRujukanPmt();
-      kemaskiniMedanMaklumatPermohonan(true);
+      setSemulaPilihanBahagianA();
     });
 
     // =========================================================================
