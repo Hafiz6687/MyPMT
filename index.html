@@ -2497,36 +2497,41 @@ Portal rasmi : jtksm.mohr.gov.my
                       <td style="width:24px; vertical-align:top;">f)</td>
                       <td>
                         Saiz keluasan lantai ruang tidur/bilik tidur di penginapan/penginapan berpusat.
-                        <table style="width:82%; border-collapse:collapse; margin-top:4px; margin-bottom:7px; font-size:10pt;">
+                        <table style="width:81%; border-collapse:collapse; table-layout:fixed; margin-top:4px; margin-bottom:7px; font-size:10pt;">
+                          <colgroup>
+                            <col style="width:76.54%;" />
+                            <col style="width:11.73%;" />
+                            <col style="width:11.73%;" />
+                          </colgroup>
                           <tr>
                             <td colspan="3" style="border:1px solid #000; background:#d9d9d9; font-weight:bold; padding:3px 5px;">DORMITORI</td>
                           </tr>
                           <tr>
                             <td style="border:1px solid #000; padding:3px 5px;">Bilangan Unit</td>
-                            <td style="border:1px solid #000; padding:3px 5px; width:36px; text-align:center;">${d.bilUnit || "&nbsp;"}</td>
-                            <td style="border:1px solid #000; padding:3px 5px; width:42px; text-align:center;">Unit</td>
+                            <td style="border:1px solid #000; padding:3px 2px; text-align:center;">${d.bilUnit || "&nbsp;"}</td>
+                            <td style="border:1px solid #000; padding:3px 2px; text-align:center;">Unit</td>
                           </tr>
                           <tr>
                             <td style="border:1px solid #000; padding:3px 5px;">Bilangan Tandas</td>
-                            <td style="border:1px solid #000; padding:3px 5px; text-align:center;">${d.bilTandas || "&nbsp;"}</td>
-                            <td style="border:1px solid #000; padding:3px 5px; text-align:center;">Unit</td>
+                            <td style="border:1px solid #000; padding:3px 2px; text-align:center;">${d.bilTandas || "&nbsp;"}</td>
+                            <td style="border:1px solid #000; padding:3px 2px; text-align:center;">Unit</td>
                           </tr>
                           <tr>
                             <td style="border:1px solid #000; padding:3px 5px;">Bilangan Bilik Mandi (Ruangan terbuka)</td>
-                            <td style="border:1px solid #000; padding:3px 5px; text-align:center;">${d.bilBilikMandi || "&nbsp;"}</td>
-                            <td style="border:1px solid #000; padding:3px 5px; text-align:center;">Unit</td>
+                            <td style="border:1px solid #000; padding:3px 2px; text-align:center;">${d.bilBilikMandi || "&nbsp;"}</td>
+                            <td style="border:1px solid #000; padding:3px 2px; text-align:center;">Unit</td>
                           </tr>
                           <tr>
                             <td style="border:1px solid #000; padding:3px 5px;">Bilangan Bilik Mandi + Tandas</td>
-                            <td style="border:1px solid #000; padding:3px 5px; text-align:center;">${d.bilMandiTandas && d.bilMandiTandas !== "0" ? d.bilMandiTandas : "&nbsp;"}</td>
-                            <td style="border:1px solid #000; padding:3px 5px; text-align:center;">Unit</td>
+                            <td style="border:1px solid #000; padding:3px 2px; text-align:center;">${d.bilMandiTandas && d.bilMandiTandas !== "0" ? d.bilMandiTandas : "&nbsp;"}</td>
+                            <td style="border:1px solid #000; padding:3px 2px; text-align:center;">Unit</td>
                           </tr>
                         </table>
 
-                        <!-- JADUAL KIRI & KANAN SEJAJAR 100% SETIAP GARISAN (ATTACHMENT 3) -->
-                        <table style="width:100%; border-collapse:collapse;">
+                        <!-- JADUAL KIRI & KANAN SEJAJAR 100% + GARISAN 62% SEBARIS DENGAN ASING (LELAKI) & KOTAK 1,2,2 -->
+                        <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
                           <tr>
-                            <td style="width:46%; vertical-align:top; padding-right:8px;">
+                            <td style="width:46%; vertical-align:top; padding-right:6px;">
                               <table style="width:100%; border-collapse:collapse; text-align:center; font-size:10pt; table-layout:fixed;">
                                 <tr>
                                   <th style="border:1px solid #000; background:#d9d9d9; padding:2px; width:34%; font-size:8pt; height:46px; line-height:1.15;">Ruang<br/>Tidur</th>
@@ -2543,13 +2548,13 @@ Portal rasmi : jtksm.mohr.gov.my
                             <td style="width:54%; vertical-align:top;">
                               <table style="width:100%; border-collapse:collapse; text-align:center; font-size:10pt; table-layout:fixed;">
                                 <tr>
-                                  <th rowspan="2" style="border:1px solid #000; background:#d9d9d9; padding:2px; width:28%; font-size:8pt; height:46px; line-height:1.15;">Bil.<br/>Penghuni<br/>sebenar</th>
+                                  <th rowspan="2" style="border:1px solid #000; background:#d9d9d9; padding:2px; width:29.63%; font-size:8pt; height:46px; line-height:1.15;">Bil.<br/>Penghuni<br/>sebenar</th>
                                   <th colspan="3" style="border:1px solid #000; background:#d9d9d9; padding:2px; font-size:8pt; height:20px; line-height:1.1;">Bil. Fasiliti Sebenar</th>
                                 </tr>
                                 <tr>
                                   <th style="border:1px solid #000; background:#d9d9d9; padding:2px; width:21%; font-size:8pt; height:26px; line-height:1.1;">Katil</th>
                                   <th style="border:1px solid #000; background:#d9d9d9; padding:2px; width:21%; font-size:8pt; height:26px; line-height:1.1;">Tilam</th>
-                                  <th style="border:1px solid #000; background:#d9d9d9; padding:2px; width:30%; font-size:8pt; height:26px; line-height:1.05;">Almari<br/>Berkunci</th>
+                                  <th style="border:1px solid #000; background:#d9d9d9; padding:2px; width:28.37%; font-size:8pt; height:26px; line-height:1.05;">Almari<br/>Berkunci</th>
                                 </tr>
                                 ${barisFasilitiMs2.join("")}
                                 <tr style="height:24px;">
