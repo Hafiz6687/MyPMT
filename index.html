@@ -319,11 +319,22 @@
       cursor: pointer;
     }
 
+    .btn-sm-clone {
+      background-color: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .btn-sm-del {
       background-color: #ef4444;
       color: #fff;
       border: none;
-      padding: 6px 10px;
+      padding: 6px 8px;
       border-radius: 6px;
       font-size: 12px;
       font-weight: 600;
@@ -1002,66 +1013,88 @@ Portal rasmi : jtksm.mohr.gov.my
             </div>
           </div>
 
-          <!-- FUNGSI PENETAPAN KELUASAN SAMA (PUKAL) VS UKURAN BERBEZA -->
+          <!-- FUNGSI PENETAPAN KELUASAN PUKAL / KELOMPOK (BLOK & TINGKAT) VS MANUAL -->
           <div style="background: #fdf2f8; border: 1px solid #fbcfe8; border-radius: 10px; padding: 14px; margin-bottom: 14px;">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-              <strong style="font-size: 13px; color: #831843;">Kaedah Penetapan Keluasan & Fasiliti Ruang Tidur:</strong>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <strong style="font-size: 13px; color: #831843;">Kaedah Penetapan Keluasan & Fasiliti Ruang Tidur (Sokong Banyak Blok & Tingkat):</strong>
               <div class="radio-inline" style="min-height: auto;">
-                <label><input type="radio" name="modInputBilik" value="satu_satu" checked onchange="togolModInputBilik()" style="accent-color:#be185d;" /> Ukuran Berbeza</label>
-                <label><input type="radio" name="modInputBilik" value="pukal_sama" onchange="togolModInputBilik()" style="accent-color:#be185d;" /> Set Ukuran Sama (Contoh: 10 Bilik Sama Saiz)</label>
+                <label><input type="radio" name="modInputBilik" value="satu_satu" checked onchange="togolModInputBilik()" style="accent-color:#be185d;" /> Input Manual / Tambah Pukal</label>
+                <label><input type="radio" name="modInputBilik" value="pukal_sama" onchange="togolModInputBilik()" style="accent-color:#be185d;" /> Penjana Kelompok (Blok / Tingkat / Sama & Berbeza Saiz)</label>
               </div>
             </div>
 
-            <!-- Panel Set Ukuran Sama (Pukal) -->
-            <div id="panelInputPukal" style="display: none; background: #ffffff; border: 1px dashed #db2777; border-radius: 8px; padding: 12px;">
-              <div style="font-size: 12px; color: #475569; margin-bottom: 8px;">
-                Masukkan bilangan ruang/bilik beserta ukuran Panjang & Lebar yang sama. Sistem akan menjana semua baris secara automatik (jika melebihi 10 ruang, <strong>Lampiran 1</strong> akan dijana secara automatik):
+            <!-- Panel Penjana Kelompok (Blok & Tingkat) -->
+            <div id="panelInputPukal" style="display: none; background: #ffffff; border: 1px dashed #db2777; border-radius: 8px; padding: 12px; margin-top: 10px;">
+              <div style="font-size: 12px; color: #475569; margin-bottom: 10px; line-height: 1.4;">
+                <strong>Panduan Kes Banyak Blok / Tingkat:</strong> Isi maklumat di bawah untuk setiap kumpulan unit/bilik (contoh: <em>Blok 1, Tgkat. 1</em> = 5 unit). Klik <strong>"+ Tambah Kelompok ke Senarai"</strong> untuk menggabungkan beberapa blok/tingkat. Jika saiz bilik dalam kelompok tersebut <strong>berbeza-beza</strong>, biarkan Panjang &amp; Lebar kosong supaya nama bilik terjana dahulu dan anda hanya isi ukuran sahaja.
               </div>
-              <div style="display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; align-items: end;">
+
+              <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 8px;">
                 <div>
-                  <label style="display:block; font-size:11px; font-weight:700;">Awalan Nama</label>
-                  <input type="text" id="pukalPrefix" class="form-control" style="padding:6px;" placeholder="Bilik" value="Bilik" />
+                  <label style="display:block; font-size:11px; font-weight:700; color:#831843;">Nama Blok (Jika ada)</label>
+                  <input type="text" id="pukalBlok" class="form-control" style="padding:6px;" placeholder="cth: Blok 1" />
                 </div>
                 <div>
-                  <label style="display:block; font-size:11px; font-weight:700;">Bil. Ruang</label>
-                  <input type="number" id="pukalBilRuang" class="form-control" style="padding:6px;" placeholder="10" value="10" min="1" max="200" />
+                  <label style="display:block; font-size:11px; font-weight:700; color:#831843;">Tingkat / Aras (Jika ada)</label>
+                  <input type="text" id="pukalTingkat" class="form-control" style="padding:6px;" placeholder="cth: Tgkat. 1" />
                 </div>
                 <div>
-                  <label style="display:block; font-size:11px; font-weight:700;">Panjang (m)</label>
-                  <input type="number" id="pukalPanjang" class="form-control" style="padding:6px;" placeholder="0.00" value="5.00" step="0.01" min="0" />
+                  <label style="display:block; font-size:11px; font-weight:700;">Awalan Unit/Bilik</label>
+                  <input type="text" id="pukalPrefix" class="form-control" style="padding:6px;" placeholder="Bilik / Unit" value="Unit" />
                 </div>
                 <div>
-                  <label style="display:block; font-size:11px; font-weight:700;">Lebar (m)</label>
-                  <input type="number" id="pukalLebar" class="form-control" style="padding:6px;" placeholder="0.00" value="4.00" step="0.01" min="0" />
+                  <label style="display:block; font-size:11px; font-weight:700;">Mula No.</label>
+                  <input type="number" id="pukalMulaNo" class="form-control" style="padding:6px;" value="1" min="1" />
                 </div>
                 <div>
-                  <label style="display:block; font-size:11px; font-weight:700;">Penghuni/Bilik</label>
-                  <input type="number" id="pukalPenghuni" class="form-control" style="padding:6px;" placeholder="0" value="2" min="0" />
-                </div>
-                <div>
-                  <label style="display:block; font-size:11px; font-weight:700;">Katil/Bilik</label>
-                  <input type="number" id="pukalKatil" class="form-control" style="padding:6px;" placeholder="0" value="3" min="0" />
-                </div>
-                <div>
-                  <label style="display:block; font-size:11px; font-weight:700;">Tilam/Bilik</label>
-                  <input type="number" id="pukalTilam" class="form-control" style="padding:6px;" placeholder="0" value="3" min="0" />
-                </div>
-                <div>
-                  <label style="display:block; font-size:11px; font-weight:700;">Almari/Bilik</label>
-                  <input type="number" id="pukalAlmari" class="form-control" style="padding:6px;" placeholder="0" value="3" min="0" />
+                  <label style="display:block; font-size:11px; font-weight:700;">Bil. Ruang / Unit <span class="req">*</span></label>
+                  <input type="number" id="pukalBilRuang" class="form-control" style="padding:6px;" placeholder="5" value="5" min="1" max="200" />
                 </div>
               </div>
-              <div style="margin-top: 10px; display: flex; justify-content: flex-end; gap: 8px;">
-                <button type="button" class="btn-primary" style="padding: 6px 14px; font-size: 12px;" onclick="janaBilikPukal()">Jana & Ganti Senarai Bilik</button>
+
+              <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end;">
+                <div>
+                  <label style="display:block; font-size:11px; font-weight:700;">Panjang (m) <span style="font-weight:400; color:#64748b;">(Kosong jika berbeza)</span></label>
+                  <input type="number" id="pukalPanjang" class="form-control" style="padding:6px;" placeholder="0.00" step="0.01" min="0" />
+                </div>
+                <div>
+                  <label style="display:block; font-size:11px; font-weight:700;">Lebar (m) <span style="font-weight:400; color:#64748b;">(Kosong jika berbeza)</span></label>
+                  <input type="number" id="pukalLebar" class="form-control" style="padding:6px;" placeholder="0.00" step="0.01" min="0" />
+                </div>
+                <div>
+                  <label style="display:block; font-size:11px; font-weight:700;">Penghuni/Unit</label>
+                  <input type="number" id="pukalPenghuni" class="form-control" style="padding:6px;" placeholder="0" value="0" min="0" />
+                </div>
+                <div>
+                  <label style="display:block; font-size:11px; font-weight:700;">Katil/Unit</label>
+                  <input type="number" id="pukalKatil" class="form-control" style="padding:6px;" placeholder="0" value="0" min="0" />
+                </div>
+                <div>
+                  <label style="display:block; font-size:11px; font-weight:700;">Tilam/Unit</label>
+                  <input type="number" id="pukalTilam" class="form-control" style="padding:6px;" placeholder="0" value="0" min="0" />
+                </div>
+                <div>
+                  <label style="display:block; font-size:11px; font-weight:700;">Almari/Unit</label>
+                  <input type="number" id="pukalAlmari" class="form-control" style="padding:6px;" placeholder="0" value="0" min="0" />
+                </div>
+              </div>
+
+              <div style="margin-top: 10px; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn-cancel" style="padding: 6px 12px; font-size: 12px;" onclick="janaBilikPukal(false)">Ganti Semua Senarai</button>
+                <button type="button" class="btn-primary" style="padding: 6px 14px; font-size: 12px;" onclick="janaBilikPukal(true)">+ Tambah Kelompok ke Senarai</button>
               </div>
             </div>
           </div>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
             <span style="font-size: 12.5px; color: #475569;">
               * Formula: <strong id="labelFormulaAktif">Luas Bilik ÷ 3.6 m² | 1 Tandas : 6 Pekerja (Bukan Dormitori)</strong> | Bilik > 10 akan menjana <strong>Lampiran 1</strong>.
             </span>
-            <button type="button" class="btn-primary" style="padding: 5px 12px; font-size: 12px;" onclick="tambahBarisBilik()">+ Tambah Ruang Tidur</button>
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <input type="number" id="bilTambahBaris" class="form-control" style="width: 64px; padding: 4px 6px; text-align: center; font-weight: 700; font-size: 12.5px;" value="1" min="1" max="100" title="Bilangan baris untuk ditambah serentak" />
+              <button type="button" class="btn-primary" style="padding: 5px 12px; font-size: 12px;" onclick="tambahBarisBilik()">+ Tambah Ruang Tidur</button>
+              <button type="button" class="btn-sm-del" style="padding: 5px 10px; font-size: 12px;" onclick="kosongkanSemuaBilik()" title="Kosongkan semua baris jadual">🗑️ Kosongkan Semua</button>
+            </div>
           </div>
 
           <div style="overflow-x: auto;">
@@ -1073,15 +1106,15 @@ Portal rasmi : jtksm.mohr.gov.my
                     <div>Ruang Tidur</div>
                     <div style="font-size: 10.5px; font-weight: 400; color: #64748b; margin-top: 2px;">(cth: Bilik 1 Tgkat. 1)</div>
                   </th>
-                  <th style="width: 92px; text-align: center;">Panjang (m)</th>
-                  <th style="width: 92px; text-align: center;">Lebar (m)</th>
-                  <th style="width: 108px; text-align: center;">Saiz Keluasan (m²)</th>
-                  <th style="width: 118px; text-align: center;">Bil. Pekerja Boleh Ditempatkan</th>
-                  <th style="width: 98px; text-align: center;">Bil. Penghuni Sebenar</th>
-                  <th style="width: 74px; text-align: center;">Katil</th>
-                  <th style="width: 74px; text-align: center;">Tilam</th>
-                  <th style="width: 88px; text-align: center;">Almari Berkunci</th>
-                  <th style="width: 50px; text-align: center;">Hapus</th>
+                  <th style="width: 90px; text-align: center;">Panjang (m)</th>
+                  <th style="width: 90px; text-align: center;">Lebar (m)</th>
+                  <th style="width: 105px; text-align: center;">Saiz Keluasan (m²)</th>
+                  <th style="width: 112px; text-align: center;">Bil. Pekerja Boleh Ditempatkan</th>
+                  <th style="width: 94px; text-align: center;">Bil. Penghuni Sebenar</th>
+                  <th style="width: 70px; text-align: center;">Katil</th>
+                  <th style="width: 70px; text-align: center;">Tilam</th>
+                  <th style="width: 84px; text-align: center;">Almari Berkunci</th>
+                  <th style="width: 76px; text-align: center;">Tindakan</th>
                 </tr>
               </thead>
               <tbody id="tbodyBilikTidur"></tbody>
@@ -1528,28 +1561,42 @@ Portal rasmi : jtksm.mohr.gov.my
     }
 
     // =========================================================================
-    // KAWALAN RUANG TIDUR / BILIK TIDUR (PANJANG & LEBAR AUTO-CALCULATE)
+    // KAWALAN RUANG TIDUR / BILIK TIDUR (BLOK, TINGKAT, PUKAL & DUPLIKAT)
     // =========================================================================
     function togolModInputBilik() {
       const mod = document.querySelector('input[name="modInputBilik"]:checked')?.value;
       document.getElementById("panelInputPukal").style.display = mod === "pukal_sama" ? "block" : "none";
     }
 
-    function janaBilikPukal() {
-      const prefix = document.getElementById("pukalPrefix").value.trim() || "Bilik";
+    function janaBilikPukal(modTambah = true) {
+      const blok = document.getElementById("pukalBlok")?.value.trim() || "";
+      const tingkat = document.getElementById("pukalTingkat")?.value.trim() || "";
+      const prefix = document.getElementById("pukalPrefix").value.trim() || "Unit";
+      const mulaNo = Math.max(1, parseInt(document.getElementById("pukalMulaNo")?.value, 10) || 1);
       const bil = Math.max(1, parseInt(document.getElementById("pukalBilRuang").value, 10) || 1);
-      const panjang = parseFloat(document.getElementById("pukalPanjang").value) || 0;
-      const lebar = parseFloat(document.getElementById("pukalLebar").value) || 0;
-      const saiz = parseFloat((panjang * lebar).toFixed(2));
+
+      const panjangStr = document.getElementById("pukalPanjang").value;
+      const lebarStr = document.getElementById("pukalLebar").value;
+      const panjang = parseFloat(panjangStr) || 0;
+      const lebar = parseFloat(lebarStr) || 0;
+      const saiz = panjang > 0 && lebar > 0 ? parseFloat((panjang * lebar).toFixed(2)) : 0;
+
       const penghuni = parseInt(document.getElementById("pukalPenghuni").value, 10) || 0;
       const katil = parseInt(document.getElementById("pukalKatil").value, 10) || 0;
       const tilam = parseInt(document.getElementById("pukalTilam").value, 10) || 0;
       const almari = parseInt(document.getElementById("pukalAlmari").value, 10) || 0;
 
-      senaraiBilikTidur = [];
-      for (let i = 1; i <= bil; i++) {
+      if (!modTambah) {
+        senaraiBilikTidur = [];
+      }
+
+      const lokasiGabung = [blok, tingkat].filter(Boolean).join(" ");
+
+      for (let i = 0; i < bil; i++) {
+        const noSemasa = mulaNo + i;
+        const namaPenuh = lokasiGabung ? `${prefix} ${noSemasa} ${lokasiGabung}` : `${prefix} ${noSemasa}`;
         senaraiBilikTidur.push({
-          nama: `${prefix} ${i}`,
+          nama: namaPenuh,
           panjang: panjang > 0 ? panjang : "",
           lebar: lebar > 0 ? lebar : "",
           saiz,
@@ -1564,18 +1611,39 @@ Portal rasmi : jtksm.mohr.gov.my
     }
 
     function tambahBarisBilik() {
-      senaraiBilikTidur.push({
-        nama: "",
-        panjang: "",
-        lebar: "",
-        saiz: 0,
-        penghuni: 0,
-        katil: 0,
-        tilam: 0,
-        almari: 0
-      });
+      const bilTambah = Math.max(1, Math.min(100, parseInt(document.getElementById("bilTambahBaris")?.value, 10) || 1));
+      for (let i = 0; i < bilTambah; i++) {
+        senaraiBilikTidur.push({
+          nama: "",
+          panjang: "",
+          lebar: "",
+          saiz: 0,
+          penghuni: 0,
+          katil: 0,
+          tilam: 0,
+          almari: 0
+        });
+      }
       renderJadualBilikTidur();
       kemaskiniKiraanKapasitiDanJustifikasi(true);
+    }
+
+    function duplikatBarisBilik(idx) {
+      const asal = senaraiBilikTidur[idx];
+      if (!asal) return;
+      const salinan = JSON.parse(JSON.stringify(asal));
+      senaraiBilikTidur.splice(idx + 1, 0, salinan);
+      renderJadualBilikTidur();
+      kemaskiniKiraanKapasitiDanJustifikasi(true);
+    }
+
+    function kosongkanSemuaBilik() {
+      if (senaraiBilikTidur.length === 0) return;
+      if (confirm("Adakah anda pasti ingin mengosongkan semua senarai ruang tidur?")) {
+        senaraiBilikTidur = [];
+        renderJadualBilikTidur();
+        kemaskiniKiraanKapasitiDanJustifikasi(true);
+      }
     }
 
     function kiraLayakPerBilik(saiz) {
@@ -1588,7 +1656,7 @@ Portal rasmi : jtksm.mohr.gov.my
     function renderJadualBilikTidur() {
       const tbody = document.getElementById("tbodyBilikTidur");
       if (senaraiBilikTidur.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" class="empty-row">Tiada ruang tidur direkodkan. Klik "+ Tambah Ruang Tidur" atau guna mod Set Ukuran Sama.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" class="empty-row">Tiada ruang tidur direkodkan. Masukkan bilangan baris & klik "+ Tambah Ruang Tidur" atau guna Penjana Kelompok.</td></tr>';
         kemaskiniJumlahJadualBilik();
         return;
       }
@@ -1608,7 +1676,10 @@ Portal rasmi : jtksm.mohr.gov.my
               <td><input type="number" min="0" class="form-control" style="padding:5px 6px; text-align:center;" placeholder="0" value="${b.katil}" oninput="senaraiBilikTidur[${i}].katil=parseInt(this.value,10)||0; kemaskiniKiraanKapasitiDanJustifikasi(true);" /></td>
               <td><input type="number" min="0" class="form-control" style="padding:5px 6px; text-align:center;" placeholder="0" value="${b.tilam}" oninput="senaraiBilikTidur[${i}].tilam=parseInt(this.value,10)||0; kemaskiniKiraanKapasitiDanJustifikasi(true);" /></td>
               <td><input type="number" min="0" class="form-control" style="padding:5px 6px; text-align:center;" placeholder="0" value="${b.almari}" oninput="senaraiBilikTidur[${i}].almari=parseInt(this.value,10)||0; kemaskiniKiraanKapasitiDanJustifikasi(true);" /></td>
-              <td style="text-align:center;"><button type="button" class="btn-sm-del" onclick="senaraiBilikTidur.splice(${i},1); renderJadualBilikTidur(); kemaskiniKiraanKapasitiDanJustifikasi(true);">🗑️</button></td>
+              <td style="text-align:center; white-space:nowrap;">
+                <button type="button" class="btn-sm-clone" onclick="duplikatBarisBilik(${i})" title="Salin / Duplikat baris ini" style="margin-right:2px;">📋</button>
+                <button type="button" class="btn-sm-del" onclick="senaraiBilikTidur.splice(${i},1); renderJadualBilikTidur(); kemaskiniKiraanKapasitiDanJustifikasi(true);" title="Padam baris ini">🗑️</button>
+              </td>
             </tr>
           `;
         })
