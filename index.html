@@ -2186,14 +2186,38 @@ Portal rasmi : jtksm.mohr.gov.my
                       <td style="border-bottom:1px solid #000; padding:5px 4px 4px 4px; font-size:8.5pt;">: ${d.emelSyarikat}</td>
                     </tr>
                     <tr>
-                      <td style="vertical-align:top; padding:5px 0 4px 0;">h)</td>
-                      <td style="vertical-align:top; padding:5px 0 4px 0;">No. SSM</td>
-                      <td style="border-bottom:1px solid #000; vertical-align:top; padding:5px 4px 4px 4px;">: ${d.noSsm}</td>
-                      <td style="padding:5px 0 4px 8px; vertical-align:top;">i)</td>
-                      <td style="vertical-align:top; padding:5px 0 4px 0;">Syer</td>
-                      <td style="font-size:9pt; padding:3px 0;">
-                        <div style="border-bottom:1px solid #000; padding:2px;">: Tempatan : ${d.syerTempatan}</div>
-                        <div style="border-bottom:1px solid #000; padding:4px 2px 2px 2px;">: Asing : ${d.syerAsing}</div>
+                      <td colspan="6" style="padding:3px 0; vertical-align:top;">
+                        <table style="width:100%; border-collapse:collapse; table-layout:fixed; font-size:10pt;">
+                          <colgroup>
+                            <col style="width:50%;" />
+                            <col style="width:50%;" />
+                          </colgroup>
+                          <tr>
+                            <!-- GABUNGAN CARD 1 & 2: h) No. SSM -->
+                            <td style="vertical-align:top; padding-right:10px;">
+                              <table style="width:100%; border-collapse:collapse; font-size:10pt;">
+                                <tr>
+                                  <td style="width:24px; padding:2px 0; vertical-align:top;">h)</td>
+                                  <td style="width:65px; padding:2px 0; vertical-align:top;">No. SSM</td>
+                                  <td style="border-bottom:1px solid #000; padding:2px 4px; vertical-align:top;">: ${d.noSsm}</td>
+                                </tr>
+                              </table>
+                            </td>
+                            <!-- GABUNGAN CARD 3 & 4: i) Syer -->
+                            <td style="vertical-align:top; padding-left:4px;">
+                              <table style="width:100%; border-collapse:collapse; font-size:10pt;">
+                                <tr>
+                                  <td style="width:22px; padding:2px 0; vertical-align:top;">i)</td>
+                                  <td style="width:42px; padding:2px 0; vertical-align:top;">Syer</td>
+                                  <td style="font-size:9pt; padding:0; vertical-align:top;">
+                                    <div style="border-bottom:1px solid #000; padding:2px;">: Tempatan : ${d.syerTempatan}</div>
+                                    <div style="border-bottom:1px solid #000; padding:4px 2px 2px 2px;">: Asing : ${d.syerAsing}</div>
+                                  </td>
+                                </tr>
+                              </table>
+                            </td>
+                          </tr>
+                        </table>
                       </td>
                     </tr>
                     <tr>
