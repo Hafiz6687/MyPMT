@@ -1804,7 +1804,7 @@ Portal rasmi : jtksm.mohr.gov.my
       return `<span style="display:inline-block; width:19px; height:16px; border:1px solid #000000; text-align:center; line-height:15px; font-weight:bold; font-size:10pt; vertical-align:middle; background:#ffffff;">${isChecked ? "√" : "&nbsp;"}</span>`;
     }
 
-    // Kotak Digit Tarikh Seragam (Tiada Garisan Terputus)
+    // Kotak Digit Tarikh Seragam (Menyentuh Penuh Atas & Bawah Kotak Keliling)
     function kotakDigitTarikhHTML(iso) {
       let d = "  ", m = "  ", y = "    ";
       if (iso && iso.includes("-")) {
@@ -1813,18 +1813,18 @@ Portal rasmi : jtksm.mohr.gov.my
         m = parts[1].padEnd(2, " ");
         d = parts[2].padEnd(2, " ");
       }
-      const tdBase = "width:12.5%; height:18px; text-align:center; font-size:10pt; padding:0; border-top:1px solid #000;";
+      const tdBase = "width:12.5%; height:22px; text-align:center; font-size:10pt; padding:1px 0; border-top:1px solid #000; vertical-align:middle;";
       return `
-        <table style="width:100%; border-collapse:collapse; table-layout:fixed; text-align:center; font-size:10pt; margin:0;">
+        <table style="width:100%; height:100%; border-collapse:collapse; table-layout:fixed; text-align:center; font-size:10pt; margin:0;">
           <colgroup>
             <col style="width:12.5%;" /><col style="width:12.5%;" />
             <col style="width:12.5%;" /><col style="width:12.5%;" />
             <col style="width:12.5%;" /><col style="width:12.5%;" /><col style="width:12.5%;" /><col style="width:12.5%;" />
           </colgroup>
           <tr>
-            <td colspan="2" style="padding:1px; font-size:8pt; border-right:1px solid #000;">Hari</td>
-            <td colspan="2" style="padding:1px; font-size:8pt; border-right:1px solid #000;">Bulan</td>
-            <td colspan="4" style="padding:1px; font-size:8pt;">Tahun</td>
+            <td colspan="2" style="padding:2px 1px; font-size:8pt; border-right:1px solid #000; vertical-align:middle;">Hari</td>
+            <td colspan="2" style="padding:2px 1px; font-size:8pt; border-right:1px solid #000; vertical-align:middle;">Bulan</td>
+            <td colspan="4" style="padding:2px 1px; font-size:8pt; vertical-align:middle;">Tahun</td>
           </tr>
           <tr>
             <td style="${tdBase} border-right:1px solid #000;">${d[0]}</td>
@@ -2108,13 +2108,13 @@ Portal rasmi : jtksm.mohr.gov.my
               </tr>
               <tr>
                 <td style="border:1px solid #000; padding:4px 5px; font-size:10pt;">Tarikh Terima Permohonan</td>
-                <td style="border:1px solid #000; padding:0;">${kotakDigitTarikhHTML(d.tarikhTerimaIso)}</td>
+                <td style="border:1px solid #000; padding:0; height:1px;">${kotakDigitTarikhHTML(d.tarikhTerimaIso)}</td>
                 <td style="border:1px solid #000; padding:4px 5px; font-size:10pt;">No. Permohonan <em>(PAC)</em></td>
-                <td style="border:1px solid #000; padding:4px 5px; word-break:break-word; font-size:10pt;">${d.noPermohonan}</td>
+                <td style="border:1px solid #000; padding:4px 5px; word-break:break-word; font-size:9pt;">${d.noPermohonan}</td>
               </tr>
               <tr>
                 <td style="border:1px solid #000; padding:4px 5px; font-size:10pt;">Tarikh Dokumen Lengkap</td>
-                <td style="border:1px solid #000; padding:0;">${kotakDigitTarikhHTML(d.tarikhLengkapIso)}</td>
+                <td style="border:1px solid #000; padding:0; height:1px;">${kotakDigitTarikhHTML(d.tarikhLengkapIso)}</td>
                 <td style="border:1px solid #000; padding:4px 5px; font-size:10pt;">Tarikh Pemeriksaan</td>
                 <td style="border:1px solid #000; padding:4px 5px; font-size:10pt;">${formatTarikhSlash(d.tarikhPemeriksaanIso)}</td>
               </tr>
@@ -2716,14 +2716,14 @@ Portal rasmi : jtksm.mohr.gov.my
                   </div>
                 </td>
 
-                <!-- KOLUM KANAN BAHAGIAN ATAS -->
-                <td style="width:26%; vertical-align:top;">
+                <!-- KOLUM KANAN BAHAGIAN ATAS (GARISAN MENEGAK PENUH 100% TANPA TERPUTUS) -->
+                <td style="width:26%; vertical-align:top; border-left:1px solid #000; padding:0;">
                   <table style="width:100%; border-collapse:collapse; font-size:10pt;">
                     <tr>
-                      <td style="border:1px solid #000; text-align:center; padding:4px; line-height:1.25;">Catatan Pegawai<br/>Pemeriksa</td>
+                      <td style="border-top:1px solid #000; border-right:1px solid #000; border-bottom:1px solid #000; text-align:center; padding:4px; line-height:1.25;">Catatan Pegawai<br/>Pemeriksa</td>
                     </tr>
                     <tr>
-                      <td style="border-left:1px solid #000; height:675px; vertical-align:top; padding:5px; font-size:10pt; line-height:1.25;">
+                      <td style="vertical-align:top; padding:5px; font-size:10pt; line-height:1.25;">
                         <div style="text-align:center;">${(d.catatanKananMs3 || "").replace(/\n/g, "<br/>")}</div>
                       </td>
                     </tr>
