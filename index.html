@@ -1804,6 +1804,7 @@ Portal rasmi : jtksm.mohr.gov.my
       return `<span style="display:inline-block; width:19px; height:16px; border:1px solid #000000; text-align:center; line-height:15px; font-weight:bold; font-size:10pt; vertical-align:middle; background:#ffffff;">${isChecked ? "√" : "&nbsp;"}</span>`;
     }
 
+    // Kotak Digit Tarikh Tanpa Sempadan Luar Bertindih (Single Border Clean)
     function kotakDigitTarikhHTML(iso) {
       let d = "  ", m = "  ", y = "    ";
       if (iso && iso.includes("-")) {
@@ -1812,18 +1813,23 @@ Portal rasmi : jtksm.mohr.gov.my
         m = parts[1].padEnd(2, " ");
         d = parts[2].padEnd(2, " ");
       }
-      const tdS = "border:1px solid #000; width:17px; height:17px; text-align:center; font-size:10pt; padding:0;";
+      const tdBase = "width:17px; height:18px; text-align:center; font-size:10pt; padding:0; border-top:1px solid #000;";
       return `
-        <table style="width:100%; border-collapse:collapse; text-align:center; font-size:10pt;">
+        <table style="width:100%; border-collapse:collapse; text-align:center; font-size:10pt; margin:0;">
           <tr>
-            <td colspan="2" style="border:1px solid #000; padding:1px; font-size:8pt;">Hari</td>
-            <td colspan="2" style="border:1px solid #000; padding:1px; font-size:8pt;">Bulan</td>
-            <td colspan="4" style="border:1px solid #000; padding:1px; font-size:8pt;">Tahun</td>
+            <td colspan="2" style="padding:1px; font-size:8pt; border-right:1px solid #000;">Hari</td>
+            <td colspan="2" style="padding:1px; font-size:8pt; border-right:1px solid #000;">Bulan</td>
+            <td colspan="4" style="padding:1px; font-size:8pt;">Tahun</td>
           </tr>
           <tr>
-            <td style="${tdS}">${d[0]}</td><td style="${tdS}">${d[1]}</td>
-            <td style="${tdS}">${m[0]}</td><td style="${tdS}">${m[1]}</td>
-            <td style="${tdS}">${y[0]}</td><td style="${tdS}">${y[1]}</td><td style="${tdS}">${y[2]}</td><td style="${tdS}">${y[3]}</td>
+            <td style="${tdBase} border-right:1px solid #000;">${d[0]}</td>
+            <td style="${tdBase} border-right:1px solid #000;">${d[1]}</td>
+            <td style="${tdBase} border-right:1px solid #000;">${m[0]}</td>
+            <td style="${tdBase} border-right:1px solid #000;">${m[1]}</td>
+            <td style="${tdBase} border-right:1px solid #000;">${y[0]}</td>
+            <td style="${tdBase} border-right:1px solid #000;">${y[1]}</td>
+            <td style="${tdBase} border-right:1px solid #000;">${y[2]}</td>
+            <td style="${tdBase}">${y[3]}</td>
           </tr>
         </table>
       `;
@@ -2074,7 +2080,7 @@ Portal rasmi : jtksm.mohr.gov.my
       }
 
       const ms1HTML = `
-        <div class="helaian-a4-berasingan" style="font-size: 10pt; line-height: 1.22;">
+        <div class="helaian-a4-berasingan" style="font-size: 10pt; line-height: 1.2;">
           <div>
             ${headerAc1a}
             <div style="text-align:center; margin-bottom:6px;">
@@ -2084,16 +2090,22 @@ Portal rasmi : jtksm.mohr.gov.my
               <div style="font-size:8pt; font-weight:bold;">AKTA STANDARD MINIMUM PERUMAHAN, PENGINAPAN DAN KEMUDAHAN PEKERJA 1990 [ AKTA 446]</div>
             </div>
 
-            <!-- JADUAL UNTUK KEGUNAAN PEJABAT -->
-            <table style="width:100%; border-collapse:collapse; margin-bottom:8px; font-size:10pt;">
+            <!-- JADUAL UNTUK KEGUNAAN PEJABAT (Lajur Kanan 26% Selari Dengan Kotak Catatan Pegawai Pemeriksa) -->
+            <table style="width:100%; border-collapse:collapse; margin-bottom:22px; font-size:10pt; table-layout:fixed;">
+              <colgroup>
+                <col style="width:23%;" />
+                <col style="width:26%;" />
+                <col style="width:25%;" />
+                <col style="width:26%;" />
+              </colgroup>
               <tr>
-                <td colspan="4" style="border:1.2px solid #000; background:#d9d9d9; font-weight:bold; text-align:center; padding:3px; font-size:10pt;">UNTUK KEGUNAAN PEJABAT</td>
+                <td colspan="4" style="border:1px solid #000; background:#d9d9d9; font-weight:bold; text-align:center; padding:3px; font-size:10pt;">UNTUK KEGUNAAN PEJABAT</td>
               </tr>
               <tr>
-                <td style="border:1px solid #000; padding:3px 5px; width:23%;">Tarikh Terima Permohonan</td>
-                <td style="border:1px solid #000; padding:0; width:25%;">${kotakDigitTarikhHTML(d.tarikhTerimaIso)}</td>
-                <td style="border:1px solid #000; padding:3px 5px; width:24%;">No. Permohonan <em>(PAC)</em></td>
-                <td style="border:1px solid #000; padding:3px 5px; width:28%;">${d.noPermohonan}</td>
+                <td style="border:1px solid #000; padding:3px 5px;">Tarikh Terima Permohonan</td>
+                <td style="border:1px solid #000; padding:0;">${kotakDigitTarikhHTML(d.tarikhTerimaIso)}</td>
+                <td style="border:1px solid #000; padding:3px 5px;">No. Permohonan <em>(PAC)</em></td>
+                <td style="border:1px solid #000; padding:3px 5px; word-break:break-word;">${d.noPermohonan}</td>
               </tr>
               <tr>
                 <td style="border:1px solid #000; padding:3px 5px;">Tarikh Dokumen Lengkap</td>
@@ -2104,17 +2116,21 @@ Portal rasmi : jtksm.mohr.gov.my
               <tr>
                 <td style="border:1px solid #000; padding:3px 5px;">Kategori Pemohon</td>
                 <td style="border:1px solid #000; padding:3px 5px; font-size:8.5pt;">
-                  ${katPenyedia ? "Penyedia Penginapan Berpusat /" : "Majikan /"}
+                  ${katPenyedia ? "Penyedia Penginapan Berpusat" : "Majikan"}
                 </td>
                 <td style="border:1px solid #000; padding:3px 5px;">Nama Pegawai Pemeriksa</td>
                 <td style="border:1px solid #000; padding:3px 5px;">${namaPegawai}</td>
               </tr>
             </table>
 
-            <!-- KANDUNGAN UTAMA MS 1 -->
-            <table style="width:100%; border-collapse:collapse; font-size:10pt;">
+            <!-- KANDUNGAN UTAMA MS 1 (74% Kiri | 26% Kanan Selari Dengan Lajur Atas) -->
+            <table style="width:100%; border-collapse:collapse; font-size:10pt; table-layout:fixed;">
+              <colgroup>
+                <col style="width:74%;" />
+                <col style="width:26%;" />
+              </colgroup>
               <tr>
-                <td style="width:74%; vertical-align:top; padding-right:10px;">
+                <td style="vertical-align:top; padding-right:10px;">
                   <div style="border:1px solid #000; background:#d9d9d9; font-weight:bold; padding:4px 6px; margin-bottom:6px; font-size:10pt;">
                     BAHAGIAN A: MAKLUMAT MAJIKAN/PENYEDIA PENGINAPAN
                   </div>
@@ -2185,7 +2201,8 @@ Portal rasmi : jtksm.mohr.gov.my
                     </tr>
                   </table>
 
-                  <table style="width:100%; border-collapse:collapse; font-size:10pt; margin-bottom:8px;">
+                  <!-- JADUAL k) WAKIL YANG DITEMUDUGA (24px Jarak ke Bahagian B) -->
+                  <table style="width:100%; border-collapse:collapse; font-size:10pt; margin-bottom:24px;">
                     <tr>
                       <th style="border:1px solid #000; padding:3px; width:36px; text-align:left; font-size:10pt;">Bil</th>
                       <th style="border:1px solid #000; padding:3px; text-align:left; font-size:10pt;">Nama</th>
@@ -2236,8 +2253,8 @@ Portal rasmi : jtksm.mohr.gov.my
                     </tr>
                   </table>
                 </td>
-                <!-- KOLUM KANAN MS 1 -->
-                <td style="width:26%; vertical-align:top;">
+                <!-- KOLUM KANAN MS 1 (26% Selari Dengan Lajur Atas) -->
+                <td style="vertical-align:top;">
                   <table style="width:100%; border-collapse:collapse; font-size:10pt;">
                     <tr>
                       <td style="border:1px solid #000; text-align:center; padding:3px 4px; line-height:1.2;">Catatan Pegawai<br/>Pemeriksa</td>
