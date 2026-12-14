@@ -737,7 +737,7 @@ Portal rasmi : jtksm.mohr.gov.my
             style="margin-left: auto; font-size: 11.5px; font-weight: 700; color: #059669; background: #d1fae5; padding: 3px 10px; border-radius: 999px;"
           >▲ Sembunyi</span>
         </div>
-     <div class="form-card-body" id="bodyBahagianA">
+        <div class="form-card-body" id="bodyBahagianA">
           <div style="font-size: 13px; color: #475569; margin-bottom: 12px;">
             Sila tandakan (✓) jenis permohonan yang berkaitan (bahagian <strong>3. Maklumat Permohonan</strong> di bawah akan berubah secara automatik mengikut pilihan anda):
           </div>
@@ -921,15 +921,38 @@ Portal rasmi : jtksm.mohr.gov.my
               </div>
               <div class="form-row" style="grid-template-columns: 165px 1fr;">
                 <label>Poskod & Bandar</label>
-                <div style="display: grid; grid-template-columns: 110px 1fr; gap: 8px;">
-                  <input type="text" id="pmtPoskod" class="form-control" placeholder="86609" maxlength="5" />
-                  <input type="text" id="pmtBandar" class="form-control" placeholder="PALOH, KLUANG" />
+                <div>
+                  <div style="display: grid; grid-template-columns: 110px 1fr; gap: 8px;">
+                    <input
+                      type="text"
+                      id="pmtPoskod"
+                      class="form-control"
+                      placeholder="86609"
+                      maxlength="5"
+                      inputmode="numeric"
+                      oninput="autoKesanPoskodPmt(this.value)"
+                    />
+                    <input
+                      type="text"
+                      id="pmtBandar"
+                      class="form-control"
+                      placeholder="PALOH, KLUANG"
+                      oninput="this.dataset.manualEdited = 'true'"
+                    />
+                  </div>
+                  <div id="pmtStatusPoskod" style="font-size: 11px; color: #059669; margin-top: 4px; display: none;"></div>
                 </div>
               </div>
               <div class="form-row" style="grid-template-columns: 165px 1fr; margin-bottom: 0;">
                 <label>Negeri</label>
                 <div>
-                  <input type="text" id="pmtNegeri" class="form-control" value="JOHOR" />
+                  <input
+                    type="text"
+                    id="pmtNegeri"
+                    class="form-control"
+                    value="JOHOR"
+                    oninput="this.dataset.manualEdited = 'true'"
+                  />
                 </div>
               </div>
             </div>
@@ -1239,6 +1262,194 @@ Persetujuan pekerja yang terlibat</textarea>
     let namaFailWordSemasa = "Laporan_Siasatan_PMT.doc";
     let indexEditTugasan = -1;
     let indexPaparanTugasan = -1;
+
+    // =========================================================================
+    // PANGKALAN DATA POSKOD MALAYSIA -> AUTO DETECT DAERAH/BANDAR & NEGERI
+    // =========================================================================
+    const POSKOD_KHUSUS_MY = {
+      // Daerah Kluang & Sekitarnya (Johor)
+      "86000": { bandar: "KLUANG", negeri: "JOHOR" },
+      "86007": { bandar: "KLUANG", negeri: "JOHOR" },
+      "86009": { bandar: "KLUANG", negeri: "JOHOR" },
+      "86100": { bandar: "AYER HITAM, KLUANG", negeri: "JOHOR" },
+      "86200": { bandar: "SIMPANG RENGGAM, KLUANG", negeri: "JOHOR" },
+      "86300": { bandar: "RENGGAM, KLUANG", negeri: "JOHOR" },
+      "86400": { bandar: "PARIT RAJA", negeri: "JOHOR" },
+      "86500": { bandar: "BEKOK", negeri: "JOHOR" },
+      "86600": { bandar: "PALOH, KLUANG", negeri: "JOHOR" },
+      "86609": { bandar: "PALOH, KLUANG", negeri: "JOHOR" },
+      "86700": { bandar: "KAHANG, KLUANG", negeri: "JOHOR" },
+      "86800": { bandar: "MERSING", negeri: "JOHOR" },
+      "86810": { bandar: "ENDAU", negeri: "JOHOR" },
+      "86900": { bandar: "ENDAU", negeri: "JOHOR" },
+
+      // Johor Bahru / Kulai / Pontian / Kota Tinggi / Batu Pahat / Muar / Segamat / Tangkak
+      "79000": { bandar: "ISKANDAR PUTERI", negeri: "JOHOR" },
+      "79100": { bandar: "ISKANDAR PUTERI", negeri: "JOHOR" },
+      "79200": { bandar: "ISKANDAR PUTERI", negeri: "JOHOR" },
+      "80000": { bandar: "JOHOR BAHRU", negeri: "JOHOR" },
+      "80100": { bandar: "JOHOR BAHRU", negeri: "JOHOR" },
+      "80200": { bandar: "JOHOR BAHRU", negeri: "JOHOR" },
+      "80300": { bandar: "JOHOR BAHRU", negeri: "JOHOR" },
+      "80350": { bandar: "JOHOR BAHRU", negeri: "JOHOR" },
+      "80400": { bandar: "JOHOR BAHRU", negeri: "JOHOR" },
+      "81000": { bandar: "KULAI", negeri: "JOHOR" },
+      "81100": { bandar: "JOHOR BAHRU", negeri: "JOHOR" },
+      "81200": { bandar: "JOHOR BAHRU", negeri: "JOHOR" },
+      "81300": { bandar: "SKUDAI, JOHOR BAHRU", negeri: "JOHOR" },
+      "81400": { bandar: "SENAI, KULAI", negeri: "JOHOR" },
+      "81500": { bandar: "PEKAN NANAS, PONTIAN", negeri: "JOHOR" },
+      "81550": { bandar: "GELANG PATAH", negeri: "JOHOR" },
+      "81600": { bandar: "PENGERANG, KOTA TINGGI", negeri: "JOHOR" },
+      "81700": { bandar: "PASIR GUDANG", negeri: "JOHOR" },
+      "81750": { bandar: "MASAI", negeri: "JOHOR" },
+      "81800": { bandar: "ULU TIRAM", negeri: "JOHOR" },
+      "81900": { bandar: "KOTA TINGGI", negeri: "JOHOR" },
+      "82000": { bandar: "PONTIAN", negeri: "JOHOR" },
+      "82200": { bandar: "BENUT, PONTIAN", negeri: "JOHOR" },
+      "83000": { bandar: "BATU PAHAT", negeri: "JOHOR" },
+      "83100": { bandar: "RENGIT, BATU PAHAT", negeri: "JOHOR" },
+      "83200": { bandar: "SENGGARANG, BATU PAHAT", negeri: "JOHOR" },
+      "83300": { bandar: "SRI GADING, BATU PAHAT", negeri: "JOHOR" },
+      "83500": { bandar: "PARIT SULONG, BATU PAHAT", negeri: "JOHOR" },
+      "83700": { bandar: "YONG PENG, BATU PAHAT", negeri: "JOHOR" },
+      "84000": { bandar: "MUAR", negeri: "JOHOR" },
+      "84200": { bandar: "BAKRI, MUAR", negeri: "JOHOR" },
+      "84300": { bandar: "BUKIT PASIR, MUAR", negeri: "JOHOR" },
+      "84400": { bandar: "SUNGAI MATI, TANGKAK", negeri: "JOHOR" },
+      "84600": { bandar: "PAGOH, MUAR", negeri: "JOHOR" },
+      "84800": { bandar: "BUKIT GAMBIR, TANGKAK", negeri: "JOHOR" },
+      "84900": { bandar: "TANGKAK", negeri: "JOHOR" },
+      "85000": { bandar: "SEGAMAT", negeri: "JOHOR" },
+      "85100": { bandar: "BATU ANAM, SEGAMAT", negeri: "JOHOR" },
+      "85200": { bandar: "JEMENTAH, SEGAMAT", negeri: "JOHOR" },
+      "85300": { bandar: "LABIS, SEGAMAT", negeri: "JOHOR" },
+      "85400": { bandar: "CHAAH, SEGAMAT", negeri: "JOHOR" }
+    };
+
+    function kesanLokasiDariPoskod(poskodRaw) {
+      const kod = String(poskodRaw || "").replace(/\D/g, "");
+      if (kod.length !== 5) return null;
+
+      if (POSKOD_KHUSUS_MY[kod]) {
+        return POSKOD_KHUSUS_MY[kod];
+      }
+
+      const num = parseInt(kod, 10);
+      if (num >= 1000 && num <= 2800) return { bandar: "KANGAR", negeri: "PERLIS" };
+      if (num >= 5000 && num <= 9810) {
+        if (num >= 7000 && num <= 7090) return { bandar: "LANGKAWI", negeri: "KEDAH" };
+        if (num >= 8000 && num <= 8090) return { bandar: "SUNGAI PETANI", negeri: "KEDAH" };
+        if (num >= 9000 && num <= 9090) return { bandar: "KULIM", negeri: "KEDAH" };
+        return { bandar: "ALOR SETAR", negeri: "KEDAH" };
+      }
+      if (num >= 10000 && num <= 14400) {
+        if (num >= 12000 && num <= 13800) return { bandar: "BUTTERWORTH", negeri: "PULAU PINANG" };
+        if (num >= 14000 && num <= 14400) return { bandar: "BUKIT MERTAJAM", negeri: "PULAU PINANG" };
+        return { bandar: "GEORGETOWN", negeri: "PULAU PINANG" };
+      }
+      if (num >= 15000 && num <= 18500) return { bandar: "KOTA BHARU", negeri: "KELANTAN" };
+      if (num >= 20000 && num <= 24300) {
+        if (num >= 24000 && num <= 24300) return { bandar: "KEMAMAN", negeri: "TERENGGANU" };
+        return { bandar: "KUALA TERENGGANU", negeri: "TERENGGANU" };
+      }
+      if (num >= 25000 && num <= 28800) {
+        if (num >= 28000 && num <= 28050) return { bandar: "TEMERLOH", negeri: "PAHANG" };
+        if (num >= 28700 && num <= 28750) return { bandar: "BENTONG", negeri: "PAHANG" };
+        return { bandar: "KUANTAN", negeri: "PAHANG" };
+      }
+      if (num >= 30000 && num <= 36810) {
+        if (num >= 32000 && num <= 32400) return { bandar: "SITIAWAN", negeri: "PERAK" };
+        if (num >= 34000 && num <= 34030) return { bandar: "TAIPING", negeri: "PERAK" };
+        if (num >= 36000 && num <= 36030) return { bandar: "TELUK INTAN", negeri: "PERAK" };
+        return { bandar: "IPOH", negeri: "PERAK" };
+      }
+      if (num >= 40000 && num <= 48300) {
+        if (num >= 41000 && num <= 42920) return { bandar: "KLANG", negeri: "SELANGOR" };
+        if (num >= 43000 && num <= 43950) return { bandar: "KAJANG", negeri: "SELANGOR" };
+        if (num >= 46000 && num <= 47830) return { bandar: "PETALING JAYA", negeri: "SELANGOR" };
+        if (num >= 48000 && num <= 48300) return { bandar: "RAWANG", negeri: "SELANGOR" };
+        return { bandar: "SHAH ALAM", negeri: "SELANGOR" };
+      }
+      if (num >= 50000 && num <= 60000) return { bandar: "KUALA LUMPUR", negeri: "WILAYAH PERSEKUTUAN KUALA LUMPUR" };
+      if (num >= 62000 && num <= 62988) return { bandar: "PUTRAJAYA", negeri: "WILAYAH PERSEKUTUAN PUTRAJAYA" };
+      if (num >= 63000 && num <= 68100) {
+        if (num >= 63000 && num <= 63300) return { bandar: "CYBERJAYA", negeri: "SELANGOR" };
+        return { bandar: "AMPANG", negeri: "SELANGOR" };
+      }
+      if (num >= 70000 && num <= 73509) {
+        if (num >= 71000 && num <= 71050) return { bandar: "PORT DICKSON", negeri: "NEGERI SEMBILAN" };
+        if (num >= 71800 && num <= 71809) return { bandar: "NILAI", negeri: "NEGERI SEMBILAN" };
+        return { bandar: "SEREMBAN", negeri: "NEGERI SEMBILAN" };
+      }
+      if (num >= 75000 && num <= 78309) {
+        if (num >= 77000 && num <= 77400) return { bandar: "JASIN", negeri: "MELAKA" };
+        if (num >= 78000 && num <= 78309) return { bandar: "ALOR GAJAH", negeri: "MELAKA" };
+        return { bandar: "MELAKA", negeri: "MELAKA" };
+      }
+      if (num >= 79000 && num <= 86900) {
+        if (num >= 81000 && num <= 81090) return { bandar: "KULAI", negeri: "JOHOR" };
+        if (num >= 81700 && num <= 81709) return { bandar: "PASIR GUDANG", negeri: "JOHOR" };
+        if (num >= 81900 && num <= 81930) return { bandar: "KOTA TINGGI", negeri: "JOHOR" };
+        if (num >= 82000 && num <= 82300) return { bandar: "PONTIAN", negeri: "JOHOR" };
+        if (num >= 83000 && num <= 83730) return { bandar: "BATU PAHAT", negeri: "JOHOR" };
+        if (num >= 84000 && num <= 84710) return { bandar: "MUAR", negeri: "JOHOR" };
+        if (num >= 84800 && num <= 84909) return { bandar: "TANGKAK", negeri: "JOHOR" };
+        if (num >= 85000 && num <= 85409) return { bandar: "SEGAMAT", negeri: "JOHOR" };
+        if (num >= 86000 && num <= 86709) return { bandar: "KLUANG", negeri: "JOHOR" };
+        if (num >= 86800 && num <= 86909) return { bandar: "MERSING", negeri: "JOHOR" };
+        return { bandar: "JOHOR BAHRU", negeri: "JOHOR" };
+      }
+      if (num >= 87000 && num <= 87033) return { bandar: "LABUAN", negeri: "WILAYAH PERSEKUTUAN LABUAN" };
+      if (num >= 88000 && num <= 91309) {
+        if (num >= 90000 && num <= 90732) return { bandar: "SANDAKAN", negeri: "SABAH" };
+        if (num >= 91000 && num <= 91042) return { bandar: "TAWAU", negeri: "SABAH" };
+        return { bandar: "KOTA KINABALU", negeri: "SABAH" };
+      }
+      if (num >= 93000 && num <= 98859) {
+        if (num >= 96000 && num <= 96009) return { bandar: "SIBU", negeri: "SARAWAK" };
+        if (num >= 97000 && num <= 97013) return { bandar: "BINTULU", negeri: "SARAWAK" };
+        if (num >= 98000 && num <= 98009) return { bandar: "MIRI", negeri: "SARAWAK" };
+        return { bandar: "KUCHING", negeri: "SARAWAK" };
+      }
+      return null;
+    }
+
+    function autoKesanPoskodPmt(nilaiInput) {
+      const inpPoskod = document.getElementById("pmtPoskod");
+      const inpBandar = document.getElementById("pmtBandar");
+      const inpNegeri = document.getElementById("pmtNegeri");
+      const elStatus = document.getElementById("pmtStatusPoskod");
+      if (!inpPoskod || !inpBandar || !inpNegeri) return;
+
+      const bersih = String(nilaiInput || "").replace(/\D/g, "").slice(0, 5);
+      if (inpPoskod.value !== bersih) {
+        inpPoskod.value = bersih;
+      }
+
+      if (bersih.length < 5) {
+        if (elStatus) elStatus.style.display = "none";
+        return;
+      }
+
+      const hasil = kesanLokasiDariPoskod(bersih);
+      if (hasil) {
+        inpBandar.value = hasil.bandar;
+        inpNegeri.value = hasil.negeri;
+        delete inpBandar.dataset.manualEdited;
+        delete inpNegeri.dataset.manualEdited;
+
+        if (elStatus) {
+          elStatus.textContent = `✓ Dikesan automatik: ${hasil.bandar}, ${hasil.negeri}`;
+          elStatus.style.color = "#059669";
+          elStatus.style.display = "block";
+        }
+      } else if (elStatus) {
+        elStatus.textContent = "⚠️ Poskod tidak ditemui dalam senarai — sila isi Daerah/Bandar secara manual.";
+        elStatus.style.color = "#d97706";
+        elStatus.style.display = "block";
+      }
+    }
 
     // =========================================================================
     // PANGKALAN DATA PANDUAN SIASATAN (LAMPIRAN 5) MENGIKUT JENIS PERMOHONAN
@@ -1684,22 +1895,22 @@ Persetujuan pekerja yang terlibat</textarea>
     }
 
     function togolPaparanKadBahagianA(paksaBuka = null) {
-   const bodyA = document.getElementById("bodyBahagianA");
-   const btnTogol = document.getElementById("btnTogolBahagianA");
-   if (!bodyA || !btnTogol) return;
+      const bodyA = document.getElementById("bodyBahagianA");
+      const btnTogol = document.getElementById("btnTogolBahagianA");
+      if (!bodyA || !btnTogol) return;
 
-   const akanBuka = paksaBuka !== null ? paksaBuka : bodyA.style.display === "none";
-   bodyA.style.display = akanBuka ? "block" : "none";
-   btnTogol.textContent = akanBuka ? "▲ Sembunyi" : "▼ Buka";
- }
+      const akanBuka = paksaBuka !== null ? paksaBuka : bodyA.style.display === "none";
+      bodyA.style.display = akanBuka ? "block" : "none";
+      btnTogol.textContent = akanBuka ? "▲ Sembunyi" : "▼ Buka";
+    }
 
- function kawalPaparanKadLanjutan(adaPilihan) {
-   document.querySelectorAll(".pmt-kad-lanjutan").forEach((kad) => {
-     kad.style.display = adaPilihan ? "block" : "none";
-   });
- }
+    function kawalPaparanKadLanjutan(adaPilihan) {
+      document.querySelectorAll(".pmt-kad-lanjutan").forEach((kad) => {
+        kad.style.display = adaPilihan ? "block" : "none";
+      });
+    }
 
- function setSemulaPilihanBahagianA() {
+    function setSemulaPilihanBahagianA() {
       document.querySelectorAll(".pmt-chk-jenis").forEach((chk) => {
         chk.checked = false;
       });
@@ -1886,10 +2097,10 @@ Persetujuan pekerja yang terlibat</textarea>
         document.getElementById("view-senarai-tugasan").style.display = "none";
 
         if (action === "permohonan-kebenaran-kp") {
-     batalModKemaskini();
-     document.getElementById("form-permohonan-kebenaran").style.display = "block";
-     setSemulaPilihanBahagianA();
-   } else if (action === "senarai-tugasan") {
+          batalModKemaskini();
+          document.getElementById("form-permohonan-kebenaran").style.display = "block";
+          setSemulaPilihanBahagianA();
+        } else if (action === "senarai-tugasan") {
           document.getElementById("view-senarai-tugasan").style.display = "block";
           renderSenaraiTugasan();
         }
@@ -2095,6 +2306,8 @@ Persetujuan pekerja yang terlibat</textarea>
       document.getElementById("pmtPoskod").value = d.poskod || "";
       document.getElementById("pmtBandar").value = d.bandar || "";
       document.getElementById("pmtNegeri").value = d.negeri || "JOHOR";
+      const elStatusPoskod = document.getElementById("pmtStatusPoskod");
+      if (elStatusPoskod) elStatusPoskod.style.display = "none";
       document.getElementById("pmtNoSsm").value = d.noSsm || "";
       document.getElementById("pmtTelPejabat").value = d.telPejabat || "";
       document.getElementById("pmtTelBimbit").value = d.telBimbit || "";
