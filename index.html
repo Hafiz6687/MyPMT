@@ -620,6 +620,27 @@
       @page pmtLampiran6 :first {
         margin-top: 0;
       }
+      @page suratLitupNoPage {
+        size: A4 portrait;
+        margin: 0.6cm 0 0.6cm 0;
+        @bottom-center {
+          content: none !important;
+        }
+      }
+      .surat-litup-satu-muka {
+        page: suratLitupNoPage;
+        page-break-before: always;
+        break-before: page;
+        page-break-after: auto;
+        break-after: auto;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        box-shadow: none !important;
+        margin: 0 !important;
+        width: 210mm !important;
+        min-height: auto !important;
+        padding: 0.6cm 1.4cm !important;
+      }
       body {
         background: #ffffff;
         margin: 0;
@@ -3196,22 +3217,22 @@ Persetujuan pekerja yang terlibat</textarea>
           .join("");
 
         page5SuratHTML = `
-          <div class="helaian-a4-berasingan" style="padding: 1.25cm 1.5cm; font-size: 12pt; line-height: 1.35;">
-            <table style="width:100%; border-collapse:collapse; border-bottom:1.5px solid #000; padding-bottom:6px; margin-bottom:16px;">
+          <div class="helaian-a4-berasingan surat-litup-satu-muka" style="padding: 0.9cm 1.4cm; font-size: 12pt; line-height: 1.24;">
+            <table style="width:100%; border-collapse:collapse; border-bottom:1.5px solid #000; padding-bottom:4px; margin-bottom:10px;">
               <tr>
-                <td style="width:125px; vertical-align:top; padding-bottom:6px;">
-                  <img src="jata-negara1.jpg" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';" style="width:115px; height:auto;" />
+                <td style="width:110px; vertical-align:top; padding-bottom:4px;">
+                  <img src="jata-negara1.jpg" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/Hafiz6687/MyAduan_New/main/jata-negara1.jpg';" style="width:100px; height:auto;" />
                 </td>
-                <td style="vertical-align:top; padding-bottom:6px; line-height:1.25;">
+                <td style="vertical-align:top; padding-bottom:4px; line-height:1.18;">
                   <div style="font-size:12pt; font-weight:bold;">${namaPtkRaw}</div>
                   <div style="font-size:10pt; font-weight:bold; font-style:italic;">${namaPtkEng}</div>
                   <div style="font-size:10pt; font-weight:bold;">${namaKsmBm}</div>
                   <div style="font-size:10pt; font-weight:bold; font-style:italic;">${namaKsmEng}</div>
-                  <div style="font-size:10pt; font-weight:bold; margin-top:2px;">${jalanPtkRaw}</div>
+                  <div style="font-size:10pt; font-weight:bold; margin-top:1px;">${jalanPtkRaw}</div>
                   <div style="font-size:10pt; font-weight:bold;">${poskodBandarPtkRaw}</div>
                   <div style="font-size:10pt; font-weight:bold;">${negeriPtkRaw}</div>
                 </td>
-                <td style="width:210px; vertical-align:bottom; padding-bottom:6px; font-size:8pt; line-height:1.35;">
+                <td style="width:205px; vertical-align:bottom; padding-bottom:4px; font-size:8pt; line-height:1.25;">
                   <table style="width:100%; border-collapse:collapse; font-size:8pt;">
                     <tr><td style="text-align:right; padding-right:4px;">Telefon</td><td>: 07-772 1646/2646</td></tr>
                     <tr><td style="text-align:right; padding-right:4px;">Telekerja</td><td>: 07-7737111</td></tr>
@@ -3222,49 +3243,49 @@ Persetujuan pekerja yang terlibat</textarea>
               </tr>
             </table>
 
-            <div style="padding: 0 1cm; font-size: 12pt;">
-              <table style="margin-left:auto; border-collapse:collapse; margin-bottom:16px; font-size:12pt;">
-                <tr><td style="padding:2px 6px 2px 0;">Ruj Kami:</td><td style="padding:2px 0;">${rujSurat}</td></tr>
-                <tr><td style="padding:2px 6px 2px 0;">Tarikh:</td><td style="padding:2px 0;">${tarikhLaporanPenuh}</td></tr>
+            <div style="padding: 0 0.7cm; font-size: 12pt;">
+              <table style="margin-left:auto; border-collapse:collapse; margin-bottom:10px; font-size:12pt;">
+                <tr><td style="padding:1px 6px 1px 0;">Ruj Kami:</td><td style="padding:1px 0;">${rujSurat}</td></tr>
+                <tr><td style="padding:1px 6px 1px 0;">Tarikh:</td><td style="padding:1px 0;">${tarikhLaporanPenuh}</td></tr>
               </table>
 
-              <div style="margin-bottom:14px; line-height:1.35; font-size:12pt;">${alamatPengarahHTML}</div>
-              <div style="margin-bottom:14px; font-size:12pt;">Tuan,</div>
+              <div style="margin-bottom:9px; line-height:1.22; font-size:12pt;">${alamatPengarahHTML}</div>
+              <div style="margin-bottom:9px; font-size:12pt;">Tuan,</div>
 
-              <div style="font-weight:bold; text-align:justify; margin-bottom:14px; line-height:1.35; font-size:12pt;">${tajukSurat}</div>
+              <div style="font-weight:bold; text-align:justify; margin-bottom:9px; line-height:1.24; font-size:12pt;">${tajukSurat}</div>
 
-              <div style="margin-bottom:14px; text-align:justify; font-size:12pt;">Dengan segala hormatnya saya merujuk kepada perkara di atas.</div>
+              <div style="margin-bottom:9px; text-align:justify; font-size:12pt;">Dengan segala hormatnya saya merujuk kepada perkara di atas.</div>
 
-              <div style="margin-bottom:12px; text-align:justify; font-size:12pt;">
-                <span style="display:inline-block; width:34px;">2.</span>Bersama-sama ini disertakan laporan, borang permohonan dan dokumen ke atas siasatan permohonan untuk perhatian dan tindakan tuan:
+              <div style="margin-bottom:8px; text-align:justify; font-size:12pt; line-height:1.24;">
+                <span style="display:inline-block; width:30px;">2.</span>Bersama-sama ini disertakan laporan, borang permohonan dan dokumen ke atas siasatan permohonan untuk perhatian dan tindakan tuan:
               </div>
 
-              <table style="margin-left:34px; width:calc(100% - 34px); border-collapse:collapse; margin-bottom:20px; font-size:12pt;">
+              <table style="margin-left:30px; width:calc(100% - 30px); border-collapse:collapse; margin-bottom:12px; font-size:12pt; line-height:1.2;">
                 <tr>
-                  <td style="width:155px; vertical-align:top; padding:3px 0;">Nama Syarikat</td>
-                  <td style="width:16px; vertical-align:top; padding:3px 0;">:</td>
-                  <td style="vertical-align:top; padding:3px 0; font-weight:bold;">${namaSyarikat}</td>
+                  <td style="width:150px; vertical-align:top; padding:2px 0;">Nama Syarikat</td>
+                  <td style="width:14px; vertical-align:top; padding:2px 0;">:</td>
+                  <td style="vertical-align:top; padding:2px 0; font-weight:bold;">${namaSyarikat}</td>
                 </tr>
                 <tr>
-                  <td style="vertical-align:top; padding:3px 0;">Dokumen yang disertakan</td>
-                  <td style="vertical-align:top; padding:3px 0;">:</td>
-                  <td style="vertical-align:top; padding:3px 0;">
-                    <table style="width:100%; border-collapse:collapse; font-size:12pt;">${dokRowsHTML}</table>
+                  <td style="vertical-align:top; padding:2px 0;">Dokumen yang disertakan</td>
+                  <td style="vertical-align:top; padding:2px 0;">:</td>
+                  <td style="vertical-align:top; padding:2px 0;">
+                    <table style="width:100%; border-collapse:collapse; font-size:12pt; line-height:1.18;">${dokRowsHTML}</table>
                   </td>
                 </tr>
               </table>
 
-              <div style="margin-bottom:16px; font-size:12pt;">Sekian, terima kasih.</div>
+              <div style="margin-bottom:9px; font-size:12pt;">Sekian, terima kasih.</div>
 
-              <div style="font-weight:bold; margin-bottom:16px; line-height:1.35; font-size:12pt;">
+              <div style="font-weight:bold; margin-bottom:9px; line-height:1.22; font-size:12pt;">
                 “MALAYSIA MADANI”<br />
                 “BERKHIDMAT UNTUK NEGARA”<br />
                 <em>“Pekerja MADANI Kesuma Bangsa”</em>
               </div>
 
-              <div style="margin-bottom:44px; font-size:12pt;">Saya yang menjalankan amanah,</div>
+              <div style="margin-bottom:28px; font-size:12pt;">Saya yang menjalankan amanah,</div>
 
-              <div style="line-height:1.35; font-size:12pt;">
+              <div style="line-height:1.22; font-size:12pt;">
                 <strong>(${namaKetuaPejabat})</strong><br />
                 Ketua Pejabat<br />
                 ${pejabatTk}
@@ -3354,6 +3375,16 @@ Persetujuan pekerja yang terlibat</textarea>
     function paparTugasanPmt(index) {
       const item = senaraiTugasanPmt[index];
       if (!item) return;
+
+      // Jika rekod mempunyai dataMentah, pulihkan dan jana semula supaya guna susun atur terkini tanpa nombor statik lama
+      if (item.dataMentah) {
+        pulihkanDataKeBorangPmt(item.dataMentah);
+        indexEditTugasan = index;
+        janaPreviewPermohonanKebenaran();
+        document.getElementById("previewModalTajuk").textContent = `📄 Preview Tugasan (${item.noFailPmt})`;
+        return;
+      }
+
       indexPaparanTugasan = index;
       namaFailWordSemasa = `Laporan_Siasatan_${item.noFailPmt.replace(/\//g, "_")}.doc`;
       document.getElementById("previewModalTajuk").textContent = `📄 Preview Tugasan (${item.noFailPmt})`;
@@ -3441,12 +3472,19 @@ Persetujuan pekerja yang terlibat</textarea>
           <style>
             @page Section1 {
               size: 210mm 297mm;
-              margin: 1.2cm 1.5cm 1.5cm 1.5cm;
+              margin: 1.1cm 1.5cm 1.4cm 1.5cm;
               mso-header-margin: 0.8cm;
               mso-footer-margin: 0.8cm;
               mso-footer: f1;
             }
+            @page SectionSurat {
+              size: 210mm 297mm;
+              margin: 0.8cm 1.4cm 0.8cm 1.4cm;
+              mso-header-margin: 0.5cm;
+              mso-footer-margin: 0.5cm;
+            }
             div.Section1 { page: Section1; }
+            div.SectionSurat { page: SectionSurat; }
             p.MsoFooter, li.MsoFooter, div.MsoFooter {
               margin: 0cm;
               text-align: center;
@@ -3456,9 +3494,17 @@ Persetujuan pekerja yang terlibat</textarea>
           </style>
         </head>
         <body style="font-family: Arial, sans-serif; font-size: 10.5pt;">
-          <div class="Section1">
-            ${elKandungan.innerHTML}
-          </div>
+          ${(() => {
+            const tempDiv = document.createElement("div");
+            tempDiv.innerHTML = elKandungan.innerHTML;
+            const suratEl = tempDiv.querySelector(".surat-litup-satu-muka");
+            let suratHtml = "";
+            if (suratEl) {
+              suratHtml = `<br clear="all" style="mso-special-character:line-break;page-break-before:always" /><div class="SectionSurat">${suratEl.outerHTML}</div>`;
+              suratEl.remove();
+            }
+            return `<div class="Section1">${tempDiv.innerHTML}</div>${suratHtml}`;
+          })()}
           <div style="mso-element:footer" id="f1">
             <p class="MsoFooter">
               <span style="mso-field-code:' PAGE '"></span>
