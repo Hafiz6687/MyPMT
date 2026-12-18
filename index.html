@@ -372,6 +372,56 @@
       font-style: italic;
     }
 
+    /* Mod Responsif / Zoom Tinggi untuk Jadual Senarai Tugasan */
+    @media (max-width: 1180px) {
+      #view-senarai-tugasan .aduan-table,
+      #view-senarai-tugasan .aduan-table thead,
+      #view-senarai-tugasan .aduan-table tbody,
+      #view-senarai-tugasan .aduan-table th,
+      #view-senarai-tugasan .aduan-table td,
+      #view-senarai-tugasan .aduan-table tr {
+        display: block;
+        width: 100% !important;
+      }
+
+      #view-senarai-tugasan .aduan-table thead {
+        display: none;
+      }
+
+      #view-senarai-tugasan .aduan-table tr {
+        border: 1px solid #cbd5e1;
+        border-left: 4px solid #059669;
+        border-radius: 10px;
+        margin-bottom: 14px;
+        padding: 10px 12px;
+        background: #ffffff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+
+      #view-senarai-tugasan .aduan-table td {
+        border: none;
+        border-bottom: 1px dashed #e2e8f0;
+        padding: 6px 4px;
+        text-align: left !important;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      #view-senarai-tugasan .aduan-table td:last-child {
+        border-bottom: none;
+        padding-top: 10px;
+        justify-content: flex-start;
+      }
+
+      #view-senarai-tugasan .aduan-table td:nth-child(1)::before { content: "No. Fail PMT:"; font-weight: 700; color: #475569; font-size: 12px; }
+      #view-senarai-tugasan .aduan-table td:nth-child(2)::before { content: "Syarikat:"; font-weight: 700; color: #475569; font-size: 12px; }
+      #view-senarai-tugasan .aduan-table td:nth-child(3)::before { content: "Syor:"; font-weight: 700; color: #475569; font-size: 12px; }
+      #view-senarai-tugasan .aduan-table td:nth-child(4)::before { content: "Tarikh Siasatan:"; font-weight: 700; color: #475569; font-size: 12px; }
+    }
+
     .badge-jenis {
       display: inline-block;
       padding: 2px 9px;
