@@ -1721,57 +1721,168 @@ Persetujuan pekerja yang terlibat</textarea>
     let sudahAutoSembunyiBahagianA = false;
 
     // =========================================================================
-    // PEMETAAN AUTOMATIK TAJUK SURAT LITUP & KOD BORANG MENGIKUT BAHAGIAN A
+    // PEMETAAN AUTOMATIK TAJUK & SENARAI DOKUMEN SURAT LITUP (SENARAI SEMAK PEKELILING)
     // =========================================================================
     const PEMETAAN_TAJUK_SURAT_LITUP = {
       borangA: {
         kodBorang: "Borang A",
-        frasa: "PERLANJUTAN TEMPOH BAYARAN UPAH DI BAWAH SEKSYEN 19 AKTA KERJA 1955"
+        frasa: "PERLANJUTAN TEMPOH BAYARAN UPAH DI BAWAH SEKSYEN 19 AKTA KERJA 1955",
+        dokumen: [
+          "Borang A",
+          "Senarai nama pekerja terlibat",
+          "Salinan kontrak perkhidmatan dan penyata gaji pekerja terlibat"
+        ]
       },
       borangB: {
         kodBorang: "Borang B",
-        frasa: "PENDAHULUAN UPAH DI BAWAH SEKSYEN 22 AKTA KERJA 1955"
+        frasa: "PENDAHULUAN UPAH DI BAWAH SEKSYEN 22 AKTA KERJA 1955",
+        dokumen: [
+          "Borang B",
+          "Senarai nama pekerja terlibat",
+          "Salinan kontrak perkhidmatan dan penyata gaji pekerja terlibat",
+          "Surat permohonan daripada pekerja"
+        ]
       },
       borangC: {
         kodBorang: "Borang C",
-        frasa: "POTONGAN UPAH DI BAWAH SEKSYEN 24 AKTA KERJA 1955"
+        frasa: "POTONGAN UPAH DI BAWAH SEKSYEN 24 AKTA KERJA 1955",
+        dokumen: [
+          "Borang C",
+          "Senarai nama pekerja terlibat",
+          "Salinan kontrak perkhidmatan dan penyata gaji pekerja terlibat",
+          "Surat permintaan daripada pekerja untuk potongan upah yang dipohon"
+        ]
       },
       borangM: {
         kodBorang: "Borang M",
-        frasa: "BAYARAN UPAH SECARA WANG TUNAI/CEK TUNAI DI BAWAH SEKSYEN 25A(2A) AKTA KERJA 1955"
+        frasa: "BAYARAN UPAH SECARA WANG TUNAI/CEK TUNAI DI BAWAH SEKSYEN 25A(2A) AKTA KERJA 1955",
+        dokumen: [
+          "Borang M",
+          "Senarai nama pekerja terlibat",
+          "Salinan kontrak perkhidmatan dan penyata gaji pekerja terlibat",
+          "Persetujuan pekerja yang terlibat"
+        ]
       },
       borangG: {
         kodBorang: "Borang G",
-        frasa: "PENGUMPULAN HARI REHAT DI BAWAH SEKSYEN 59 AKTA KERJA 1955"
+        frasa: "PENGUMPULAN HARI REHAT DI BAWAH SEKSYEN 59 AKTA KERJA 1955",
+        dokumen: [
+          "Borang G",
+          "Senarai nama pekerja terlibat",
+          "Salinan kontrak perkhidmatan pekerja terlibat",
+          "Jadual giliran kerja dan hari rehat pekerja"
+        ]
       },
       borangF: {
         kodBorang: "Borang F",
-        frasa: "KELONGGARAN WAKTU KERJA DI BAWAH SEKSYEN 60A(1)(a)(b)(c)(d) AKTA KERJA 1955"
+        frasa: "KELONGGARAN WAKTU KERJA DI BAWAH SEKSYEN 60A(1)(a)(b)(c)(d) AKTA KERJA 1955",
+        dokumen: [
+          "Borang F",
+          "Senarai nama pekerja terlibat",
+          "Salinan kontrak perkhidmatan dan jadual waktu kerja pekerja terlibat",
+          "Persetujuan bertulis pekerja yang terlibat"
+        ]
       },
       borangE: {
         kodBorang: "Borang E",
-        frasa: "HAD KERJA LEBIH MASA DI BAWAH SEKSYEN 60A(4)(a) AKTA KERJA 1955"
+        frasa: "HAD KERJA LEBIH MASA DI BAWAH SEKSYEN 60A(4)(a) AKTA KERJA 1955",
+        dokumen: [
+          "Borang E",
+          "Senarai nama pekerja terlibat",
+          "Salinan kontrak perkhidmatan dan penyata gaji pekerja terlibat",
+          "Rekod kerja lebih masa dan persetujuan bertulis pekerja terlibat"
+        ]
       },
       borangN: {
         kodBorang: "Borang N",
-        frasa: "KELONGGARAN WAKTU KERJA SYIF DI BAWAH SEKSYEN 60C(1) AKTA KERJA 1955"
+        frasa: "KELONGGARAN WAKTU KERJA SYIF DI BAWAH SEKSYEN 60C(1) AKTA KERJA 1955",
+        dokumen: [
+          "Borang N",
+          "Senarai nama pekerja terlibat",
+          "Salinan kontrak perkhidmatan dan jadual waktu kerja syif"
+        ]
       },
       borangH: {
         kodBorang: "Borang H",
-        frasa: "SKIM BAYARAN INSENTIF YANG TELAH DILULUSKAN DI BAWAH SEKSYEN 60I(3) AKTA KERJA 1955"
+        frasa: "SKIM BAYARAN INSENTIF YANG TELAH DILULUSKAN DI BAWAH SEKSYEN 60I(3) AKTA KERJA 1955",
+        dokumen: [
+          "Borang H",
+          "Kertas kerja / garis panduan Skim Bayaran Insentif",
+          "Senarai nama pekerja terlibat",
+          "Salinan kontrak perkhidmatan dan penyata gaji pekerja terlibat"
+        ]
       },
       borangL: {
         kodBorang: "Borang L",
-        frasa: "SIMPAN DAFTAR PEKERJA DALAM CARA LAIN DI BAWAH SEKSYEN 61(3) AKTA KERJA 1955"
+        frasa: "SIMPAN DAFTAR PEKERJA DALAM CARA LAIN DI BAWAH SEKSYEN 61(3) AKTA KERJA 1955",
+        dokumen: [
+          "Borang L",
+          "Contoh format / cetakan sistem daftar pekerja yang dicadangkan"
+        ]
       },
       borangI: {
         kodBorang: "Borang I",
-        frasa: "SIMPAN DAFTAR DI IBU PEJABAT / TEMPAT LAIN DI BAWAH PERATURAN 6, PERATURAN-PERATURAN KERJA 1957"
+        frasa: "SIMPAN DAFTAR DI IBU PEJABAT / TEMPAT LAIN DI BAWAH PERATURAN 6, PERATURAN-PERATURAN KERJA 1957",
+        dokumen: [
+          "Borang I",
+          "Senarai alamat cawangan / tempat pekerjaan yang terlibat"
+        ]
       },
       borangAKOM: {
         kodBorang: "Borang AKOM",
-        frasa: "LESEN HIBURAN AWAM KANAK-KANAK DAN ORANG MUDA DI BAWAH SEKSYEN 7(1) AKTA KANAK-KANAK DAN ORANG MUDA (PEKERJAAN) 1966"
+        frasa: "LESEN HIBURAN AWAM KANAK-KANAK DAN ORANG MUDA DI BAWAH SEKSYEN 7(1) AKTA KANAK-KANAK DAN ORANG MUDA (PEKERJAAN) 1966",
+        dokumen: [
+          "Borang AKOM",
+          "Senarai nama kanak-kanak / orang muda terlibat",
+          "Salinan sijil kelahiran / kad pengenalan",
+          "Surat kebenaran bertulis ibu bapa atau penjaga",
+          "Laporan pemeriksaan kesihatan dan kontrak persembahan"
+        ]
       }
+    };
+
+    const DOKUMEN_SUB_POTONGAN_C = {
+      c1: [
+        "Borang Lampiran C(i)",
+        "Risalah skim insurans",
+        "Salinan polisi skim insurans"
+      ],
+      c2: [
+        "Borang Lampiran C(ii)",
+        "Senarai barang keluaran syarikat dan harga jualan"
+      ],
+      c3: [
+        "Borang Lampiran C(iii)",
+        "Salinan resit bayaran FOMEMA / Cover Note"
+      ],
+      c4: [
+        "Borang Lampiran C(iv)",
+        "Risalah / prospektus tawaran saham syarikat"
+      ],
+      c5: [
+        "Borang Lampiran C(v)",
+        "Salinan bil elektrik / air dan maklumat penginapan pekerja"
+      ],
+      c6: [
+        "Borang Lampiran C(vi)",
+        "Salinan bil / invois rawatan perubatan"
+      ],
+      c7: [
+        "Borang Lampiran C(vii)",
+        "Salinan perjanjian pinjaman / penyata baki pinjaman"
+      ],
+      c8: [
+        "Borang Lampiran C(viii)",
+        "Undang-undang kecil / terma skim kebajikan atau simpanan pekerja"
+      ],
+      c9: [
+        "Borang Lampiran C(ix)",
+        "Senarai barang keluaran syarikat dan harga jualan"
+      ],
+      c10: [
+        "Borang Lampiran C(x)",
+        "Salinan perakuan pendaftaran / perlembagaan kelab atau dokumen berkaitan"
+      ]
     };
 
     const LABEL_SUB_POTONGAN_C = {
@@ -1797,16 +1908,18 @@ Persetujuan pekerja yang terlibat</textarea>
 
       if (jenisArr.length === 0) {
         inpTajuk.value = "PERMOHONAN KEBENARAN KETUA PENGARAH.";
+        if (inpDokumen) {
+          inpDokumen.value = "Laporan siasatan";
+        }
         return;
       }
 
       const senaraiFrasa = [];
-      const senaraiBorang = [];
+      const senaraiDokumenPekeliling = ["Laporan siasatan"];
 
       jenisArr.forEach((kod) => {
         const info = PEMETAAN_TAJUK_SURAT_LITUP[kod];
         if (!info) return;
-        senaraiBorang.push(info.kodBorang);
 
         if (kod === "borangC" && cArr.length > 0) {
           const senaraiTujuanC = [...new Set(cArr.map((k) => LABEL_SUB_POTONGAN_C[k]).filter(Boolean))];
@@ -1818,6 +1931,24 @@ Persetujuan pekerja yang terlibat</textarea>
         } else {
           senaraiFrasa.push(info.frasa);
         }
+
+        // Tambah dokumen utama mengikut senarai semak pekeliling (elak pertindihan)
+        (info.dokumen || []).forEach((dok) => {
+          if (!senaraiDokumenPekeliling.includes(dok)) {
+            senaraiDokumenPekeliling.push(dok);
+          }
+        });
+
+        // Jika Borang C, tambah dokumen tambahan Lampiran C(i)-C(x) yang dipilih
+        if (kod === "borangC" && cArr.length > 0) {
+          cArr.forEach((kodC) => {
+            (DOKUMEN_SUB_POTONGAN_C[kodC] || []).forEach((dokSub) => {
+              if (!senaraiDokumenPekeliling.includes(dokSub)) {
+                senaraiDokumenPekeliling.push(dokSub);
+              }
+            });
+          });
+        }
       });
 
       const gabunganFrasa =
@@ -1827,13 +1958,9 @@ Persetujuan pekerja yang terlibat</textarea>
 
       inpTajuk.value = `PERMOHONAN KEBENARAN KETUA PENGARAH BAGI ${gabunganFrasa}.`;
 
-      // Selaraskan baris kedua senarai dokumen (Borang X;) secara automatik
-      if (inpDokumen && senaraiBorang.length > 0) {
-        const barisDok = inpDokumen.value.split(/\r?\n/);
-        if (barisDok.length >= 2 && /^Borang\s+/i.test(barisDok[1].trim())) {
-          barisDok[1] = `${senaraiBorang.join(" & ")};`;
-          inpDokumen.value = barisDok.join("\n");
-        }
+      // Kemas kini Senarai Dokumen yang Disertakan berdasarkan Senarai Semak Pekeliling (boleh diedit manual selepas dijana)
+      if (inpDokumen) {
+        inpDokumen.value = senaraiDokumenPekeliling.join("\n");
       }
     }
 
