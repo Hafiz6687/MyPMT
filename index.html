@@ -100,6 +100,7 @@
     /* Kawasan kandungan utama */
     .main-content {
       flex: 1;
+      min-width: 0;
       padding: 28px;
       overflow-y: auto;
     }
@@ -1214,15 +1215,15 @@ Persetujuan pekerja yang terlibat</textarea>
     <div id="view-senarai-tugasan" style="display: none;">
       <div class="form-card" style="margin-bottom: 0;">
         <div class="form-card-header">Senarai Tugasan Permohonan Kebenaran (PMT)</div>
-        <div class="form-card-body">
-          <table class="aduan-table" style="margin-top: 0;">
+        <div class="form-card-body" style="overflow-x: auto;">
+          <table class="aduan-table" style="margin-top: 0; min-width: 680px;">
             <thead>
               <tr>
                 <th style="width: 17%;">No. Fail PMT</th>
-                <th style="width: 28%;">Nama Syarikat / Pemohon</th>
+                <th style="width: 26%;">Nama Syarikat / Pemohon</th>
                 <th style="width: 17%;">Syor Siasatan</th>
-                <th style="width: 13%;">Tarikh Siasatan</th>
-                <th style="width: 25%; text-align: center;">Tindakan</th>
+                <th style="width: 12%;">Tarikh Siasatan</th>
+                <th style="width: 28%; text-align: center;">Tindakan</th>
               </tr>
             </thead>
             <tbody id="tbodySenaraiTugasan">
